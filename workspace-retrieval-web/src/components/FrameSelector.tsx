@@ -1,28 +1,13 @@
 /**
- * FrameSelector Component.
- * Simplified, intuitive timeline filmstrip for multi-frame workspace observation sessions.
- *
- * Requirements:
- * - One click or tap anywhere on a frame card toggles its selection (select/deselect).
- * - Exactly one primary upload control: "+ Upload Images" (supports 1 or many images).
- * - Safe individual frame deletion with compact confirmation dialog.
- * - Selection changes never trigger SGG inference.
+ * FrameSelector (Sequence Rail) Component.
+ * Unified chronological observation sequence combining timeline selection,
+ * active frame viewing, elapsed time gaps, and history actions (Export / Delete all).
  */
 
-import React, { useRef, useState } from 'react';
-import {
-  Film,
-  CheckSquare,
-  Square,
-  Upload,
-  Trash2,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  Box,
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { MoreHorizontal, Trash2, X } from 'lucide-react';
 import { formatHumanTime } from '../utils/time';
+import { ExportImportService } from '../memory/exportImport';
 
 export interface FrameItem {
   frameId: string;
@@ -39,27 +24,81 @@ export interface FrameItem {
 
 export interface FrameSelectorProps {
   frames: FrameItem[];
+  activeFrameId: string | null;
   selectedFrameIds: string[];
+  onActivateFrame: (frameId: string) => void;
   onToggleFrameSelect: (frameId: string) => void;
   onSelectAll: () => void;
   onClearSelection: () => void;
   onUploadImages: (files: FileList | File[]) => void;
   onDeleteFrame?: (frameId: string) => void;
+  onClearMemory?: () => void;
+  onRetryFrame?: (frame: FrameItem) => void;
+  onClosePane?: () => void;
   isProcessing?: boolean;
+}
+
+function formatElapsedGap(prevIso: string, nextIso: string): string {
+  const t1 = Date.parse(prevIso);
+  const t2 = Date.parse(nextIso);
+  if (!Number.isFinite(t1) || !Number.isFinite(t2)) {
+    return 'later';
+  }
+  const diffSec = Math.max(0, Math.round((t2 - t1) / 1000));
+  if (diffSec < 60) {
+    return `${diffSec} s later`;
+  }
+  const totalMin = Math.floor(diffSec / 60);
+  const remSec = diffSec % 60;
+  if (totalMin < 60) {
+    return remSec > 0 ? `${totalMin} min ${remSec} s later` : `${totalMin} min later`;
+  }
+  const hours = Math.floor(totalMin / 60);
+  const remMin = totalMin % 60;
+  return remMin > 0 ? `${hours} h ${remMin} min later` : `${hours} h later`;
 }
 
 export const FrameSelector: React.FC<FrameSelectorProps> = ({
   frames,
+  activeFrameId,
   selectedFrameIds,
+  onActivateFrame,
   onToggleFrameSelect,
   onSelectAll,
   onClearSelection,
   onUploadImages,
   onDeleteFrame,
+  onClearMemory,
+  onRetryFrame,
+  onClosePane,
   isProcessing = false,
 }) => {
   const uploadInputRef = useRef<HTMLInputElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
   const [frameToDelete, setFrameToDelete] = useState<FrameItem | null>(null);
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+
+  // Oldest at top, newest at bottom
+  const sortedFrames = [...frames].sort((a, b) => a.frameIndex - b.frameIndex);
+
+  useEffect(() => {
+    if (!isMoreOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setIsMoreOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMoreOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [isMoreOpen]);
 
   const handleUploadChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -68,223 +107,375 @@ export const FrameSelector: React.FC<FrameSelectorProps> = ({
     }
   };
 
-  const selectedCount = selectedFrameIds.length;
-  const totalCount = frames.length;
+  const handleExportHistory = async () => {
+    setIsMoreOpen(false);
+    try {
+      const json = await ExportImportService.exportAllToJson();
+      ExportImportService.downloadJson(json, `workspace-memory-${Date.now()}.json`);
+    } catch (err) {
+      console.error('Failed to export memory:', err);
+    }
+  };
+
+  const totalCount = sortedFrames.length;
+  const selectedCount = selectedFrameIds.filter((id) =>
+    sortedFrames.some((f) => f.frameId === id)
+  ).length;
 
   return (
-    <div className="frame-selector-container relative">
-      {/* Hidden Unified Multi-File Input */}
+    <aside className="rail" aria-label="Sequence">
       <input
         ref={uploadInputRef}
         type="file"
         multiple
         accept="image/png,image/jpeg,image/webp"
-        className="hidden"
-        style={{ display: 'none' }}
+        className="hidden-input"
         onChange={handleUploadChange}
       />
 
-      {/* Confirmation Modal for Frame Deletion */}
+      {/* Delete Frame Confirmation Modal */}
       {frameToDelete && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fadeIn"
+          className="wb-modal-backdrop"
           onClick={() => setFrameToDelete(null)}
         >
           <div
-            className="bg-zinc-900 border border-zinc-700 p-5 rounded-lg max-w-sm w-full shadow-2xl space-y-3"
+            className="wb-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-frame-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2 text-rose-400 font-semibold text-sm">
-              <Trash2 size={16} />
-              <h4>Delete Frame {frameToDelete.frameIndex}?</h4>
-            </div>
-            <p className="text-xs text-zinc-300 leading-relaxed">
-              This will remove the selected observation, its image, and its frame-specific annotations.
-              Other observations in this workspace will remain intact.
-            </p>
-            <div className="flex justify-end gap-2 pt-2 border-t border-zinc-800">
+            <div className="wb-modal-head">
+              <h4 id="delete-frame-title" className="wb-modal-title">
+                Delete Frame {frameToDelete.frameIndex}?
+              </h4>
               <button
                 type="button"
-                className="px-3 py-1.5 text-xs text-zinc-300 hover:text-white rounded bg-zinc-800 hover:bg-zinc-700 transition"
+                className="btn-quiet"
+                aria-label="Close dialog"
+                onClick={() => setFrameToDelete(null)}
+              >
+                <X size={14} />
+              </button>
+            </div>
+            <div className="wb-modal-body">
+              <p>
+                This removes Frame {frameToDelete.frameIndex}, its stored image, and its frame-specific
+                annotations. Other frames in this workspace stay intact.
+              </p>
+            </div>
+            <div className="wb-modal-foot">
+              <button
+                type="button"
+                className="btn"
                 onClick={() => setFrameToDelete(null)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="px-3 py-1.5 text-xs text-white bg-rose-600 hover:bg-rose-500 rounded font-medium transition flex items-center gap-1.5"
+                className="btn-primary"
                 onClick={() => {
                   const id = frameToDelete.frameId;
                   setFrameToDelete(null);
                   onDeleteFrame?.(id);
                 }}
               >
-                <Trash2 size={12} />
-                Delete Frame
+                Delete frame
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Header Bar */}
-      <div className="frame-selector-header">
-        <div className="flex items-center gap-2">
-          <Film size={14} className="text-cyan-400" />
-          <span className="font-semibold text-xs tracking-wider uppercase text-zinc-300">
-            Observation Timeline
-          </span>
-          <span className="badge-counter text-[11px]">
-            {selectedCount} of {totalCount} selected
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          {totalCount > 0 && (
-            <>
-              <button
-                type="button"
-                className="btn-filmstrip-action"
-                onClick={onSelectAll}
-                title="Select all frames"
-              >
-                <CheckSquare size={12} /> Select All
-              </button>
-              <button
-                type="button"
-                className="btn-filmstrip-action"
-                onClick={onClearSelection}
-                title="Clear frame selection"
-              >
-                <Square size={12} /> Clear
-              </button>
-              <span className="text-zinc-600 px-1">&bull;</span>
-            </>
-          )}
-
-          {/* Unified Primary Upload Control */}
-          <button
-            type="button"
-            className="btn-add-frame-primary"
-            onClick={() => uploadInputRef.current?.click()}
-            disabled={isProcessing}
-            title="Upload single or multiple images into observation sequence"
+      {/* Delete All Frames Confirmation Modal */}
+      {confirmClearAll && (
+        <div
+          className="wb-modal-backdrop"
+          onClick={() => setConfirmClearAll(false)}
+        >
+          <div
+            className="wb-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-all-title"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Upload size={13} />
-            <span>+ Upload Images</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Filmstrip Scroll Row */}
-      {totalCount === 0 ? (
-        <div className="filmstrip-empty">
-          <span className="text-xs text-zinc-500 italic">
-            No frames in sequence. Click <strong>+ Upload Images</strong> or drag &amp; drop photos anywhere to begin.
-          </span>
-        </div>
-      ) : (
-        <div className="frame-cards-scroll-strip">
-          {frames.map((frame) => {
-            const isSelected = selectedFrameIds.includes(frame.frameId);
-            const status = frame.status || 'completed';
-
-            return (
-              <div
-                key={frame.frameId}
-                className={`frame-card group ${isSelected ? 'selected' : ''}`}
-                onClick={() => onToggleFrameSelect(frame.frameId)}
-                title={`Frame ${frame.frameIndex} (${frame.frameId})\nClick to ${isSelected ? 'deselect' : 'select'}`}
+            <div className="wb-modal-head">
+              <h4 id="delete-all-title" className="wb-modal-title">
+                Delete all frames?
+              </h4>
+              <button
+                type="button"
+                className="btn-quiet"
+                aria-label="Close dialog"
+                onClick={() => setConfirmClearAll(false)}
               >
-                {/* Thumbnail Header with Selection Indicator and Delete Button */}
-                <div className="frame-card-thumb-container">
-                  {frame.thumbnailDataUrl || frame.imageSrc ? (
-                    <img
-                      src={frame.thumbnailDataUrl || frame.imageSrc}
-                      alt={`Frame ${frame.frameIndex}`}
-                      className="frame-card-img"
-                    />
-                  ) : (
-                    <div className="frame-card-img-placeholder">
-                      <Box size={24} className="text-zinc-600" />
-                    </div>
-                  )}
-
-                  {/* Top-Left Selection Indicator Pill */}
-                  <div
-                    className={`frame-card-checkbox ${isSelected ? 'selected' : ''}`}
-                    title={isSelected ? 'Selected (click card to deselect)' : 'Unselected (click card to select)'}
-                  >
-                    {isSelected ? (
-                      <CheckSquare size={15} className="text-cyan-400" />
-                    ) : (
-                      <Square size={15} className="text-zinc-500 hover:text-zinc-300" />
-                    )}
-                  </div>
-
-                  {/* Top-Right Delete Action Button */}
-                  {onDeleteFrame && (
-                    <button
-                      type="button"
-                      className="frame-card-delete-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setFrameToDelete(frame);
-                      }}
-                      title="Permanently delete this observation frame"
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  )}
-
-                  {/* Frame Index Badge */}
-                  <span className="frame-index-badge">
-                    Frame {frame.frameIndex}
-                  </span>
-                </div>
-
-                {/* Card Meta Info */}
-                <div className="frame-card-info">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="flex items-center gap-1 text-zinc-400">
-                      <Clock size={10} />
-                      {formatHumanTime(frame.timestamp)}
-                    </span>
-
-                    {/* Status Badge */}
-                    {status === 'completed' && (
-                      <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">
-                        <CheckCircle2 size={10} /> Done
-                      </span>
-                    )}
-                    {status === 'processing' && (
-                      <span className="text-[10px] text-amber-400 flex items-center gap-0.5 animate-pulse">
-                        <Loader2 size={10} className="animate-spin" /> Processing
-                      </span>
-                    )}
-                    {status === 'pending' && (
-                      <span className="text-[10px] text-cyan-400 flex items-center gap-0.5">
-                        <Clock size={10} /> Queued
-                      </span>
-                    )}
-                    {status === 'failed' && (
-                      <span className="text-[10px] text-rose-400 flex items-center gap-0.5">
-                        <AlertCircle size={10} /> Failed
-                      </span>
-                    )}
-                  </div>
-
-                  {frame.objectCount !== undefined && (
-                    <div className="text-[10px] text-zinc-500 font-mono mt-0.5">
-                      {frame.objectCount} obj &bull; {frame.relationCount ?? 0} rel
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+                <X size={14} />
+              </button>
+            </div>
+            <div className="wb-modal-body">
+              <p>
+                This removes every observation frame, detected object instance, and stored scene graph
+                from local browser memory.
+              </p>
+            </div>
+            <div className="wb-modal-foot">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setConfirmClearAll(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  setConfirmClearAll(false);
+                  onClearMemory?.();
+                }}
+              >
+                Delete all frames
+              </button>
+            </div>
+          </div>
         </div>
       )}
-    </div>
+
+      {/* Rail Header */}
+      <div className="rail-head">
+        <div className="rail-title-row">
+          <div className="rail-title">Sequence</div>
+          {onClosePane && (
+            <button
+              type="button"
+              className="pane-close-btn"
+              aria-label="Hide Sequence panel"
+              title="Hide Sequence"
+              onClick={onClosePane}
+            >
+              <X size={13} />
+            </button>
+          )}
+        </div>
+        <div className="rail-meta">
+          {totalCount} frame{totalCount === 1 ? '' : 's'}, {selectedCount} used for answers
+        </div>
+
+        {totalCount > 0 && (
+          <div className="rail-actions">
+            <button
+              type="button"
+              className="btn-quiet"
+              onClick={onSelectAll}
+              disabled={selectedCount === totalCount}
+            >
+              Use all frames
+            </button>
+            <button
+              type="button"
+              className="btn-quiet"
+              onClick={onClearSelection}
+              disabled={selectedCount === 0}
+            >
+              Clear
+            </button>
+
+            <div className="rail-more-wrap" ref={moreRef}>
+              <button
+                type="button"
+                className="btn-quiet"
+                aria-label="More"
+                aria-expanded={isMoreOpen}
+                aria-haspopup="menu"
+                onClick={() => setIsMoreOpen((v) => !v)}
+              >
+                <MoreHorizontal size={14} />
+              </button>
+
+              {isMoreOpen && (
+                <div className="rail-overflow-menu" role="menu">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rail-overflow-item"
+                    onClick={handleExportHistory}
+                    disabled={totalCount === 0}
+                  >
+                    Export history
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="rail-overflow-item rail-overflow-item--danger"
+                    onClick={() => {
+                      setIsMoreOpen(false);
+                      setConfirmClearAll(true);
+                    }}
+                    disabled={totalCount === 0 || !onClearMemory}
+                  >
+                    Delete all frames
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Empty State or Sequence List */}
+      {totalCount === 0 ? (
+        <div className="rail-list-empty">
+          <button
+            type="button"
+            className="rail-dropzone rail-dropzone--expanded"
+            onClick={() => uploadInputRef.current?.click()}
+            disabled={isProcessing}
+          >
+            <span className="rail-dropzone-title">Add your first frame</span>
+            <span className="rail-dropzone-sub">
+              Drop workspace photos here, or click to browse. Each photo becomes a frame in this sequence.
+            </span>
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="rail-list">
+            {sortedFrames.map((frame, index) => {
+              const isActive = frame.frameId === activeFrameId;
+              const isSelected = selectedFrameIds.includes(frame.frameId);
+              const status = frame.status || 'completed';
+              const isFrameProcessing = status === 'processing' || status === 'pending';
+              const prevFrame = index > 0 ? sortedFrames[index - 1] : null;
+
+              return (
+                <React.Fragment key={frame.frameId}>
+                  {prevFrame && (
+                    <div className="frame-gap" aria-hidden="true">
+                      <div className="frame-gap-line-col">
+                        <span className="frame-gap-line" />
+                      </div>
+                      <span className="frame-gap-label">
+                        {formatElapsedGap(prevFrame.timestamp, frame.timestamp)}
+                      </span>
+                    </div>
+                  )}
+
+                  <div
+                    className={`frame-row ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={() => onToggleFrameSelect(frame.frameId)}
+                  >
+                    <div className="frame-thumb-col">
+                      <button
+                        type="button"
+                        className="frame-thumb-btn"
+                        aria-label={`${isSelected ? 'Deselect' : 'Select'} frame ${frame.frameIndex}`}
+                        aria-pressed={isSelected}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleFrameSelect(frame.frameId);
+                        }}
+                      >
+                        {frame.thumbnailDataUrl || frame.imageSrc ? (
+                          <img
+                            src={frame.thumbnailDataUrl || frame.imageSrc}
+                            alt={`Frame ${frame.frameIndex}`}
+                            className="frame-thumb-img"
+                          />
+                        ) : (
+                          <span className="frame-thumb-placeholder">No image</span>
+                        )}
+                      </button>
+
+                      {isFrameProcessing && (
+                        <div className="frame-progress-track" aria-hidden="true">
+                          <div className="frame-progress-bar" />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="frame-text-col">
+                      <button
+                        type="button"
+                        className="frame-name-btn"
+                        aria-pressed={isSelected}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleFrameSelect(frame.frameId);
+                        }}
+                      >
+                        Frame {frame.frameIndex}
+                      </button>
+                      <span className="frame-time">{formatHumanTime(frame.timestamp)}</span>
+
+                      {isFrameProcessing ? (
+                        <span className="frame-status-processing">Detecting objects…</span>
+                      ) : status === 'failed' ? (
+                        <div className="frame-status-failed">
+                          <span>Detection failed</span>
+                          {onRetryFrame && (
+                            <button
+                              type="button"
+                              className="btn-quiet"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onRetryFrame(frame);
+                              }}
+                            >
+                              Retry
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <label
+                          className={`wb-check-label ${isSelected ? 'is-checked' : ''}`}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <input
+                            type="checkbox"
+                            className="wb-checkbox"
+                            checked={isSelected}
+                            onChange={() => onToggleFrameSelect(frame.frameId)}
+                          />
+                          <span>Use for answers</span>
+                        </label>
+                      )}
+                    </div>
+
+                    {onDeleteFrame && (
+                      <button
+                        type="button"
+                        className="frame-delete-btn"
+                        aria-label={`Delete frame ${frame.frameIndex}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setFrameToDelete(frame);
+                        }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    )}
+                  </div>
+                </React.Fragment>
+              );
+            })}
+          </div>
+
+          {/* Pinned Bottom Dropzone */}
+          <button
+            type="button"
+            className="rail-dropzone"
+            onClick={() => uploadInputRef.current?.click()}
+            disabled={isProcessing}
+          >
+            <div className="rail-dropzone-title">Add frames</div>
+            <div className="rail-dropzone-sub">Drop photos here, or click to browse</div>
+          </button>
+        </>
+      )}
+    </aside>
   );
 };
