@@ -1,0 +1,9512 @@
+{
+ "model": "STTran (sgdet), checkpoint sttran_sgdet.tar",
+ "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+ "frames": 32,
+ "detector_ms_total": 3693.2,
+ "sttran_ms_total": 1748.0,
+ "missing_keys": [
+  "object_classifier.decoder_lin.0.weight",
+  "object_classifier.decoder_lin.0.bias",
+  "object_classifier.decoder_lin.1.weight",
+  "object_classifier.decoder_lin.1.bias",
+  "object_classifier.decoder_lin.1.running_mean",
+  "object_classifier.decoder_lin.1.running_var",
+  "object_classifier.decoder_lin.3.weight",
+  "object_classifier.decoder_lin.3.bias"
+ ],
+ "unexpected_keys": [
+  "object_classifier.decoder_lin.weight",
+  "object_classifier.decoder_lin.bias",
+  "glocal_transformer.object_embedding.weight",
+  "glocal_transformer.sim_layer1.0.weight",
+  "glocal_transformer.sim_layer1.0.bias",
+  "glocal_transformer.sim_layer1.2.weight",
+  "glocal_transformer.sim_layer1.2.bias"
+ ],
+ "results": [
+  {
+   "frame": "000000.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      263.70001220703125,
+      229.89999389648438,
+      523.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      263.70001220703125,
+      229.89999389648438,
+      523.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      263.70001220703125,
+      229.89999389648438,
+      523.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      79.5,
+      70.9000015258789,
+      920.2999877929688,
+      718.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      79.5,
+      70.9000015258789,
+      920.2999877929688,
+      718.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.0,
+      269.3999938964844,
+      386.70001220703125,
+      558.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9934
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.0,
+      269.3999938964844,
+      386.70001220703125,
+      558.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9934
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.0,
+      269.3999938964844,
+      386.70001220703125,
+      558.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9933
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.29998779296875,
+      280.29998779296875,
+      602.4000244140625,
+      430.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9896
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.29998779296875,
+      280.29998779296875,
+      602.4000244140625,
+      430.6000061035156
+     ],
+     "predicate": "touching",
+     "score": 0.9896
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.29998779296875,
+      280.29998779296875,
+      602.4000244140625,
+      430.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9869
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.79998779296875,
+      322.8999938964844,
+      499.29998779296875,
+      387.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8901
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.79998779296875,
+      322.8999938964844,
+      499.29998779296875,
+      387.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.8901
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.79998779296875,
+      322.8999938964844,
+      499.29998779296875,
+      387.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.8881
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      79.5,
+      70.9000015258789,
+      920.2999877929688,
+      718.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8869
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.0,
+      269.3999938964844,
+      386.70001220703125,
+      558.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0011
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.0,
+      269.3999938964844,
+      386.70001220703125,
+      558.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0011
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.0,
+      269.3999938964844,
+      386.70001220703125,
+      558.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0011
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      263.70001220703125,
+      229.89999389648438,
+      523.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      263.70001220703125,
+      229.89999389648438,
+      523.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      263.70001220703125,
+      229.89999389648438,
+      523.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000015.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.9000015258789,
+      262.29998779296875,
+      231.1999969482422,
+      519.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.9000015258789,
+      262.29998779296875,
+      231.1999969482422,
+      519.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      72.5,
+      40.20000076293945,
+      853.7000122070312,
+      747.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      72.5,
+      40.20000076293945,
+      853.7000122070312,
+      747.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.9000015258789,
+      262.29998779296875,
+      231.1999969482422,
+      519.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.3999938964844,
+      263.70001220703125,
+      602.7000122070312,
+      442.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9977
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.3999938964844,
+      263.70001220703125,
+      602.7000122070312,
+      442.29998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9977
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.3999938964844,
+      263.70001220703125,
+      602.7000122070312,
+      442.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9956
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.5999984741211,
+      252.8000030517578,
+      398.70001220703125,
+      555.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9954
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.5999984741211,
+      252.8000030517578,
+      398.70001220703125,
+      555.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9954
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.5999984741211,
+      252.8000030517578,
+      398.70001220703125,
+      555.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9953
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.70001220703125,
+      324.29998779296875,
+      499.6000061035156,
+      385.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.951
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.70001220703125,
+      324.29998779296875,
+      499.6000061035156,
+      385.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.951
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.70001220703125,
+      324.29998779296875,
+      499.6000061035156,
+      385.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9498
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      72.5,
+      40.20000076293945,
+      853.7000122070312,
+      747.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8888
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.5999984741211,
+      252.8000030517578,
+      398.70001220703125,
+      555.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.001
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.5999984741211,
+      252.8000030517578,
+      398.70001220703125,
+      555.5
+     ],
+     "predicate": "beneath",
+     "score": 0.001
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.5999984741211,
+      252.8000030517578,
+      398.70001220703125,
+      555.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.001
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.9000015258789,
+      262.29998779296875,
+      231.1999969482422,
+      519.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.9000015258789,
+      262.29998779296875,
+      231.1999969482422,
+      519.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.9000015258789,
+      262.29998779296875,
+      231.1999969482422,
+      519.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0003
+    }
+   ]
+  },
+  {
+   "frame": "000030.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      56.099998474121094,
+      296.5,
+      1193.5,
+      710.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      56.099998474121094,
+      296.5,
+      1193.5,
+      710.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      266.1000061035156,
+      230.8000030517578,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      266.1000061035156,
+      230.8000030517578,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      266.1000061035156,
+      230.8000030517578,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      113.80000305175781,
+      257.20001220703125,
+      398.0,
+      556.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9932
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      113.80000305175781,
+      257.20001220703125,
+      398.0,
+      556.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9932
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      113.80000305175781,
+      257.20001220703125,
+      398.0,
+      556.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.993
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      442.29998779296875,
+      281.6000061035156,
+      602.4000244140625,
+      433.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9913
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      442.29998779296875,
+      281.6000061035156,
+      602.4000244140625,
+      433.5
+     ],
+     "predicate": "touching",
+     "score": 0.9913
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      442.29998779296875,
+      281.6000061035156,
+      602.4000244140625,
+      433.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9893
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      56.099998474121094,
+      296.5,
+      1193.5,
+      710.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9645
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.6000061035156,
+      324.29998779296875,
+      498.8999938964844,
+      386.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9558
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.6000061035156,
+      324.29998779296875,
+      498.8999938964844,
+      386.0
+     ],
+     "predicate": "holding",
+     "score": 0.9558
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.6000061035156,
+      324.29998779296875,
+      498.8999938964844,
+      386.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.9544
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      63.29999923706055,
+      73.80000305175781,
+      645.2999877929688,
+      738.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.8422
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      63.29999923706055,
+      73.80000305175781,
+      645.2999877929688,
+      738.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.8422
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      63.29999923706055,
+      73.80000305175781,
+      645.2999877929688,
+      738.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8137
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      113.80000305175781,
+      257.20001220703125,
+      398.0,
+      556.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0016
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      113.80000305175781,
+      257.20001220703125,
+      398.0,
+      556.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0016
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      113.80000305175781,
+      257.20001220703125,
+      398.0,
+      556.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0016
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      266.1000061035156,
+      230.8000030517578,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      266.1000061035156,
+      230.8000030517578,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      266.1000061035156,
+      230.8000030517578,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0003
+    }
+   ]
+  },
+  {
+   "frame": "000045.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      58.599998474121094,
+      292.1000061035156,
+      1183.9000244140625,
+      710.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      58.599998474121094,
+      292.1000061035156,
+      1183.9000244140625,
+      710.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      265.29998779296875,
+      230.89999389648438,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      265.29998779296875,
+      230.89999389648438,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      265.29998779296875,
+      230.89999389648438,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.6000061035156,
+      268.79998779296875,
+      603.2000122070312,
+      435.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9959
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.6000061035156,
+      268.79998779296875,
+      603.2000122070312,
+      435.70001220703125
+     ],
+     "predicate": "touching",
+     "score": 0.9959
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.6000061035156,
+      268.79998779296875,
+      603.2000122070312,
+      435.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9918
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      58.599998474121094,
+      292.1000061035156,
+      1183.9000244140625,
+      710.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9708
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      65.0999984741211,
+      69.9000015258789,
+      646.5,
+      738.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.86
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      65.0999984741211,
+      69.9000015258789,
+      646.5,
+      738.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.86
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      65.0999984741211,
+      69.9000015258789,
+      646.5,
+      738.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8392
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.79998779296875,
+      325.79998779296875,
+      497.1000061035156,
+      385.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8317
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.79998779296875,
+      325.79998779296875,
+      497.1000061035156,
+      385.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.8317
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.79998779296875,
+      325.79998779296875,
+      497.1000061035156,
+      385.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.8283
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      265.29998779296875,
+      230.89999389648438,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      265.29998779296875,
+      230.89999389648438,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      265.29998779296875,
+      230.89999389648438,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000060.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      46.5,
+      294.6000061035156,
+      1185.199951171875,
+      707.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      46.5,
+      294.6000061035156,
+      1185.199951171875,
+      707.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      263.79998779296875,
+      229.39999389648438,
+      516.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      263.79998779296875,
+      229.39999389648438,
+      516.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      263.79998779296875,
+      229.39999389648438,
+      516.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      437.79998779296875,
+      264.70001220703125,
+      603.5,
+      440.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.998
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      437.79998779296875,
+      264.70001220703125,
+      603.5,
+      440.70001220703125
+     ],
+     "predicate": "touching",
+     "score": 0.998
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      437.79998779296875,
+      264.70001220703125,
+      603.5,
+      440.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9936
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.5,
+      271.0,
+      391.6000061035156,
+      561.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9727
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.5,
+      271.0,
+      391.6000061035156,
+      561.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9727
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.5,
+      271.0,
+      391.6000061035156,
+      561.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9724
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      46.5,
+      294.6000061035156,
+      1185.199951171875,
+      707.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9586
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      448.3999938964844,
+      330.20001220703125,
+      494.70001220703125,
+      383.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9087
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      448.3999938964844,
+      330.20001220703125,
+      494.70001220703125,
+      383.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.9087
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      448.3999938964844,
+      330.20001220703125,
+      494.70001220703125,
+      383.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9069
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.599998474121094,
+      76.19999694824219,
+      641.2999877929688,
+      731.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.6216
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.599998474121094,
+      76.19999694824219,
+      641.2999877929688,
+      731.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.6216
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.599998474121094,
+      76.19999694824219,
+      641.2999877929688,
+      731.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.6034
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      439.1000061035156,
+      317.20001220703125,
+      499.3999938964844,
+      386.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5165
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      439.1000061035156,
+      317.20001220703125,
+      499.3999938964844,
+      386.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.5165
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      439.1000061035156,
+      317.20001220703125,
+      499.3999938964844,
+      386.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.5155
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.5,
+      271.0,
+      391.6000061035156,
+      561.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.002
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.5,
+      271.0,
+      391.6000061035156,
+      561.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.002
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.5,
+      271.0,
+      391.6000061035156,
+      561.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.002
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      263.79998779296875,
+      229.39999389648438,
+      516.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      263.79998779296875,
+      229.39999389648438,
+      516.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      263.79998779296875,
+      229.39999389648438,
+      516.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0003
+    }
+   ]
+  },
+  {
+   "frame": "000075.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      148.0,
+      327.8999938964844,
+      1291.5,
+      724.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      148.0,
+      327.8999938964844,
+      1291.5,
+      724.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      75.30000305175781,
+      40.400001525878906,
+      874.4000244140625,
+      746.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      75.30000305175781,
+      40.400001525878906,
+      874.4000244140625,
+      746.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.4000015258789,
+      263.1000061035156,
+      230.60000610351562,
+      520.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.4000015258789,
+      263.1000061035156,
+      230.60000610351562,
+      520.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.4000015258789,
+      263.1000061035156,
+      230.60000610351562,
+      520.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      444.79998779296875,
+      261.1000061035156,
+      603.2999877929688,
+      438.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9979
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      444.79998779296875,
+      261.1000061035156,
+      603.2999877929688,
+      438.1000061035156
+     ],
+     "predicate": "touching",
+     "score": 0.9979
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      444.79998779296875,
+      261.1000061035156,
+      603.2999877929688,
+      438.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9938
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.5,
+      261.8999938964844,
+      401.5,
+      567.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9336
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.5,
+      261.8999938964844,
+      401.5,
+      567.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9336
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.5,
+      261.8999938964844,
+      401.5,
+      567.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9331
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      148.0,
+      327.8999938964844,
+      1291.5,
+      724.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9325
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      75.30000305175781,
+      40.400001525878906,
+      874.4000244140625,
+      746.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9315
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.70001220703125,
+      336.8999938964844,
+      483.20001220703125,
+      380.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8345
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.70001220703125,
+      336.8999938964844,
+      483.20001220703125,
+      380.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.8345
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.70001220703125,
+      336.8999938964844,
+      483.20001220703125,
+      380.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.8307
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      455.3999938964844,
+      352.3999938964844,
+      494.1000061035156,
+      380.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.6911
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      455.3999938964844,
+      352.3999938964844,
+      494.1000061035156,
+      380.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.6911
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      455.3999938964844,
+      352.3999938964844,
+      494.1000061035156,
+      380.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.6875
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      468.5,
+      357.70001220703125,
+      499.1000061035156,
+      390.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.577
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      468.5,
+      357.70001220703125,
+      499.1000061035156,
+      390.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.577
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.3999938964844,
+      328.29998779296875,
+      496.70001220703125,
+      375.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5762
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.3999938964844,
+      328.29998779296875,
+      496.70001220703125,
+      375.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.5762
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.3999938964844,
+      328.29998779296875,
+      496.70001220703125,
+      375.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.5746
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      468.5,
+      357.70001220703125,
+      499.1000061035156,
+      390.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.5739
+    },
+    {
+     "subject": "person",
+     "object": "food",
+     "object_box": [
+      454.70001220703125,
+      365.79998779296875,
+      494.1000061035156,
+      402.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.2474
+    },
+    {
+     "subject": "person",
+     "object": "food",
+     "object_box": [
+      454.70001220703125,
+      365.79998779296875,
+      494.1000061035156,
+      402.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.2474
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      454.70001220703125,
+      365.79998779296875,
+      494.1000061035156,
+      402.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.2351
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      454.70001220703125,
+      365.79998779296875,
+      494.1000061035156,
+      402.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.2351
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      454.70001220703125,
+      365.79998779296875,
+      494.1000061035156,
+      402.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.2085
+    },
+    {
+     "subject": "person",
+     "object": "food",
+     "object_box": [
+      454.70001220703125,
+      365.79998779296875,
+      494.1000061035156,
+      402.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.2026
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.5,
+      261.8999938964844,
+      401.5,
+      567.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0037
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.5,
+      261.8999938964844,
+      401.5,
+      567.5
+     ],
+     "predicate": "beneath",
+     "score": 0.0037
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.5,
+      261.8999938964844,
+      401.5,
+      567.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0037
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.4000015258789,
+      263.1000061035156,
+      230.60000610351562,
+      520.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.4000015258789,
+      263.1000061035156,
+      230.60000610351562,
+      520.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.4000015258789,
+      263.1000061035156,
+      230.60000610351562,
+      520.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000090.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      50.900001525878906,
+      289.29998779296875,
+      1188.5,
+      709.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      50.900001525878906,
+      289.29998779296875,
+      1188.5,
+      709.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5999984741211,
+      261.20001220703125,
+      236.3000030517578,
+      521.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5999984741211,
+      261.20001220703125,
+      236.3000030517578,
+      521.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5999984741211,
+      261.20001220703125,
+      236.3000030517578,
+      521.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9988
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.8999938964844,
+      263.70001220703125,
+      602.0999755859375,
+      441.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.998
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.8999938964844,
+      263.70001220703125,
+      602.0999755859375,
+      441.0
+     ],
+     "predicate": "touching",
+     "score": 0.998
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.8999938964844,
+      263.70001220703125,
+      602.0999755859375,
+      441.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.9832
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5,
+      267.29998779296875,
+      393.3999938964844,
+      564.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9711
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5,
+      267.29998779296875,
+      393.3999938964844,
+      564.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9711
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5,
+      267.29998779296875,
+      393.3999938964844,
+      564.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9707
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.1000061035156,
+      327.29998779296875,
+      496.79998779296875,
+      386.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9408
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.1000061035156,
+      327.29998779296875,
+      496.79998779296875,
+      386.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.9408
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.1000061035156,
+      327.29998779296875,
+      496.79998779296875,
+      386.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9361
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      50.900001525878906,
+      289.29998779296875,
+      1188.5,
+      709.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8651
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      427.79998779296875,
+      314.5,
+      503.1000061035156,
+      407.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4701
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      427.79998779296875,
+      314.5,
+      503.1000061035156,
+      407.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.4701
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      427.79998779296875,
+      314.5,
+      503.1000061035156,
+      407.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.4648
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      120.5,
+      267.29998779296875,
+      393.3999938964844,
+      564.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0019
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      120.5,
+      267.29998779296875,
+      393.3999938964844,
+      564.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0019
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      120.5,
+      267.29998779296875,
+      393.3999938964844,
+      564.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0019
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5999984741211,
+      261.20001220703125,
+      236.3000030517578,
+      521.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5999984741211,
+      261.20001220703125,
+      236.3000030517578,
+      521.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5999984741211,
+      261.20001220703125,
+      236.3000030517578,
+      521.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000105.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.599998474121094,
+      293.1000061035156,
+      1198.800048828125,
+      712.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.599998474121094,
+      293.1000061035156,
+      1198.800048828125,
+      712.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      262.70001220703125,
+      233.8000030517578,
+      520.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      262.70001220703125,
+      233.8000030517578,
+      520.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      262.70001220703125,
+      233.8000030517578,
+      520.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9987
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      258.1000061035156,
+      603.5999755859375,
+      441.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9968
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      258.1000061035156,
+      603.5999755859375,
+      441.29998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9968
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      258.1000061035156,
+      603.5999755859375,
+      441.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9836
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.79998779296875,
+      336.1000061035156,
+      486.79998779296875,
+      387.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9176
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.79998779296875,
+      336.1000061035156,
+      486.79998779296875,
+      387.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.9176
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.79998779296875,
+      336.1000061035156,
+      486.79998779296875,
+      387.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9114
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.599998474121094,
+      293.1000061035156,
+      1198.800048828125,
+      712.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8896
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      450.1000061035156,
+      373.29998779296875,
+      504.6000061035156,
+      421.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.745
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      450.1000061035156,
+      373.29998779296875,
+      504.6000061035156,
+      421.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.745
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      450.1000061035156,
+      373.29998779296875,
+      504.6000061035156,
+      421.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.7306
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.80000305175781,
+      259.20001220703125,
+      402.8999938964844,
+      567.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.7223
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.80000305175781,
+      259.20001220703125,
+      402.8999938964844,
+      567.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.7223
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      117.80000305175781,
+      259.20001220703125,
+      402.8999938964844,
+      567.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.7219
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.6000061035156,
+      353.1000061035156,
+      490.29998779296875,
+      394.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.6107
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.6000061035156,
+      353.1000061035156,
+      490.29998779296875,
+      394.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.6107
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.6000061035156,
+      353.1000061035156,
+      490.29998779296875,
+      394.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.6055
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      456.79998779296875,
+      368.8999938964844,
+      495.70001220703125,
+      403.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4784
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      456.79998779296875,
+      368.8999938964844,
+      495.70001220703125,
+      403.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.4784
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      456.79998779296875,
+      368.8999938964844,
+      495.70001220703125,
+      403.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.4653
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      449.0,
+      362.70001220703125,
+      482.0,
+      394.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4365
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      449.0,
+      362.70001220703125,
+      482.0,
+      394.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.4365
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      449.0,
+      362.70001220703125,
+      482.0,
+      394.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.4236
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      470.29998779296875,
+      373.8999938964844,
+      500.8999938964844,
+      406.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4176
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      470.29998779296875,
+      373.8999938964844,
+      500.8999938964844,
+      406.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.4176
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      470.29998779296875,
+      373.8999938964844,
+      500.8999938964844,
+      406.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.4044
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      467.1000061035156,
+      367.5,
+      496.8999938964844,
+      393.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.3933
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      467.1000061035156,
+      367.5,
+      496.8999938964844,
+      393.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.3933
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      467.1000061035156,
+      367.5,
+      496.8999938964844,
+      393.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.382
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.80000305175781,
+      259.20001220703125,
+      402.8999938964844,
+      567.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0031
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.80000305175781,
+      259.20001220703125,
+      402.8999938964844,
+      567.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0031
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      117.80000305175781,
+      259.20001220703125,
+      402.8999938964844,
+      567.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0031
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      262.70001220703125,
+      233.8000030517578,
+      520.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      262.70001220703125,
+      233.8000030517578,
+      520.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      262.70001220703125,
+      233.8000030517578,
+      520.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000120.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      54.400001525878906,
+      300.29998779296875,
+      1199.800048828125,
+      709.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      54.400001525878906,
+      300.29998779296875,
+      1199.800048828125,
+      709.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0999984741211,
+      264.5,
+      232.1999969482422,
+      525.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9995
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0999984741211,
+      264.5,
+      232.1999969482422,
+      525.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9995
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0999984741211,
+      264.5,
+      232.1999969482422,
+      525.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0,
+      272.8999938964844,
+      394.5,
+      565.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9322
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0,
+      272.8999938964844,
+      394.5,
+      565.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9322
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0,
+      272.8999938964844,
+      394.5,
+      565.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9317
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      54.400001525878906,
+      300.29998779296875,
+      1199.800048828125,
+      709.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8795
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      436.70001220703125,
+      323.79998779296875,
+      505.3999938964844,
+      369.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7386
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      436.70001220703125,
+      323.79998779296875,
+      505.3999938964844,
+      369.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.7386
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      436.70001220703125,
+      323.79998779296875,
+      505.3999938964844,
+      369.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.7125
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      451.70001220703125,
+      370.70001220703125,
+      488.70001220703125,
+      406.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5474
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      451.70001220703125,
+      370.70001220703125,
+      488.70001220703125,
+      406.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.5474
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      442.20001220703125,
+      326.79998779296875,
+      496.1000061035156,
+      373.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5473
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      442.20001220703125,
+      326.79998779296875,
+      496.1000061035156,
+      373.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.5473
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      442.20001220703125,
+      326.79998779296875,
+      496.1000061035156,
+      373.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.5357
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      451.70001220703125,
+      370.70001220703125,
+      488.70001220703125,
+      406.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.4523
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.70001220703125,
+      348.8999938964844,
+      496.0,
+      404.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4195
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.70001220703125,
+      348.8999938964844,
+      496.0,
+      404.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.4195
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.70001220703125,
+      348.8999938964844,
+      496.0,
+      404.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.4049
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      445.6000061035156,
+      366.29998779296875,
+      479.3999938964844,
+      394.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.3218
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      445.6000061035156,
+      366.29998779296875,
+      479.3999938964844,
+      394.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.3218
+    },
+    {
+     "subject": "person",
+     "object": "sandwich",
+     "object_box": [
+      445.6000061035156,
+      366.29998779296875,
+      479.3999938964844,
+      394.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.2682
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0,
+      272.8999938964844,
+      394.5,
+      565.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0022
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0,
+      272.8999938964844,
+      394.5,
+      565.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0022
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0,
+      272.8999938964844,
+      394.5,
+      565.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0022
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0999984741211,
+      264.5,
+      232.1999969482422,
+      525.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0999984741211,
+      264.5,
+      232.1999969482422,
+      525.0
+     ],
+     "predicate": "beneath",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0999984741211,
+      264.5,
+      232.1999969482422,
+      525.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0003
+    }
+   ]
+  },
+  {
+   "frame": "000135.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.5999984741211,
+      311.8999938964844,
+      1254.199951171875,
+      719.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.5999984741211,
+      311.8999938964844,
+      1254.199951171875,
+      719.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5,
+      262.3999938964844,
+      233.89999389648438,
+      525.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5,
+      262.3999938964844,
+      233.89999389648438,
+      525.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5,
+      262.3999938964844,
+      233.89999389648438,
+      525.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      444.20001220703125,
+      277.29998779296875,
+      608.2999877929688,
+      442.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9864
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      444.20001220703125,
+      277.29998779296875,
+      608.2999877929688,
+      442.70001220703125
+     ],
+     "predicate": "touching",
+     "score": 0.9864
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      444.20001220703125,
+      277.29998779296875,
+      608.2999877929688,
+      442.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9844
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0999984741211,
+      273.6000061035156,
+      389.8999938964844,
+      565.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9675
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0999984741211,
+      273.6000061035156,
+      389.8999938964844,
+      565.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9675
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0999984741211,
+      273.6000061035156,
+      389.8999938964844,
+      565.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9672
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.1000061035156,
+      327.8999938964844,
+      500.70001220703125,
+      380.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9606
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.1000061035156,
+      327.8999938964844,
+      500.70001220703125,
+      380.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.9606
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.1000061035156,
+      327.8999938964844,
+      500.70001220703125,
+      380.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9561
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.5999984741211,
+      311.8999938964844,
+      1254.199951171875,
+      719.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8961
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0999984741211,
+      273.6000061035156,
+      389.8999938964844,
+      565.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0017
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0999984741211,
+      273.6000061035156,
+      389.8999938964844,
+      565.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.0017
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0999984741211,
+      273.6000061035156,
+      389.8999938964844,
+      565.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0017
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5,
+      262.3999938964844,
+      233.89999389648438,
+      525.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5,
+      262.3999938964844,
+      233.89999389648438,
+      525.2000122070312
+     ],
+     "predicate": "behind",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5,
+      262.3999938964844,
+      233.89999389648438,
+      525.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000150.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      118.69999694824219,
+      256.5,
+      1119.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      118.69999694824219,
+      256.5,
+      1119.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      263.3999938964844,
+      230.3000030517578,
+      519.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      263.3999938964844,
+      230.3000030517578,
+      519.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      263.3999938964844,
+      230.3000030517578,
+      519.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      438.0,
+      272.29998779296875,
+      601.9000244140625,
+      442.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9873
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      438.0,
+      272.29998779296875,
+      601.9000244140625,
+      442.70001220703125
+     ],
+     "predicate": "touching",
+     "score": 0.9873
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      438.0,
+      272.29998779296875,
+      601.9000244140625,
+      442.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9865
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      118.69999694824219,
+      256.5,
+      1119.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9547
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.69999694824219,
+      271.0,
+      396.8999938964844,
+      560.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9342
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.69999694824219,
+      271.0,
+      396.8999938964844,
+      560.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9342
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.69999694824219,
+      271.0,
+      396.8999938964844,
+      560.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.934
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      446.0,
+      332.79998779296875,
+      498.20001220703125,
+      375.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8863
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      446.0,
+      332.79998779296875,
+      498.20001220703125,
+      375.5
+     ],
+     "predicate": "holding",
+     "score": 0.8863
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      446.0,
+      332.79998779296875,
+      498.20001220703125,
+      375.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.8854
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      449.8999938964844,
+      353.20001220703125,
+      489.70001220703125,
+      386.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7245
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      449.8999938964844,
+      353.20001220703125,
+      489.70001220703125,
+      386.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.7245
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      449.8999938964844,
+      353.20001220703125,
+      489.70001220703125,
+      386.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.7235
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      437.70001220703125,
+      324.70001220703125,
+      503.29998779296875,
+      372.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.6321
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      437.70001220703125,
+      324.70001220703125,
+      503.29998779296875,
+      372.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.6321
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      437.70001220703125,
+      324.70001220703125,
+      503.29998779296875,
+      372.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.6313
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.20001220703125,
+      352.1000061035156,
+      479.3999938964844,
+      382.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5474
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.20001220703125,
+      352.1000061035156,
+      479.3999938964844,
+      382.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.5474
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.20001220703125,
+      352.1000061035156,
+      479.3999938964844,
+      382.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.5467
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.69999694824219,
+      271.0,
+      396.8999938964844,
+      560.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.002
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.69999694824219,
+      271.0,
+      396.8999938964844,
+      560.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.002
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.69999694824219,
+      271.0,
+      396.8999938964844,
+      560.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.002
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      263.3999938964844,
+      230.3000030517578,
+      519.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      263.3999938964844,
+      230.3000030517578,
+      519.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      263.3999938964844,
+      230.3000030517578,
+      519.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000165.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5999984741211,
+      262.8999938964844,
+      230.3000030517578,
+      519.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5999984741211,
+      262.8999938964844,
+      230.3000030517578,
+      519.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.5999984741211,
+      262.8999938964844,
+      230.3000030517578,
+      519.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      83.19999694824219,
+      171.6999969482422,
+      886.4000244140625,
+      711.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9861
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      83.19999694824219,
+      171.6999969482422,
+      886.4000244140625,
+      711.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9861
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      272.6000061035156,
+      603.2999877929688,
+      439.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9832
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      272.6000061035156,
+      603.2999877929688,
+      439.79998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9832
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      272.6000061035156,
+      603.2999877929688,
+      439.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9823
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      83.19999694824219,
+      171.6999969482422,
+      886.4000244140625,
+      711.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9463
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      448.29998779296875,
+      328.8999938964844,
+      495.29998779296875,
+      381.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8754
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      448.29998779296875,
+      328.8999938964844,
+      495.29998779296875,
+      381.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.8754
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      448.29998779296875,
+      328.8999938964844,
+      495.29998779296875,
+      381.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.8741
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      438.6000061035156,
+      319.5,
+      504.3999938964844,
+      372.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7572
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      438.6000061035156,
+      319.5,
+      504.3999938964844,
+      372.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.7572
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      438.6000061035156,
+      319.5,
+      504.3999938964844,
+      372.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.7555
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.6000061035156,
+      361.1000061035156,
+      499.3999938964844,
+      402.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.3411
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.6000061035156,
+      361.1000061035156,
+      499.3999938964844,
+      402.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.3411
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      445.6000061035156,
+      361.1000061035156,
+      499.3999938964844,
+      402.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.3404
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5999984741211,
+      262.8999938964844,
+      230.3000030517578,
+      519.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5999984741211,
+      262.8999938964844,
+      230.3000030517578,
+      519.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.5999984741211,
+      262.8999938964844,
+      230.3000030517578,
+      519.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000180.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.19999694824219,
+      314.8999938964844,
+      1254.4000244140625,
+      719.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.19999694824219,
+      314.8999938964844,
+      1254.4000244140625,
+      719.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      264.70001220703125,
+      230.5,
+      518.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      264.70001220703125,
+      230.5,
+      518.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      264.70001220703125,
+      230.5,
+      518.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.79998779296875,
+      258.3999938964844,
+      607.2000122070312,
+      440.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9984
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.79998779296875,
+      258.3999938964844,
+      607.2000122070312,
+      440.79998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9984
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.79998779296875,
+      258.3999938964844,
+      607.2000122070312,
+      440.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9968
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      59.70000076293945,
+      61.900001525878906,
+      680.0999755859375,
+      740.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.983
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      59.70000076293945,
+      61.900001525878906,
+      680.0999755859375,
+      740.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.983
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      449.8999938964844,
+      336.79998779296875,
+      492.70001220703125,
+      375.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9581
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      449.8999938964844,
+      336.79998779296875,
+      492.70001220703125,
+      375.5
+     ],
+     "predicate": "holding",
+     "score": 0.9581
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      449.8999938964844,
+      336.79998779296875,
+      492.70001220703125,
+      375.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9553
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.19999694824219,
+      314.8999938964844,
+      1254.4000244140625,
+      719.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9542
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      119.5999984741211,
+      270.8999938964844,
+      395.79998779296875,
+      563.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9499
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      119.5999984741211,
+      270.8999938964844,
+      395.79998779296875,
+      563.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9499
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      119.5999984741211,
+      270.8999938964844,
+      395.79998779296875,
+      563.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9496
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      59.70000076293945,
+      61.900001525878906,
+      680.0999755859375,
+      740.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.946
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.8999938964844,
+      342.29998779296875,
+      477.0,
+      376.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7555
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.8999938964844,
+      342.29998779296875,
+      477.0,
+      376.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.7555
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.8999938964844,
+      342.29998779296875,
+      477.0,
+      376.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.7527
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      119.5999984741211,
+      270.8999938964844,
+      395.79998779296875,
+      563.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0024
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      119.5999984741211,
+      270.8999938964844,
+      395.79998779296875,
+      563.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0024
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      119.5999984741211,
+      270.8999938964844,
+      395.79998779296875,
+      563.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0024
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      264.70001220703125,
+      230.5,
+      518.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      264.70001220703125,
+      230.5,
+      518.0
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      264.70001220703125,
+      230.5,
+      518.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000195.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      100.0,
+      183.6999969482422,
+      975.2999877929688,
+      723.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9995
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      100.0,
+      183.6999969482422,
+      975.2999877929688,
+      723.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9995
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      266.79998779296875,
+      228.39999389648438,
+      518.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      266.79998779296875,
+      228.39999389648438,
+      518.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      266.79998779296875,
+      228.39999389648438,
+      518.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.29998779296875,
+      264.3999938964844,
+      608.5,
+      441.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9984
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.29998779296875,
+      264.3999938964844,
+      608.5,
+      441.70001220703125
+     ],
+     "predicate": "touching",
+     "score": 0.9984
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.29998779296875,
+      264.3999938964844,
+      608.5,
+      441.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9934
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      100.0,
+      183.6999969482422,
+      975.2999877929688,
+      723.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9339
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      444.20001220703125,
+      342.20001220703125,
+      494.0,
+      402.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7844
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      444.20001220703125,
+      342.20001220703125,
+      494.0,
+      402.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.7844
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      455.79998779296875,
+      344.5,
+      489.3999938964844,
+      383.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.653
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      455.79998779296875,
+      344.5,
+      489.3999938964844,
+      383.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.653
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      455.79998779296875,
+      344.5,
+      489.3999938964844,
+      383.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.6286
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      444.20001220703125,
+      342.20001220703125,
+      494.0,
+      402.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.5775
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      446.29998779296875,
+      347.79998779296875,
+      480.70001220703125,
+      382.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4458
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      446.29998779296875,
+      347.79998779296875,
+      480.70001220703125,
+      382.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.4458
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      446.29998779296875,
+      347.79998779296875,
+      480.70001220703125,
+      382.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.426
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      266.79998779296875,
+      228.39999389648438,
+      518.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      266.79998779296875,
+      228.39999389648438,
+      518.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      266.79998779296875,
+      228.39999389648438,
+      518.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000210.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      46.900001525878906,
+      271.20001220703125,
+      1144.5999755859375,
+      710.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      46.900001525878906,
+      271.20001220703125,
+      1144.5999755859375,
+      710.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5,
+      265.20001220703125,
+      230.5,
+      520.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5,
+      265.20001220703125,
+      230.5,
+      520.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5,
+      265.20001220703125,
+      230.5,
+      520.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      433.29998779296875,
+      260.70001220703125,
+      605.7000122070312,
+      442.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9985
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      433.29998779296875,
+      260.70001220703125,
+      605.7000122070312,
+      442.3999938964844
+     ],
+     "predicate": "touching",
+     "score": 0.9985
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      433.29998779296875,
+      260.70001220703125,
+      605.7000122070312,
+      442.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9941
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      447.70001220703125,
+      333.5,
+      497.20001220703125,
+      381.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.984
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      447.70001220703125,
+      333.5,
+      497.20001220703125,
+      381.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.984
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      447.70001220703125,
+      333.5,
+      497.20001220703125,
+      381.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9695
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      46.900001525878906,
+      271.20001220703125,
+      1144.5999755859375,
+      710.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9381
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0,
+      276.70001220703125,
+      393.70001220703125,
+      560.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9348
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0,
+      276.70001220703125,
+      393.70001220703125,
+      560.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9348
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.0,
+      276.70001220703125,
+      393.70001220703125,
+      560.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9345
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0,
+      276.70001220703125,
+      393.70001220703125,
+      560.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0021
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0,
+      276.70001220703125,
+      393.70001220703125,
+      560.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0021
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.0,
+      276.70001220703125,
+      393.70001220703125,
+      560.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0021
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.5,
+      265.20001220703125,
+      230.5,
+      520.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.5,
+      265.20001220703125,
+      230.5,
+      520.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.5,
+      265.20001220703125,
+      230.5,
+      520.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000225.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      66.9000015258789,
+      300.5,
+      1185.699951171875,
+      709.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      66.9000015258789,
+      300.5,
+      1185.699951171875,
+      709.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.69999694824219,
+      267.20001220703125,
+      228.60000610351562,
+      520.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.69999694824219,
+      267.20001220703125,
+      228.60000610351562,
+      520.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.69999694824219,
+      267.20001220703125,
+      228.60000610351562,
+      520.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      437.70001220703125,
+      263.3999938964844,
+      604.0,
+      442.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9986
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      437.70001220703125,
+      263.3999938964844,
+      604.0,
+      442.6000061035156
+     ],
+     "predicate": "touching",
+     "score": 0.9986
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.29998779296875,
+      333.8999938964844,
+      493.70001220703125,
+      375.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9954
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.29998779296875,
+      333.8999938964844,
+      493.70001220703125,
+      375.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.9954
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      437.70001220703125,
+      263.3999938964844,
+      604.0,
+      442.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9953
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.29998779296875,
+      333.8999938964844,
+      493.70001220703125,
+      375.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9928
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      66.9000015258789,
+      300.5,
+      1185.699951171875,
+      709.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9672
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      65.5,
+      49.400001525878906,
+      667.7000122070312,
+      724.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9414
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      65.5,
+      49.400001525878906,
+      667.7000122070312,
+      724.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9414
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.4000015258789,
+      276.70001220703125,
+      393.1000061035156,
+      563.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9222
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.4000015258789,
+      276.70001220703125,
+      393.1000061035156,
+      563.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9222
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      118.4000015258789,
+      276.70001220703125,
+      393.1000061035156,
+      563.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9219
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      65.5,
+      49.400001525878906,
+      667.7000122070312,
+      724.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9168
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      431.0,
+      325.5,
+      503.3999938964844,
+      413.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8564
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      431.0,
+      325.5,
+      503.3999938964844,
+      413.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.8564
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      431.0,
+      325.5,
+      503.3999938964844,
+      413.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.8543
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.4000015258789,
+      276.70001220703125,
+      393.1000061035156,
+      563.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0026
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.4000015258789,
+      276.70001220703125,
+      393.1000061035156,
+      563.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0026
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      118.4000015258789,
+      276.70001220703125,
+      393.1000061035156,
+      563.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0026
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.69999694824219,
+      267.20001220703125,
+      228.60000610351562,
+      520.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.69999694824219,
+      267.20001220703125,
+      228.60000610351562,
+      520.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.69999694824219,
+      267.20001220703125,
+      228.60000610351562,
+      520.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000240.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      153.60000610351562,
+      328.8999938964844,
+      1304.5999755859375,
+      724.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      153.60000610351562,
+      328.8999938964844,
+      1304.5999755859375,
+      724.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      85.19999694824219,
+      50.5,
+      853.9000244140625,
+      749.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9996
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      85.19999694824219,
+      50.5,
+      853.9000244140625,
+      749.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9996
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      266.5,
+      226.5,
+      518.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      266.5,
+      226.5,
+      518.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      266.5,
+      226.5,
+      518.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.0,
+      333.0,
+      501.20001220703125,
+      380.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9909
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.0,
+      333.0,
+      501.20001220703125,
+      380.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.9909
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.0,
+      333.0,
+      501.20001220703125,
+      380.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9875
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.8999938964844,
+      282.29998779296875,
+      605.7999877929688,
+      442.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9852
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.8999938964844,
+      282.29998779296875,
+      605.7999877929688,
+      442.29998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9852
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.8999938964844,
+      282.29998779296875,
+      605.7999877929688,
+      442.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9832
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      153.60000610351562,
+      328.8999938964844,
+      1304.5999755859375,
+      724.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9353
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      85.19999694824219,
+      50.5,
+      853.9000244140625,
+      749.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9102
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.8999938964844,
+      325.8999938964844,
+      505.0,
+      426.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7064
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.8999938964844,
+      325.8999938964844,
+      505.0,
+      426.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.7064
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.8999938964844,
+      325.8999938964844,
+      505.0,
+      426.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.704
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      266.5,
+      226.5,
+      518.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      266.5,
+      226.5,
+      518.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      266.5,
+      226.5,
+      518.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000255.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      69.9000015258789,
+      320.0,
+      1305.699951171875,
+      714.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      69.9000015258789,
+      320.0,
+      1305.699951171875,
+      714.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.80000305175781,
+      267.79998779296875,
+      228.1999969482422,
+      521.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.80000305175781,
+      267.79998779296875,
+      228.1999969482422,
+      521.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.80000305175781,
+      267.79998779296875,
+      228.1999969482422,
+      521.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      57.5,
+      59.29999923706055,
+      689.9000244140625,
+      736.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.995
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      57.5,
+      59.29999923706055,
+      689.9000244140625,
+      736.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.995
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      442.29998779296875,
+      333.3999938964844,
+      499.29998779296875,
+      379.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.987
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      442.29998779296875,
+      333.3999938964844,
+      499.29998779296875,
+      379.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.987
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.6000061035156,
+      282.79998779296875,
+      603.0,
+      441.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9868
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.6000061035156,
+      282.79998779296875,
+      603.0,
+      441.6000061035156
+     ],
+     "predicate": "touching",
+     "score": 0.9868
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.6000061035156,
+      282.79998779296875,
+      603.0,
+      441.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9855
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      442.29998779296875,
+      333.3999938964844,
+      499.29998779296875,
+      379.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9842
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      69.9000015258789,
+      320.0,
+      1305.699951171875,
+      714.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9391
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      57.5,
+      59.29999923706055,
+      689.9000244140625,
+      736.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9344
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      273.0,
+      393.70001220703125,
+      569.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.7933
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      273.0,
+      393.70001220703125,
+      569.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.7933
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      273.0,
+      393.70001220703125,
+      569.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.7931
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      273.0,
+      393.70001220703125,
+      569.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0034
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      273.0,
+      393.70001220703125,
+      569.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0034
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      273.0,
+      393.70001220703125,
+      569.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0034
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.80000305175781,
+      267.79998779296875,
+      228.1999969482422,
+      521.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.80000305175781,
+      267.79998779296875,
+      228.1999969482422,
+      521.7000122070312
+     ],
+     "predicate": "behind",
+     "score": 0.0003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.80000305175781,
+      267.79998779296875,
+      228.1999969482422,
+      521.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0003
+    }
+   ]
+  },
+  {
+   "frame": "000270.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      92.0,
+      284.6000061035156,
+      1182.5,
+      715.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      92.0,
+      284.6000061035156,
+      1182.5,
+      715.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5999984741211,
+      265.0,
+      228.5,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5999984741211,
+      265.0,
+      228.5,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5999984741211,
+      265.0,
+      228.5,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.6000061035156,
+      332.8999938964844,
+      499.1000061035156,
+      380.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9897
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.6000061035156,
+      332.8999938964844,
+      499.1000061035156,
+      380.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.9897
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.0,
+      284.79998779296875,
+      604.2999877929688,
+      442.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9888
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.0,
+      284.79998779296875,
+      604.2999877929688,
+      442.5
+     ],
+     "predicate": "touching",
+     "score": 0.9888
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.0,
+      284.79998779296875,
+      604.2999877929688,
+      442.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9878
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.6000061035156,
+      332.8999938964844,
+      499.1000061035156,
+      380.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9876
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      92.0,
+      284.6000061035156,
+      1182.5,
+      715.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9595
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      432.20001220703125,
+      328.1000061035156,
+      506.5,
+      428.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.873
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      432.20001220703125,
+      328.1000061035156,
+      506.5,
+      428.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.873
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      432.20001220703125,
+      328.1000061035156,
+      506.5,
+      428.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.8712
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.5999984741211,
+      265.0,
+      228.5,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.5999984741211,
+      265.0,
+      228.5,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.5999984741211,
+      265.0,
+      228.5,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000285.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      54.0,
+      301.0,
+      1185.199951171875,
+      709.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      54.0,
+      301.0,
+      1185.199951171875,
+      709.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      266.8999938964844,
+      230.1999969482422,
+      523.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      266.8999938964844,
+      230.1999969482422,
+      523.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      266.8999938964844,
+      230.1999969482422,
+      523.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.8999938964844,
+      331.1000061035156,
+      503.5,
+      380.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9818
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.8999938964844,
+      331.1000061035156,
+      503.5,
+      380.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.9818
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.8999938964844,
+      331.1000061035156,
+      503.5,
+      380.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9797
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      438.20001220703125,
+      283.5,
+      605.2999877929688,
+      441.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9782
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      438.20001220703125,
+      283.5,
+      605.2999877929688,
+      441.6000061035156
+     ],
+     "predicate": "touching",
+     "score": 0.9782
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      438.20001220703125,
+      283.5,
+      605.2999877929688,
+      441.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.977
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      54.0,
+      301.0,
+      1185.199951171875,
+      709.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9156
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.5,
+      319.6000061035156,
+      515.7999877929688,
+      432.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7326
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.5,
+      319.6000061035156,
+      515.7999877929688,
+      432.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.7326
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.5,
+      319.6000061035156,
+      515.7999877929688,
+      432.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.7312
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      266.8999938964844,
+      230.1999969482422,
+      523.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      266.8999938964844,
+      230.1999969482422,
+      523.7999877929688
+     ],
+     "predicate": "behind",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      266.8999938964844,
+      230.1999969482422,
+      523.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000300.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      67.80000305175781,
+      297.79998779296875,
+      1193.0,
+      710.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      67.80000305175781,
+      297.79998779296875,
+      1193.0,
+      710.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      265.5,
+      230.1999969482422,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9987
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      265.5,
+      230.1999969482422,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9987
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.19999694824219,
+      265.5,
+      230.1999969482422,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9985
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.0,
+      269.79998779296875,
+      392.29998779296875,
+      554.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9948
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.0,
+      269.79998779296875,
+      392.29998779296875,
+      554.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9948
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.0,
+      269.79998779296875,
+      392.29998779296875,
+      554.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9946
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      438.3999938964844,
+      326.5,
+      504.8999938964844,
+      383.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9807
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      438.3999938964844,
+      326.5,
+      504.8999938964844,
+      383.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.9807
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      438.3999938964844,
+      326.5,
+      504.8999938964844,
+      383.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9789
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      67.80000305175781,
+      297.79998779296875,
+      1193.0,
+      710.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9144
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.0,
+      269.79998779296875,
+      392.29998779296875,
+      554.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0009
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.0,
+      269.79998779296875,
+      392.29998779296875,
+      554.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0009
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.0,
+      269.79998779296875,
+      392.29998779296875,
+      554.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0009
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      265.5,
+      230.1999969482422,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0008
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      265.5,
+      230.1999969482422,
+      519.5
+     ],
+     "predicate": "behind",
+     "score": 0.0008
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.19999694824219,
+      265.5,
+      230.1999969482422,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0008
+    }
+   ]
+  },
+  {
+   "frame": "000315.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.9000015258789,
+      263.29998779296875,
+      228.1999969482422,
+      521.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.9000015258789,
+      263.29998779296875,
+      228.1999969482422,
+      521.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.9000015258789,
+      263.29998779296875,
+      228.1999969482422,
+      521.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9988
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      89.5,
+      202.8000030517578,
+      955.2999877929688,
+      722.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9985
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      89.5,
+      202.8000030517578,
+      955.2999877929688,
+      722.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9985
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.8999938964844,
+      290.29998779296875,
+      606.7000122070312,
+      442.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9807
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.8999938964844,
+      290.29998779296875,
+      606.7000122070312,
+      442.5
+     ],
+     "predicate": "holding",
+     "score": 0.9807
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      435.8999938964844,
+      290.29998779296875,
+      606.7000122070312,
+      442.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9798
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.8999938964844,
+      329.0,
+      502.0,
+      379.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9542
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.8999938964844,
+      329.0,
+      502.0,
+      379.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.9542
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.8999938964844,
+      329.0,
+      502.0,
+      379.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.9529
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      89.5,
+      202.8000030517578,
+      955.2999877929688,
+      722.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9361
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      275.70001220703125,
+      396.70001220703125,
+      566.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.8861
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      275.70001220703125,
+      396.70001220703125,
+      566.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.8861
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      275.70001220703125,
+      396.70001220703125,
+      566.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8857
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      433.5,
+      315.3999938964844,
+      522.4000244140625,
+      432.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.6144
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      433.5,
+      315.3999938964844,
+      522.4000244140625,
+      432.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.6144
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      433.5,
+      315.3999938964844,
+      522.4000244140625,
+      432.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.6136
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      275.70001220703125,
+      396.70001220703125,
+      566.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.003
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      275.70001220703125,
+      396.70001220703125,
+      566.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.003
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      275.70001220703125,
+      396.70001220703125,
+      566.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.9000015258789,
+      263.29998779296875,
+      228.1999969482422,
+      521.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.9000015258789,
+      263.29998779296875,
+      228.1999969482422,
+      521.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.9000015258789,
+      263.29998779296875,
+      228.1999969482422,
+      521.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000330.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.69999694824219,
+      202.0,
+      958.9000244140625,
+      724.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.69999694824219,
+      202.0,
+      958.9000244140625,
+      724.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.9000015258789,
+      267.5,
+      228.0,
+      518.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.9000015258789,
+      267.5,
+      228.0,
+      518.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9993
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.9000015258789,
+      267.5,
+      228.0,
+      518.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9987
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.79998779296875,
+      288.5,
+      608.0999755859375,
+      443.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9765
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.79998779296875,
+      288.5,
+      608.0999755859375,
+      443.8999938964844
+     ],
+     "predicate": "touching",
+     "score": 0.9765
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.79998779296875,
+      288.5,
+      608.0999755859375,
+      443.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9753
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      90.69999694824219,
+      202.0,
+      958.9000244140625,
+      724.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9433
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.5,
+      327.79998779296875,
+      503.0,
+      379.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9433
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.5,
+      327.79998779296875,
+      503.0,
+      379.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.9433
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.5,
+      327.79998779296875,
+      503.0,
+      379.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9418
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      116.30000305175781,
+      279.3999938964844,
+      391.3999938964844,
+      562.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.935
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      116.30000305175781,
+      279.3999938964844,
+      391.3999938964844,
+      562.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.935
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      116.30000305175781,
+      279.3999938964844,
+      391.3999938964844,
+      562.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9345
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      432.6000061035156,
+      316.1000061035156,
+      516.4000244140625,
+      434.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5977
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      432.6000061035156,
+      316.1000061035156,
+      516.4000244140625,
+      434.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.5977
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      432.6000061035156,
+      316.1000061035156,
+      516.4000244140625,
+      434.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.5968
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      116.30000305175781,
+      279.3999938964844,
+      391.3999938964844,
+      562.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0018
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      116.30000305175781,
+      279.3999938964844,
+      391.3999938964844,
+      562.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0018
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      116.30000305175781,
+      279.3999938964844,
+      391.3999938964844,
+      562.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0018
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.9000015258789,
+      267.5,
+      228.0,
+      518.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.9000015258789,
+      267.5,
+      228.0,
+      518.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.9000015258789,
+      267.5,
+      228.0,
+      518.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000345.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      74.0999984741211,
+      315.6000061035156,
+      1297.699951171875,
+      714.5999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      74.0999984741211,
+      315.6000061035156,
+      1297.699951171875,
+      714.5999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      266.8999938964844,
+      227.8000030517578,
+      518.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      266.8999938964844,
+      227.8000030517578,
+      518.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      266.8999938964844,
+      227.8000030517578,
+      518.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9986
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.79998779296875,
+      286.0,
+      607.7999877929688,
+      444.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9803
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.79998779296875,
+      286.0,
+      607.7999877929688,
+      444.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.9803
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      434.79998779296875,
+      286.0,
+      607.7999877929688,
+      444.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9783
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.0,
+      329.29998779296875,
+      501.1000061035156,
+      380.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9546
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.0,
+      329.29998779296875,
+      501.1000061035156,
+      380.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.9546
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.0,
+      329.29998779296875,
+      501.1000061035156,
+      380.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9526
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      74.0999984741211,
+      315.6000061035156,
+      1297.699951171875,
+      714.5999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9318
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.400001525878906,
+      71.69999694824219,
+      680.4000244140625,
+      716.0
+     ],
+     "predicate": "beneath",
+     "score": 0.8812
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.400001525878906,
+      71.69999694824219,
+      680.4000244140625,
+      716.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.8812
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.400001525878906,
+      71.69999694824219,
+      680.4000244140625,
+      716.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8407
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      429.3999938964844,
+      322.5,
+      508.3999938964844,
+      415.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.64
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      429.3999938964844,
+      322.5,
+      508.3999938964844,
+      415.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.64
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      429.3999938964844,
+      322.5,
+      508.3999938964844,
+      415.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.6384
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      113.80000305175781,
+      272.29998779296875,
+      399.5,
+      572.0999755859375
+     ],
+     "predicate": "beneath",
+     "score": 0.4425
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      113.80000305175781,
+      272.29998779296875,
+      399.5,
+      572.0999755859375
+     ],
+     "predicate": "sitting_on",
+     "score": 0.4425
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      113.80000305175781,
+      272.29998779296875,
+      399.5,
+      572.0999755859375
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.4422
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      429.3999938964844,
+      322.5,
+      508.3999938964844,
+      415.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.2412
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      429.3999938964844,
+      322.5,
+      508.3999938964844,
+      415.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.2412
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      429.3999938964844,
+      322.5,
+      508.3999938964844,
+      415.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.2404
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      266.8999938964844,
+      227.8000030517578,
+      518.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      266.8999938964844,
+      227.8000030517578,
+      518.9000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      266.8999938964844,
+      227.8000030517578,
+      518.9000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  },
+  {
+   "frame": "000360.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      162.6999969482422,
+      334.29998779296875,
+      1324.199951171875,
+      724.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      162.6999969482422,
+      334.29998779296875,
+      1324.199951171875,
+      724.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9998
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      70.0999984741211,
+      60.099998474121094,
+      844.5999755859375,
+      741.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      70.0999984741211,
+      60.099998474121094,
+      844.5999755859375,
+      741.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.69999694824219,
+      263.8999938964844,
+      227.60000610351562,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.69999694824219,
+      263.8999938964844,
+      227.60000610351562,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.69999694824219,
+      263.8999938964844,
+      227.60000610351562,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9986
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.1000061035156,
+      286.29998779296875,
+      602.5999755859375,
+      443.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9392
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.1000061035156,
+      286.29998779296875,
+      602.5999755859375,
+      443.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.9392
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.1000061035156,
+      286.29998779296875,
+      602.5999755859375,
+      443.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.9376
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5,
+      270.1000061035156,
+      400.6000061035156,
+      565.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.8947
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5,
+      270.1000061035156,
+      400.6000061035156,
+      565.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.8947
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.5,
+      270.1000061035156,
+      400.6000061035156,
+      565.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8944
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      162.6999969482422,
+      334.29998779296875,
+      1324.199951171875,
+      724.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8382
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      433.70001220703125,
+      324.29998779296875,
+      500.79998779296875,
+      392.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7707
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      433.70001220703125,
+      324.29998779296875,
+      500.79998779296875,
+      392.0
+     ],
+     "predicate": "holding",
+     "score": 0.7707
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      433.70001220703125,
+      324.29998779296875,
+      500.79998779296875,
+      392.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.769
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      70.0999984741211,
+      60.099998474121094,
+      844.5999755859375,
+      741.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.7639
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      427.29998779296875,
+      318.3999938964844,
+      507.6000061035156,
+      415.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4564
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      427.29998779296875,
+      318.3999938964844,
+      507.6000061035156,
+      415.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.4564
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      427.29998779296875,
+      318.3999938964844,
+      507.6000061035156,
+      415.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.455
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      426.1000061035156,
+      317.3999938964844,
+      505.3999938964844,
+      410.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.3524
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      426.1000061035156,
+      317.3999938964844,
+      505.3999938964844,
+      410.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.3524
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      426.1000061035156,
+      317.3999938964844,
+      505.3999938964844,
+      410.70001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.3512
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      121.5,
+      270.1000061035156,
+      400.6000061035156,
+      565.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0034
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      121.5,
+      270.1000061035156,
+      400.6000061035156,
+      565.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0034
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      121.5,
+      270.1000061035156,
+      400.6000061035156,
+      565.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0034
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.69999694824219,
+      263.8999938964844,
+      227.60000610351562,
+      519.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0007
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.69999694824219,
+      263.8999938964844,
+      227.60000610351562,
+      519.5
+     ],
+     "predicate": "beneath",
+     "score": 0.0007
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.69999694824219,
+      263.8999938964844,
+      227.60000610351562,
+      519.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0007
+    }
+   ]
+  },
+  {
+   "frame": "000375.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      111.5,
+      279.3999938964844,
+      1145.0,
+      725.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 1.0
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      111.5,
+      279.3999938964844,
+      1145.0,
+      725.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 1.0
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      119.9000015258789,
+      261.6000061035156,
+      227.1999969482422,
+      519.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      119.9000015258789,
+      261.6000061035156,
+      227.1999969482422,
+      519.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      119.9000015258789,
+      261.6000061035156,
+      227.1999969482422,
+      519.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9988
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.0,
+      262.0,
+      601.7000122070312,
+      441.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9887
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.0,
+      262.0,
+      601.7000122070312,
+      441.1000061035156
+     ],
+     "predicate": "touching",
+     "score": 0.9887
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      439.0,
+      262.0,
+      601.7000122070312,
+      441.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.9863
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      111.5,
+      279.3999938964844,
+      1145.0,
+      725.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9053
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.70001220703125,
+      327.0,
+      499.5,
+      383.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8929
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.70001220703125,
+      327.0,
+      499.5,
+      383.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.8929
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.0999984741211,
+      264.3999938964844,
+      404.1000061035156,
+      568.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.8914
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.0999984741211,
+      264.3999938964844,
+      404.1000061035156,
+      568.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.8914
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.0999984741211,
+      264.3999938964844,
+      404.1000061035156,
+      568.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8913
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.70001220703125,
+      327.0,
+      499.5,
+      383.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.8907
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      465.5,
+      333.20001220703125,
+      499.3999938964844,
+      368.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.868
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      465.5,
+      333.20001220703125,
+      499.3999938964844,
+      368.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.868
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      465.5,
+      333.20001220703125,
+      499.3999938964844,
+      368.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.8654
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.0,
+      320.6000061035156,
+      509.5,
+      393.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5299
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.0,
+      320.6000061035156,
+      509.5,
+      393.0
+     ],
+     "predicate": "holding",
+     "score": 0.5299
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.0,
+      320.6000061035156,
+      509.5,
+      393.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.5286
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      120.0999984741211,
+      264.3999938964844,
+      404.1000061035156,
+      568.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0039
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      120.0999984741211,
+      264.3999938964844,
+      404.1000061035156,
+      568.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0039
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      120.0999984741211,
+      264.3999938964844,
+      404.1000061035156,
+      568.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0039
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      119.9000015258789,
+      261.6000061035156,
+      227.1999969482422,
+      519.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0006
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      119.9000015258789,
+      261.6000061035156,
+      227.1999969482422,
+      519.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.0006
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      119.9000015258789,
+      261.6000061035156,
+      227.1999969482422,
+      519.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0006
+    }
+   ]
+  },
+  {
+   "frame": "000390.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      35.79999923706055,
+      68.5999984741211,
+      1193.300048828125,
+      698.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9995
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      35.79999923706055,
+      68.5999984741211,
+      1193.300048828125,
+      698.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9995
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      267.5,
+      228.60000610351562,
+      522.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      267.5,
+      228.60000610351562,
+      522.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.0,
+      267.5,
+      228.60000610351562,
+      522.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.79998779296875,
+      274.1000061035156,
+      605.0,
+      443.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9751
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.79998779296875,
+      274.1000061035156,
+      605.0,
+      443.79998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9751
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.79998779296875,
+      274.1000061035156,
+      605.0,
+      443.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9657
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      452.8999938964844,
+      344.3999938964844,
+      495.6000061035156,
+      383.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7953
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      452.8999938964844,
+      344.3999938964844,
+      495.6000061035156,
+      383.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.7953
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      452.8999938964844,
+      344.3999938964844,
+      495.6000061035156,
+      383.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.7855
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      472.29998779296875,
+      338.70001220703125,
+      501.3999938964844,
+      370.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7798
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      472.29998779296875,
+      338.70001220703125,
+      501.3999938964844,
+      370.0
+     ],
+     "predicate": "holding",
+     "score": 0.7798
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      467.29998779296875,
+      358.6000061035156,
+      500.0,
+      390.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7697
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      467.29998779296875,
+      358.6000061035156,
+      500.0,
+      390.0
+     ],
+     "predicate": "holding",
+     "score": 0.7697
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      472.29998779296875,
+      338.70001220703125,
+      501.3999938964844,
+      370.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.7684
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      467.29998779296875,
+      358.6000061035156,
+      500.0,
+      390.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.7581
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      35.79999923706055,
+      68.5999984741211,
+      1193.300048828125,
+      698.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.7528
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.20001220703125,
+      357.1000061035156,
+      504.0,
+      402.3999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7349
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.20001220703125,
+      357.1000061035156,
+      504.0,
+      402.3999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.7349
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.20001220703125,
+      357.1000061035156,
+      504.0,
+      402.3999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.7258
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      439.70001220703125,
+      325.20001220703125,
+      501.20001220703125,
+      374.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4979
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      439.70001220703125,
+      325.20001220703125,
+      501.20001220703125,
+      374.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.4979
+    },
+    {
+     "subject": "person",
+     "object": "picture",
+     "object_box": [
+      439.70001220703125,
+      325.20001220703125,
+      501.20001220703125,
+      374.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.4891
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      267.5,
+      228.60000610351562,
+      522.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      267.5,
+      228.60000610351562,
+      522.2000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.0,
+      267.5,
+      228.60000610351562,
+      522.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000405.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.5,
+      321.0,
+      1294.0999755859375,
+      715.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.5,
+      321.0,
+      1294.0999755859375,
+      715.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9994
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      267.20001220703125,
+      229.1999969482422,
+      520.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      267.20001220703125,
+      229.1999969482422,
+      520.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      267.20001220703125,
+      229.1999969482422,
+      520.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9989
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.400001525878906,
+      62.20000076293945,
+      701.9000244140625,
+      736.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9961
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.400001525878906,
+      62.20000076293945,
+      701.9000244140625,
+      736.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9961
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.29998779296875,
+      259.79998779296875,
+      603.0,
+      432.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9948
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.29998779296875,
+      259.79998779296875,
+      603.0,
+      432.79998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9948
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      436.29998779296875,
+      259.79998779296875,
+      603.0,
+      432.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.978
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.400001525878906,
+      62.20000076293945,
+      701.9000244140625,
+      736.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9182
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      53.5,
+      321.0,
+      1294.0999755859375,
+      715.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9177
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.29998779296875,
+      336.3999938964844,
+      479.0,
+      374.8999938964844
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8596
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.29998779296875,
+      336.3999938964844,
+      479.0,
+      374.8999938964844
+     ],
+     "predicate": "holding",
+     "score": 0.8596
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      441.29998779296875,
+      336.3999938964844,
+      479.0,
+      374.8999938964844
+     ],
+     "predicate": "looking_at",
+     "score": 0.8417
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      270.6000061035156,
+      397.8999938964844,
+      571.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.8344
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      270.6000061035156,
+      397.8999938964844,
+      571.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.8344
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      115.9000015258789,
+      270.6000061035156,
+      397.8999938964844,
+      571.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8342
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      451.8999938964844,
+      353.8999938964844,
+      498.0,
+      391.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8323
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      451.8999938964844,
+      353.8999938964844,
+      498.0,
+      391.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.8323
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      451.8999938964844,
+      353.8999938964844,
+      498.0,
+      391.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.8155
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.8999938964844,
+      324.3999938964844,
+      499.0,
+      398.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5188
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.8999938964844,
+      324.3999938964844,
+      499.0,
+      398.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.5188
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      434.8999938964844,
+      324.3999938964844,
+      499.0,
+      398.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.5117
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      270.6000061035156,
+      397.8999938964844,
+      571.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.003
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      270.6000061035156,
+      397.8999938964844,
+      571.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.003
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      115.9000015258789,
+      270.6000061035156,
+      397.8999938964844,
+      571.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.003
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      267.20001220703125,
+      229.1999969482422,
+      520.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      267.20001220703125,
+      229.1999969482422,
+      520.4000244140625
+     ],
+     "predicate": "behind",
+     "score": 0.0005
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      267.20001220703125,
+      229.1999969482422,
+      520.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0005
+    }
+   ]
+  },
+  {
+   "frame": "000420.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      50.099998474121094,
+      268.5,
+      1149.0999755859375,
+      711.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      50.099998474121094,
+      268.5,
+      1149.0999755859375,
+      711.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      267.1000061035156,
+      224.6999969482422,
+      518.5
+     ],
+     "predicate": "beneath",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      267.1000061035156,
+      224.6999969482422,
+      518.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.30000305175781,
+      267.1000061035156,
+      224.6999969482422,
+      518.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9987
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.29998779296875,
+      265.70001220703125,
+      601.0,
+      441.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9981
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.29998779296875,
+      265.70001220703125,
+      601.0,
+      441.29998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9981
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.29998779296875,
+      265.70001220703125,
+      601.0,
+      441.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9889
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.79998779296875,
+      328.5,
+      497.3999938964844,
+      381.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9755
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.79998779296875,
+      328.5,
+      497.3999938964844,
+      381.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.9755
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      444.79998779296875,
+      328.5,
+      497.3999938964844,
+      381.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9682
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      50.099998474121094,
+      268.5,
+      1149.0999755859375,
+      711.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9142
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      267.1000061035156,
+      224.6999969482422,
+      518.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0006
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      267.1000061035156,
+      224.6999969482422,
+      518.5
+     ],
+     "predicate": "behind",
+     "score": 0.0006
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.30000305175781,
+      267.1000061035156,
+      224.6999969482422,
+      518.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0006
+    }
+   ]
+  },
+  {
+   "frame": "000435.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      78.5999984741211,
+      294.70001220703125,
+      1184.9000244140625,
+      712.7999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      78.5999984741211,
+      294.70001220703125,
+      1184.9000244140625,
+      712.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      266.79998779296875,
+      227.6999969482422,
+      522.2000122070312
+     ],
+     "predicate": "behind",
+     "score": 0.9988
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      266.79998779296875,
+      227.6999969482422,
+      522.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9988
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      120.80000305175781,
+      266.79998779296875,
+      227.6999969482422,
+      522.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9987
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      78.5999984741211,
+      294.70001220703125,
+      1184.9000244140625,
+      712.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9508
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      437.79998779296875,
+      320.5,
+      495.6000061035156,
+      392.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8508
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      437.79998779296875,
+      320.5,
+      495.6000061035156,
+      392.0
+     ],
+     "predicate": "holding",
+     "score": 0.8508
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      437.79998779296875,
+      320.5,
+      495.6000061035156,
+      392.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.8409
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      433.1000061035156,
+      319.70001220703125,
+      508.70001220703125,
+      383.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8319
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      433.1000061035156,
+      319.70001220703125,
+      508.70001220703125,
+      383.5
+     ],
+     "predicate": "holding",
+     "score": 0.8319
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      433.1000061035156,
+      319.70001220703125,
+      508.70001220703125,
+      383.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.8182
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      432.3999938964844,
+      370.8999938964844,
+      457.1000061035156,
+      401.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.6668
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      432.3999938964844,
+      370.8999938964844,
+      457.1000061035156,
+      401.0
+     ],
+     "predicate": "holding",
+     "score": 0.6668
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      432.3999938964844,
+      370.8999938964844,
+      457.1000061035156,
+      401.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.6253
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      436.5,
+      361.79998779296875,
+      470.1000061035156,
+      400.6000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.4096
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      436.5,
+      361.79998779296875,
+      470.1000061035156,
+      400.6000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.4096
+    },
+    {
+     "subject": "person",
+     "object": "medicine",
+     "object_box": [
+      436.5,
+      361.79998779296875,
+      470.1000061035156,
+      400.6000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.3811
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      266.79998779296875,
+      227.6999969482422,
+      522.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0007
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      266.79998779296875,
+      227.6999969482422,
+      522.2000122070312
+     ],
+     "predicate": "behind",
+     "score": 0.0007
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      120.80000305175781,
+      266.79998779296875,
+      227.6999969482422,
+      522.2000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0007
+    }
+   ]
+  },
+  {
+   "frame": "000450.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.70000076293945,
+      288.79998779296875,
+      1188.699951171875,
+      710.4000244140625
+     ],
+     "predicate": "beneath",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.70000076293945,
+      288.79998779296875,
+      1188.699951171875,
+      710.4000244140625
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      122.4000015258789,
+      270.70001220703125,
+      229.3000030517578,
+      521.7999877929688
+     ],
+     "predicate": "behind",
+     "score": 0.9986
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      122.4000015258789,
+      270.70001220703125,
+      229.3000030517578,
+      521.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9986
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      122.4000015258789,
+      270.70001220703125,
+      229.3000030517578,
+      521.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9985
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      280.79998779296875,
+      604.2999877929688,
+      436.29998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9858
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      280.79998779296875,
+      604.2999877929688,
+      436.29998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.9858
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      440.0,
+      280.79998779296875,
+      604.2999877929688,
+      436.29998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9698
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      437.29998779296875,
+      321.1000061035156,
+      500.3999938964844,
+      383.1000061035156
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9374
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      437.29998779296875,
+      321.1000061035156,
+      500.3999938964844,
+      383.1000061035156
+     ],
+     "predicate": "holding",
+     "score": 0.9374
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      437.29998779296875,
+      321.1000061035156,
+      500.3999938964844,
+      383.1000061035156
+     ],
+     "predicate": "looking_at",
+     "score": 0.921
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.70000076293945,
+      288.79998779296875,
+      1188.699951171875,
+      710.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.8589
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      431.1000061035156,
+      316.5,
+      501.79998779296875,
+      387.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.6484
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      431.1000061035156,
+      316.5,
+      501.79998779296875,
+      387.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.6484
+    },
+    {
+     "subject": "person",
+     "object": "book",
+     "object_box": [
+      431.1000061035156,
+      316.5,
+      501.79998779296875,
+      387.20001220703125
+     ],
+     "predicate": "looking_at",
+     "score": 0.6329
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      122.4000015258789,
+      270.70001220703125,
+      229.3000030517578,
+      521.7999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0008
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      122.4000015258789,
+      270.70001220703125,
+      229.3000030517578,
+      521.7999877929688
+     ],
+     "predicate": "behind",
+     "score": 0.0008
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      122.4000015258789,
+      270.70001220703125,
+      229.3000030517578,
+      521.7999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0008
+    }
+   ]
+  },
+  {
+   "frame": "000465.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.400001525878906,
+      298.3999938964844,
+      1186.0999755859375,
+      710.5
+     ],
+     "predicate": "beneath",
+     "score": 1.0
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.400001525878906,
+      298.3999938964844,
+      1186.0999755859375,
+      710.5
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9999
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      270.0,
+      228.10000610351562,
+      519.0
+     ],
+     "predicate": "beneath",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      270.0,
+      228.10000610351562,
+      519.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9992
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      121.4000015258789,
+      270.0,
+      228.10000610351562,
+      519.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9991
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      62.70000076293945,
+      64.9000015258789,
+      666.2999877929688,
+      744.7000122070312
+     ],
+     "predicate": "beneath",
+     "score": 0.9825
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      62.70000076293945,
+      64.9000015258789,
+      666.2999877929688,
+      744.7000122070312
+     ],
+     "predicate": "sitting_on",
+     "score": 0.9825
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      442.5,
+      276.6000061035156,
+      605.2000122070312,
+      441.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9795
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      442.5,
+      276.6000061035156,
+      605.2000122070312,
+      441.79998779296875
+     ],
+     "predicate": "touching",
+     "score": 0.9795
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      442.5,
+      276.6000061035156,
+      605.2000122070312,
+      441.79998779296875
+     ],
+     "predicate": "looking_at",
+     "score": 0.9733
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      60.400001525878906,
+      298.3999938964844,
+      1186.0999755859375,
+      710.5
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9327
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      62.70000076293945,
+      64.9000015258789,
+      666.2999877929688,
+      744.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.9259
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.29998779296875,
+      326.29998779296875,
+      504.5,
+      379.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9162
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.29998779296875,
+      326.29998779296875,
+      504.5,
+      379.5
+     ],
+     "predicate": "holding",
+     "score": 0.9162
+    },
+    {
+     "subject": "person",
+     "object": "phone/camera",
+     "object_box": [
+      443.29998779296875,
+      326.29998779296875,
+      504.5,
+      379.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9097
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      116.0999984741211,
+      275.3999938964844,
+      389.0,
+      569.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.7892
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      116.0999984741211,
+      275.3999938964844,
+      389.0,
+      569.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.7892
+    },
+    {
+     "subject": "person",
+     "object": "chair",
+     "object_box": [
+      116.0999984741211,
+      275.3999938964844,
+      389.0,
+      569.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.7891
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      116.0999984741211,
+      275.3999938964844,
+      389.0,
+      569.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0024
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      116.0999984741211,
+      275.3999938964844,
+      389.0,
+      569.2999877929688
+     ],
+     "predicate": "beneath",
+     "score": 0.0024
+    },
+    {
+     "subject": "person",
+     "object": "sofa/couch",
+     "object_box": [
+      116.0999984741211,
+      275.3999938964844,
+      389.0,
+      569.2999877929688
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0024
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      270.0,
+      228.10000610351562,
+      519.0
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      270.0,
+      228.10000610351562,
+      519.0
+     ],
+     "predicate": "behind",
+     "score": 0.0004
+    },
+    {
+     "subject": "person",
+     "object": "mirror",
+     "object_box": [
+      121.4000015258789,
+      270.0,
+      228.10000610351562,
+      519.0
+     ],
+     "predicate": "sitting_on",
+     "score": 0.0004
+    }
+   ]
+  }
+ ]
+}

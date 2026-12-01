@@ -1,0 +1,2775 @@
+{
+ "model": "STTran (sgdet), checkpoint sttran_sgdet.tar",
+ "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+ "frames": 40,
+ "detector_ms_total": 4355.3,
+ "sttran_ms_total": 1630.9,
+ "missing_keys": [
+  "object_classifier.decoder_lin.0.weight",
+  "object_classifier.decoder_lin.0.bias",
+  "object_classifier.decoder_lin.1.weight",
+  "object_classifier.decoder_lin.1.bias",
+  "object_classifier.decoder_lin.1.running_mean",
+  "object_classifier.decoder_lin.1.running_var",
+  "object_classifier.decoder_lin.3.weight",
+  "object_classifier.decoder_lin.3.bias"
+ ],
+ "unexpected_keys": [
+  "object_classifier.decoder_lin.weight",
+  "object_classifier.decoder_lin.bias",
+  "glocal_transformer.object_embedding.weight",
+  "glocal_transformer.sim_layer1.0.weight",
+  "glocal_transformer.sim_layer1.0.bias",
+  "glocal_transformer.sim_layer1.2.weight",
+  "glocal_transformer.sim_layer1.2.bias"
+ ],
+ "results": [
+  {
+   "frame": "000000.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      310.1000061035156,
+      11.699999809265137,
+      1279.199951171875,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9946
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      310.1000061035156,
+      11.699999809265137,
+      1279.199951171875,
+      718.7999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.9801
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      18.700000762939453,
+      250.8000030517578,
+      762.0,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8978
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.5,
+      132.6999969482422,
+      856.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8872
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      18.700000762939453,
+      250.8000030517578,
+      762.0,
+      718.7999877929688
+     ],
+     "predicate": "not_contacting",
+     "score": 0.7827
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.5,
+      132.6999969482422,
+      856.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "unsure",
+     "score": 0.71
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      310.1000061035156,
+      11.699999809265137,
+      1279.199951171875,
+      718.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.5844
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      18.700000762939453,
+      250.8000030517578,
+      762.0,
+      718.7999877929688
+     ],
+     "predicate": "unsure",
+     "score": 0.5428
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.5,
+      132.6999969482422,
+      856.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "other_relationship",
+     "score": 0.3335
+    }
+   ]
+  },
+  {
+   "frame": "000012.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      293.6000061035156,
+      24.799999237060547,
+      1284.0999755859375,
+      723.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9957
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      293.6000061035156,
+      24.799999237060547,
+      1284.0999755859375,
+      723.7999877929688
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9954
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.5,
+      138.0,
+      847.2999877929688,
+      726.5999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.886
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.5,
+      138.0,
+      847.2999877929688,
+      726.5999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.8813
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.5,
+      138.0,
+      847.2999877929688,
+      726.5999755859375
+     ],
+     "predicate": "unsure",
+     "score": 0.8436
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      293.6000061035156,
+      24.799999237060547,
+      1284.0999755859375,
+      723.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.5935
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      133.39999389648438,
+      289.1000061035156,
+      1226.0999755859375,
+      729.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5577
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      133.39999389648438,
+      289.1000061035156,
+      1226.0999755859375,
+      729.4000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.5575
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      133.39999389648438,
+      289.1000061035156,
+      1226.0999755859375,
+      729.4000244140625
+     ],
+     "predicate": "unsure",
+     "score": 0.4808
+    }
+   ]
+  },
+  {
+   "frame": "000024.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      26.799999237060547,
+      261.0,
+      845.2000122070312,
+      722.9000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9598
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      26.799999237060547,
+      261.0,
+      845.2000122070312,
+      722.9000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.9593
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.899999618530273,
+      130.8000030517578,
+      830.0,
+      728.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8815
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.899999618530273,
+      130.8000030517578,
+      830.0,
+      728.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.7507
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.899999618530273,
+      130.8000030517578,
+      830.0,
+      728.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.5875
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      26.799999237060547,
+      261.0,
+      845.2000122070312,
+      722.9000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.5351
+    }
+   ]
+  },
+  {
+   "frame": "000036.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      429.1000061035156,
+      227.6999969482422,
+      1263.699951171875,
+      731.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9841
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      429.1000061035156,
+      227.6999969482422,
+      1263.699951171875,
+      731.7000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.9841
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      429.1000061035156,
+      227.6999969482422,
+      1263.699951171875,
+      731.7000122070312
+     ],
+     "predicate": "looking_at",
+     "score": 0.9645
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      32.900001525878906,
+      134.0,
+      859.2999877929688,
+      726.2000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7996
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      32.900001525878906,
+      134.0,
+      859.2999877929688,
+      726.2000122070312
+     ],
+     "predicate": "standing_on",
+     "score": 0.6526
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      32.900001525878906,
+      134.0,
+      859.2999877929688,
+      726.2000122070312
+     ],
+     "predicate": "unsure",
+     "score": 0.5001
+    }
+   ]
+  },
+  {
+   "frame": "000048.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      391.6000061035156,
+      187.0,
+      1268.0,
+      737.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9859
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      391.6000061035156,
+      187.0,
+      1268.0,
+      737.5
+     ],
+     "predicate": "touching",
+     "score": 0.9859
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      391.6000061035156,
+      187.0,
+      1268.0,
+      737.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9707
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.599998474121094,
+      136.6999969482422,
+      852.5,
+      728.2999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8518
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.599998474121094,
+      136.6999969482422,
+      852.5,
+      728.2999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.7284
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.599998474121094,
+      136.6999969482422,
+      852.5,
+      728.2999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.6331
+    }
+   ]
+  },
+  {
+   "frame": "000060.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      291.79998779296875,
+      5.199999809265137,
+      1312.4000244140625,
+      725.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.985
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      291.79998779296875,
+      5.199999809265137,
+      1312.4000244140625,
+      725.5
+     ],
+     "predicate": "touching",
+     "score": 0.9844
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      21.200000762939453,
+      250.6999969482422,
+      779.9000244140625,
+      723.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9233
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      21.200000762939453,
+      250.6999969482422,
+      779.9000244140625,
+      723.7000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.9199
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      291.79998779296875,
+      5.199999809265137,
+      1312.4000244140625,
+      725.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.8735
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      39.900001525878906,
+      130.8000030517578,
+      846.7000122070312,
+      728.2000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7744
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      39.900001525878906,
+      130.8000030517578,
+      846.7000122070312,
+      728.2000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.6686
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      39.900001525878906,
+      130.8000030517578,
+      846.7000122070312,
+      728.2000122070312
+     ],
+     "predicate": "unsure",
+     "score": 0.5508
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      21.200000762939453,
+      250.6999969482422,
+      779.9000244140625,
+      723.7000122070312
+     ],
+     "predicate": "looking_at",
+     "score": 0.4952
+    }
+   ]
+  },
+  {
+   "frame": "000072.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      335.0,
+      1.600000023841858,
+      1288.5,
+      731.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9815
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      335.0,
+      1.600000023841858,
+      1288.5,
+      731.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.9769
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      38.599998474121094,
+      131.8000030517578,
+      838.7000122070312,
+      728.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8349
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      38.599998474121094,
+      131.8000030517578,
+      838.7000122070312,
+      728.0
+     ],
+     "predicate": "other_relationship",
+     "score": 0.825
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      38.599998474121094,
+      131.8000030517578,
+      838.7000122070312,
+      728.0
+     ],
+     "predicate": "unsure",
+     "score": 0.578
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      335.0,
+      1.600000023841858,
+      1288.5,
+      731.0999755859375
+     ],
+     "predicate": "unsure",
+     "score": 0.4868
+    }
+   ]
+  },
+  {
+   "frame": "000084.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      367.29998779296875,
+      137.89999389648438,
+      1292.199951171875,
+      720.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9768
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      367.29998779296875,
+      137.89999389648438,
+      1292.199951171875,
+      720.4000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.9749
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      35.5,
+      137.1999969482422,
+      824.5999755859375,
+      730.2000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8311
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      35.5,
+      137.1999969482422,
+      824.5999755859375,
+      730.2000122070312
+     ],
+     "predicate": "other_relationship",
+     "score": 0.7632
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      35.5,
+      137.1999969482422,
+      824.5999755859375,
+      730.2000122070312
+     ],
+     "predicate": "unsure",
+     "score": 0.7626
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      535.4000244140625,
+      680.2999877929688,
+      626.7000122070312,
+      720.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5925
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      535.4000244140625,
+      680.2999877929688,
+      626.7000122070312,
+      720.0999755859375
+     ],
+     "predicate": "holding",
+     "score": 0.5925
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      367.29998779296875,
+      137.89999389648438,
+      1292.199951171875,
+      720.4000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.5836
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      535.4000244140625,
+      680.2999877929688,
+      626.7000122070312,
+      720.0999755859375
+     ],
+     "predicate": "unsure",
+     "score": 0.5261
+    }
+   ]
+  },
+  {
+   "frame": "000096.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      344.79998779296875,
+      4.800000190734863,
+      1281.800048828125,
+      718.9000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9868
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      344.79998779296875,
+      4.800000190734863,
+      1281.800048828125,
+      718.9000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.9828
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      344.79998779296875,
+      4.800000190734863,
+      1281.800048828125,
+      718.9000244140625
+     ],
+     "predicate": "unsure",
+     "score": 0.9563
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.5,
+      131.6999969482422,
+      821.5999755859375,
+      728.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9269
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.5,
+      131.6999969482422,
+      821.5999755859375,
+      728.4000244140625
+     ],
+     "predicate": "unsure",
+     "score": 0.8944
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.5,
+      131.6999969482422,
+      821.5999755859375,
+      728.4000244140625
+     ],
+     "predicate": "other_relationship",
+     "score": 0.8123
+    }
+   ]
+  },
+  {
+   "frame": "000108.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      23.5,
+      254.0,
+      859.9000244140625,
+      722.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.937
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.099998474121094,
+      132.39999389648438,
+      844.4000244140625,
+      730.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8544
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.099998474121094,
+      132.39999389648438,
+      844.4000244140625,
+      730.7000122070312
+     ],
+     "predicate": "other_relationship",
+     "score": 0.8437
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      23.5,
+      254.0,
+      859.9000244140625,
+      722.4000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.6976
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      23.5,
+      254.0,
+      859.9000244140625,
+      722.4000244140625
+     ],
+     "predicate": "not_contacting",
+     "score": 0.5472
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      37.099998474121094,
+      132.39999389648438,
+      844.4000244140625,
+      730.7000122070312
+     ],
+     "predicate": "looking_at",
+     "score": 0.3648
+    }
+   ]
+  },
+  {
+   "frame": "000120.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.29999923706055,
+      134.0,
+      802.2999877929688,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9067
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      21.899999618530273,
+      285.79998779296875,
+      1047.4000244140625,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9006
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.29999923706055,
+      134.0,
+      802.2999877929688,
+      718.7999877929688
+     ],
+     "predicate": "other_relationship",
+     "score": 0.8788
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.29999923706055,
+      134.0,
+      802.2999877929688,
+      718.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.6736
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      21.899999618530273,
+      285.79998779296875,
+      1047.4000244140625,
+      718.7999877929688
+     ],
+     "predicate": "other_relationship",
+     "score": 0.6297
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      21.899999618530273,
+      285.79998779296875,
+      1047.4000244140625,
+      718.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.459
+    }
+   ]
+  },
+  {
+   "frame": "000132.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      38.099998474121094,
+      249.10000610351562,
+      840.5999755859375,
+      719.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9432
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      31.5,
+      141.8000030517578,
+      871.9000244140625,
+      724.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8797
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      31.5,
+      141.8000030517578,
+      871.9000244140625,
+      724.5
+     ],
+     "predicate": "other_relationship",
+     "score": 0.8553
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      38.099998474121094,
+      249.10000610351562,
+      840.5999755859375,
+      719.7000122070312
+     ],
+     "predicate": "other_relationship",
+     "score": 0.805
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      31.5,
+      141.8000030517578,
+      871.9000244140625,
+      724.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.4177
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      38.099998474121094,
+      249.10000610351562,
+      840.5999755859375,
+      719.7000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.3925
+    }
+   ]
+  },
+  {
+   "frame": "000144.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.20001220703125,
+      191.8000030517578,
+      1252.0,
+      728.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9895
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.20001220703125,
+      191.8000030517578,
+      1252.0,
+      728.5
+     ],
+     "predicate": "touching",
+     "score": 0.9895
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      441.20001220703125,
+      191.8000030517578,
+      1252.0,
+      728.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9883
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      30.299999237060547,
+      144.39999389648438,
+      869.5999755859375,
+      725.5999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9454
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      30.299999237060547,
+      144.39999389648438,
+      869.5999755859375,
+      725.5999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.9417
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      30.299999237060547,
+      144.39999389648438,
+      869.5999755859375,
+      725.5999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.5361
+    }
+   ]
+  },
+  {
+   "frame": "000156.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      16.899999618530273,
+      256.5,
+      825.2000122070312,
+      724.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9835
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      16.899999618530273,
+      256.5,
+      825.2000122070312,
+      724.7000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.9829
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      387.3999938964844,
+      109.0999984741211,
+      1260.800048828125,
+      733.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9809
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      387.3999938964844,
+      109.0999984741211,
+      1260.800048828125,
+      733.4000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.9807
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      16.899999618530273,
+      256.5,
+      825.2000122070312,
+      724.7000122070312
+     ],
+     "predicate": "looking_at",
+     "score": 0.98
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      387.3999938964844,
+      109.0999984741211,
+      1260.800048828125,
+      733.4000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.9798
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      11.100000381469727,
+      166.60000610351562,
+      849.0999755859375,
+      733.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.962
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      11.100000381469727,
+      166.60000610351562,
+      849.0999755859375,
+      733.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.9558
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      11.100000381469727,
+      166.60000610351562,
+      849.0999755859375,
+      733.7999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.9327
+    }
+   ]
+  },
+  {
+   "frame": "000168.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      396.79998779296875,
+      122.69999694824219,
+      1262.4000244140625,
+      731.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9858
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      396.79998779296875,
+      122.69999694824219,
+      1262.4000244140625,
+      731.7999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.9857
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      396.79998779296875,
+      122.69999694824219,
+      1262.4000244140625,
+      731.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.9749
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      29.0,
+      137.8000030517578,
+      833.5,
+      727.2000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9456
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      29.0,
+      137.8000030517578,
+      833.5,
+      727.2000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.8432
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      29.0,
+      137.8000030517578,
+      833.5,
+      727.2000122070312
+     ],
+     "predicate": "looking_at",
+     "score": 0.6721
+    }
+   ]
+  },
+  {
+   "frame": "000180.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      359.29998779296875,
+      65.4000015258789,
+      1303.9000244140625,
+      718.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9881
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      359.29998779296875,
+      65.4000015258789,
+      1303.9000244140625,
+      718.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.988
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      359.29998779296875,
+      65.4000015258789,
+      1303.9000244140625,
+      718.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.9527
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.399999618530273,
+      134.3000030517578,
+      834.2999877929688,
+      725.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9255
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.399999618530273,
+      134.3000030517578,
+      834.2999877929688,
+      725.0
+     ],
+     "predicate": "other_relationship",
+     "score": 0.8905
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.399999618530273,
+      134.3000030517578,
+      834.2999877929688,
+      725.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.7929
+    }
+   ]
+  },
+  {
+   "frame": "000192.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      391.0,
+      108.4000015258789,
+      1277.0,
+      736.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9869
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      391.0,
+      108.4000015258789,
+      1277.0,
+      736.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.9867
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      26.899999618530273,
+      142.6999969482422,
+      803.7999877929688,
+      725.2999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9373
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      391.0,
+      108.4000015258789,
+      1277.0,
+      736.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.9055
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      26.899999618530273,
+      142.6999969482422,
+      803.7999877929688,
+      725.2999877929688
+     ],
+     "predicate": "other_relationship",
+     "score": 0.9041
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      26.899999618530273,
+      142.6999969482422,
+      803.7999877929688,
+      725.2999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.5826
+    }
+   ]
+  },
+  {
+   "frame": "000204.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      385.20001220703125,
+      79.80000305175781,
+      1300.699951171875,
+      721.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9812
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      385.20001220703125,
+      79.80000305175781,
+      1300.699951171875,
+      721.0
+     ],
+     "predicate": "touching",
+     "score": 0.9809
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      385.20001220703125,
+      79.80000305175781,
+      1300.699951171875,
+      721.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.9496
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      26.399999618530273,
+      135.39999389648438,
+      808.9000244140625,
+      725.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9133
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      26.399999618530273,
+      135.39999389648438,
+      808.9000244140625,
+      725.4000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.8524
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      26.399999618530273,
+      135.39999389648438,
+      808.9000244140625,
+      725.4000244140625
+     ],
+     "predicate": "other_relationship",
+     "score": 0.8447
+    }
+   ]
+  },
+  {
+   "frame": "000216.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      417.3999938964844,
+      188.0,
+      1259.9000244140625,
+      733.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9892
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      417.3999938964844,
+      188.0,
+      1259.9000244140625,
+      733.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.989
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      417.3999938964844,
+      188.0,
+      1259.9000244140625,
+      733.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.9481
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.799999237060547,
+      136.1999969482422,
+      766.5999755859375,
+      725.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.934
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.799999237060547,
+      136.1999969482422,
+      766.5999755859375,
+      725.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.8557
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.799999237060547,
+      136.1999969482422,
+      766.5999755859375,
+      725.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.8494
+    }
+   ]
+  },
+  {
+   "frame": "000228.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      301.20001220703125,
+      167.1999969482422,
+      1251.5999755859375,
+      740.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9299
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      301.20001220703125,
+      167.1999969482422,
+      1251.5999755859375,
+      740.5
+     ],
+     "predicate": "touching",
+     "score": 0.9299
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      301.20001220703125,
+      167.1999969482422,
+      1251.5999755859375,
+      740.5
+     ],
+     "predicate": "looking_at",
+     "score": 0.9146
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.700000762939453,
+      146.1999969482422,
+      785.2999877929688,
+      727.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8051
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.700000762939453,
+      146.1999969482422,
+      785.2999877929688,
+      727.7999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.6966
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      27.700000762939453,
+      146.1999969482422,
+      785.2999877929688,
+      727.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.4096
+    }
+   ]
+  },
+  {
+   "frame": "000240.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      346.6000061035156,
+      169.89999389648438,
+      1266.5999755859375,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.98
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      346.6000061035156,
+      169.89999389648438,
+      1266.5999755859375,
+      718.7999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.9792
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      29.200000762939453,
+      146.60000610351562,
+      884.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8642
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      346.6000061035156,
+      169.89999389648438,
+      1266.5999755859375,
+      718.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.846
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      29.200000762939453,
+      146.60000610351562,
+      884.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "standing_on",
+     "score": 0.8038
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      29.200000762939453,
+      146.60000610351562,
+      884.9000244140625,
+      718.7999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.5506
+    }
+   ]
+  },
+  {
+   "frame": "000252.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      349.3999938964844,
+      174.6999969482422,
+      1266.5,
+      735.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9792
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      349.3999938964844,
+      174.6999969482422,
+      1266.5,
+      735.0999755859375
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9563
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.099998474121094,
+      144.3000030517578,
+      861.7999877929688,
+      723.2999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9195
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.099998474121094,
+      144.3000030517578,
+      861.7999877929688,
+      723.2999877929688
+     ],
+     "predicate": "standing_on",
+     "score": 0.8696
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      349.3999938964844,
+      174.6999969482422,
+      1266.5,
+      735.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.7956
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      34.099998474121094,
+      144.3000030517578,
+      861.7999877929688,
+      723.2999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.6213
+    }
+   ]
+  },
+  {
+   "frame": "000264.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      343.70001220703125,
+      179.89999389648438,
+      1267.199951171875,
+      733.9000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9798
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      343.70001220703125,
+      179.89999389648438,
+      1267.199951171875,
+      733.9000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.9779
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      22.899999618530273,
+      281.0,
+      977.4000244140625,
+      730.2999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9689
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      22.899999618530273,
+      281.0,
+      977.4000244140625,
+      730.2999877929688
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9686
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      343.70001220703125,
+      179.89999389648438,
+      1267.199951171875,
+      733.9000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.8657
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      22.899999618530273,
+      281.0,
+      977.4000244140625,
+      730.2999877929688
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.685
+    }
+   ]
+  },
+  {
+   "frame": "000276.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      308.3999938964844,
+      179.3000030517578,
+      1258.199951171875,
+      730.9000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9494
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      308.3999938964844,
+      179.3000030517578,
+      1258.199951171875,
+      730.9000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.938
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      308.3999938964844,
+      179.3000030517578,
+      1258.199951171875,
+      730.9000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.874
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.700000762939453,
+      173.39999389648438,
+      846.5999755859375,
+      724.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.788
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.700000762939453,
+      173.39999389648438,
+      846.5999755859375,
+      724.7000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.4963
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      28.700000762939453,
+      173.39999389648438,
+      846.5999755859375,
+      724.7000122070312
+     ],
+     "predicate": "unsure",
+     "score": 0.4558
+    }
+   ]
+  },
+  {
+   "frame": "000288.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      393.8999938964844,
+      225.1999969482422,
+      1263.9000244140625,
+      738.2999877929688
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9886
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      393.8999938964844,
+      225.1999969482422,
+      1263.9000244140625,
+      738.2999877929688
+     ],
+     "predicate": "touching",
+     "score": 0.9864
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      10.100000381469727,
+      291.0,
+      1110.0999755859375,
+      735.9000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9055
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      10.100000381469727,
+      291.0,
+      1110.0999755859375,
+      735.9000244140625
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9053
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      393.8999938964844,
+      225.1999969482422,
+      1263.9000244140625,
+      738.2999877929688
+     ],
+     "predicate": "looking_at",
+     "score": 0.8112
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      10.100000381469727,
+      291.0,
+      1110.0999755859375,
+      735.9000244140625
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.6663
+    }
+   ]
+  },
+  {
+   "frame": "000300.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      392.20001220703125,
+      219.39999389648438,
+      1262.5999755859375,
+      739.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9894
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      392.20001220703125,
+      219.39999389648438,
+      1262.5999755859375,
+      739.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.9894
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      392.20001220703125,
+      219.39999389648438,
+      1262.5999755859375,
+      739.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.9774
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      12.699999809265137,
+      196.8000030517578,
+      860.5999755859375,
+      736.0
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9603
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      12.699999809265137,
+      196.8000030517578,
+      860.5999755859375,
+      736.0
+     ],
+     "predicate": "touching",
+     "score": 0.9603
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      12.699999809265137,
+      196.8000030517578,
+      860.5999755859375,
+      736.0
+     ],
+     "predicate": "looking_at",
+     "score": 0.9285
+    }
+   ]
+  },
+  {
+   "frame": "000312.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      393.8999938964844,
+      213.10000610351562,
+      1266.199951171875,
+      740.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9899
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      393.8999938964844,
+      213.10000610351562,
+      1266.199951171875,
+      740.4000244140625
+     ],
+     "predicate": "touching",
+     "score": 0.9899
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      36.599998474121094,
+      240.10000610351562,
+      900.7000122070312,
+      729.2000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9427
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      36.599998474121094,
+      240.10000610351562,
+      900.7000122070312,
+      729.2000122070312
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9256
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      393.8999938964844,
+      213.10000610351562,
+      1266.199951171875,
+      740.4000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.772
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      36.599998474121094,
+      240.10000610351562,
+      900.7000122070312,
+      729.2000122070312
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.7237
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      68.0999984741211,
+      136.1999969482422,
+      334.1000061035156,
+      390.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7134
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      68.0999984741211,
+      136.1999969482422,
+      334.1000061035156,
+      390.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.699
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      68.0999984741211,
+      136.1999969482422,
+      334.1000061035156,
+      390.70001220703125
+     ],
+     "predicate": "not_looking_at",
+     "score": 0.5829
+    }
+   ]
+  },
+  {
+   "frame": "000324.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      395.29998779296875,
+      213.39999389648438,
+      1268.4000244140625,
+      739.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9888
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      395.29998779296875,
+      213.39999389648438,
+      1268.4000244140625,
+      739.7000122070312
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9884
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      395.29998779296875,
+      213.39999389648438,
+      1268.4000244140625,
+      739.7000122070312
+     ],
+     "predicate": "looking_at",
+     "score": 0.899
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      18.0,
+      0.0,
+      386.70001220703125,
+      298.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5756
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      18.0,
+      0.0,
+      386.70001220703125,
+      298.5
+     ],
+     "predicate": "holding",
+     "score": 0.5756
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      18.0,
+      0.0,
+      386.70001220703125,
+      298.5
+     ],
+     "predicate": "unsure",
+     "score": 0.5706
+    }
+   ]
+  },
+  {
+   "frame": "000336.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000348.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000360.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000372.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000384.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000396.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000408.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000420.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000432.jpg",
+   "relations": []
+  },
+  {
+   "frame": "000444.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      389.70001220703125,
+      221.1999969482422,
+      1268.0,
+      738.9000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9899
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      389.70001220703125,
+      221.1999969482422,
+      1268.0,
+      738.9000244140625
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9631
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      45.70000076293945,
+      258.0,
+      1102.0,
+      720.4000244140625
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9285
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      45.70000076293945,
+      258.0,
+      1102.0,
+      720.4000244140625
+     ],
+     "predicate": "holding",
+     "score": 0.9285
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      45.70000076293945,
+      258.0,
+      1102.0,
+      720.4000244140625
+     ],
+     "predicate": "unsure",
+     "score": 0.7881
+    },
+    {
+     "subject": "person",
+     "object": "dish",
+     "object_box": [
+      73.5999984741211,
+      111.19999694824219,
+      393.0,
+      427.79998779296875
+     ],
+     "predicate": "in_front_of",
+     "score": 0.7011
+    },
+    {
+     "subject": "person",
+     "object": "dish",
+     "object_box": [
+      73.5999984741211,
+      111.19999694824219,
+      393.0,
+      427.79998779296875
+     ],
+     "predicate": "holding",
+     "score": 0.7011
+    },
+    {
+     "subject": "person",
+     "object": "dish",
+     "object_box": [
+      73.5999984741211,
+      111.19999694824219,
+      393.0,
+      427.79998779296875
+     ],
+     "predicate": "unsure",
+     "score": 0.6087
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      38.70000076293945,
+      106.4000015258789,
+      414.70001220703125,
+      443.70001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.5551
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      38.70000076293945,
+      106.4000015258789,
+      414.70001220703125,
+      443.70001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.5551
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      38.70000076293945,
+      106.4000015258789,
+      414.70001220703125,
+      443.70001220703125
+     ],
+     "predicate": "unsure",
+     "score": 0.5036
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      389.70001220703125,
+      221.1999969482422,
+      1268.0,
+      738.9000244140625
+     ],
+     "predicate": "looking_at",
+     "score": 0.4975
+    }
+   ]
+  },
+  {
+   "frame": "000456.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      282.20001220703125,
+      93.69999694824219,
+      1282.5999755859375,
+      718.5
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9225
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      51.400001525878906,
+      202.89999389648438,
+      350.8999938964844,
+      490.20001220703125
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9217
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      51.400001525878906,
+      202.89999389648438,
+      350.8999938964844,
+      490.20001220703125
+     ],
+     "predicate": "holding",
+     "score": 0.9217
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      282.20001220703125,
+      93.69999694824219,
+      1282.5999755859375,
+      718.5
+     ],
+     "predicate": "not_contacting",
+     "score": 0.9204
+    },
+    {
+     "subject": "person",
+     "object": "cup/glass/bottle",
+     "object_box": [
+      51.400001525878906,
+      202.89999389648438,
+      350.8999938964844,
+      490.20001220703125
+     ],
+     "predicate": "unsure",
+     "score": 0.8307
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      71.0,
+      246.3000030517578,
+      1016.5,
+      750.5999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.8199
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      71.0,
+      246.3000030517578,
+      1016.5,
+      750.5999755859375
+     ],
+     "predicate": "holding",
+     "score": 0.8178
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      282.20001220703125,
+      93.69999694824219,
+      1282.5999755859375,
+      718.5
+     ],
+     "predicate": "unsure",
+     "score": 0.6987
+    },
+    {
+     "subject": "person",
+     "object": "table",
+     "object_box": [
+      71.0,
+      246.3000030517578,
+      1016.5,
+      750.5999755859375
+     ],
+     "predicate": "unsure",
+     "score": 0.67
+    }
+   ]
+  },
+  {
+   "frame": "000468.jpg",
+   "relations": [
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      346.70001220703125,
+      178.5,
+      1265.5999755859375,
+      733.0999755859375
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9754
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      346.70001220703125,
+      178.5,
+      1265.5999755859375,
+      733.0999755859375
+     ],
+     "predicate": "touching",
+     "score": 0.9754
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      13.0,
+      65.9000015258789,
+      830.4000244140625,
+      753.7000122070312
+     ],
+     "predicate": "in_front_of",
+     "score": 0.9717
+    },
+    {
+     "subject": "person",
+     "object": "laptop",
+     "object_box": [
+      346.70001220703125,
+      178.5,
+      1265.5999755859375,
+      733.0999755859375
+     ],
+     "predicate": "looking_at",
+     "score": 0.963
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      13.0,
+      65.9000015258789,
+      830.4000244140625,
+      753.7000122070312
+     ],
+     "predicate": "touching",
+     "score": 0.8937
+    },
+    {
+     "subject": "person",
+     "object": "floor",
+     "object_box": [
+      13.0,
+      65.9000015258789,
+      830.4000244140625,
+      753.7000122070312
+     ],
+     "predicate": "unsure",
+     "score": 0.7086
+    }
+   ]
+  }
+ ]
+}

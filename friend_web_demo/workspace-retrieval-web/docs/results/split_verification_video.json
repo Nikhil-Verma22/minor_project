@@ -1,0 +1,582 @@
+{
+ "frames": 72,
+ "failures": 0,
+ "rows": [
+  {
+   "clip": "phone",
+   "file": "000000.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000015.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000030.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000045.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000060.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000075.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000090.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000105.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000120.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000135.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000150.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000165.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000180.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000195.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000210.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000225.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000240.jpg",
+   "kept": 20,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000255.jpg",
+   "kept": 20,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000270.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000285.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000300.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000315.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000330.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000345.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000360.jpg",
+   "kept": 24,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000375.jpg",
+   "kept": 21,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000390.jpg",
+   "kept": 22,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000405.jpg",
+   "kept": 19,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000420.jpg",
+   "kept": 19,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000435.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000450.jpg",
+   "kept": 23,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "phone",
+   "file": "000465.jpg",
+   "kept": 17,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000000.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000012.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000024.jpg",
+   "kept": 10,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000036.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000048.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000060.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000072.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000084.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000096.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000108.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000120.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000132.jpg",
+   "kept": 7,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000144.jpg",
+   "kept": 7,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000156.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000168.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000180.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000192.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000204.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000216.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000228.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000240.jpg",
+   "kept": 7,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000252.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000264.jpg",
+   "kept": 7,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000276.jpg",
+   "kept": 6,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000288.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000300.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000312.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000324.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000336.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000348.jpg",
+   "kept": 6,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000360.jpg",
+   "kept": 6,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000372.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000384.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000396.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000408.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000420.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000432.jpg",
+   "kept": 5,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000444.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000456.jpg",
+   "kept": 9,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  },
+  {
+   "clip": "coffee",
+   "file": "000468.jpg",
+   "kept": 8,
+   "identicalAll": true,
+   "identicalKept": true,
+   "subsetConsistent": true
+  }
+ ]
+}

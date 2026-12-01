@@ -1,0 +1,5 @@
+{
+  "provider": "WebGPU",
+  "card": "SELECTIVE\nFrame 13\n10.0% changed · detector 0.3 ms · model 187 ms\nModel ran; only changed objects were updated in memory. Local change (10.0% of cells in 1 region(s)): selective update.\nOBJECTS\nunchanged\n5\nupdated\n1\nnew\n0\nheld (missed by detector)\n1\nmissing (left changed area)\n0\nRELATIONS\nkept from memory\n8\nre-confirmed\n2\nadded\n2\ninvalidated\n0\nflicker suppressed\n0\nRelation head scored (pairs touching 1 changed/new object(s))\n10 / 4,556 pairs · 21 ms\nDetector\n130 ms",
+  "capturedAt": "2026-12-01T00:33:57.183Z"
+}

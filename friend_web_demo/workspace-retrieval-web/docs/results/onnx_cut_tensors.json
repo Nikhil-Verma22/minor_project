@@ -1,0 +1,10 @@
+[
+  "/roi_heads/relation/Transpose_output_0",
+  "/Sub_3_output_0",
+  "/Gather_8_output_0",
+  "/GreaterOrEqual_output_0",
+  "/roi_heads/relation/predictor/scene_cross_attn/Reshape_1_output_0",
+  "/roi_heads/relation/predictor/scene_cross_attn/Reshape_2_output_0",
+  "/roi_heads/relation/predictor/Add_6_output_0",
+  "/roi_heads/relation/predictor/Add_7_output_0"
+]

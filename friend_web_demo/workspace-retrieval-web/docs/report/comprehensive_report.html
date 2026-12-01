@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selective Scene-Graph Memory for Object Retrieval in Dynamic Workspaces: Project Report</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1d2329; }
+  h1 { font-size: 19pt; line-height: 1.15; margin: 0 0 4px; color: #0f1720; letter-spacing: -0.2px; }
+  .sub { font-size: 9pt; color: #5b6570; margin-bottom: 8px; }
+  .rule { height: 3px; background: linear-gradient(90deg, #2f8a57 0 34%, #c99a2e 34% 67%, #4f7fb8 67% 100%); margin: 0 0 10px; }
+  h2 { font-size: 12.5pt; margin: 14px 0 5px; color: #0f1720; border-bottom: 1.5px solid #d9dee3; padding-bottom: 2px; break-after: avoid; }
+  h2 .n { color: #2f8a57; margin-right: 6px; }
+  h3 { font-size: 10.4pt; margin: 10px 0 3px; color: #0f1720; break-after: avoid; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 2px 0 6px 17px; padding: 0; }
+  li { margin: 0 0 3px; }
+  b, strong { color: #0f1720; }
+  .fig { margin: 7px 0 8px; break-inside: avoid; }
+  .fig img, .fig svg { width: 100%; display: block; border: 1px solid #d9dee3; border-radius: 3px; }
+  .cap { font-size: 8.3pt; color: #4d5762; margin-top: 3px; line-height: 1.35; }
+  .cap b { color: #1d2329; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .grid3 { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 10px; align-items: start; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin: 4px 0 4px; break-inside: avoid; }
+  th, td { border-bottom: 1px solid #e3e7eb; padding: 2.6px 6px; text-align: right; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: #f1f4f6; font-weight: 600; border-bottom: 1.3px solid #b9c1c9; }
+  table.left td, table.left th { text-align: left; }
+  td.win { color: #1f7a48; font-weight: 600; }
+  table.small { font-size: 7.7pt; } table.small th, table.small td { padding: 2px 4px; white-space: nowrap; } table.small th { white-space: normal; }
+  td.bad { color: #b4452f; }
+  .muted { color: #6b7580; }
+  .tag { display: inline-block; font-size: 7.6pt; font-weight: 700; padding: 0 5px; border-radius: 3px; color: #fff; }
+  .t-full { background: #4f7fb8; } .t-sel { background: #c99a2e; } .t-reuse { background: #4f9a68; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 6px 0 8px; }
+  .kpi { border: 1px solid #d9dee3; border-radius: 4px; padding: 6px 8px; background: #fafbfc; }
+  .kpi .v { font-size: 15pt; font-weight: 700; color: #1f7a48; line-height: 1.1; }
+  .kpi .l { font-size: 7.8pt; color: #4d5762; line-height: 1.25; }
+  .box { border: 1px solid #d9dee3; border-radius: 5px; padding: 8px 11px; background: #fafbfc; margin: 6px 0 8px; break-inside: avoid; }
+  .note { border-left: 3px solid #c99a2e; background: #fbf8f0; padding: 5px 9px; font-size: 8.8pt; margin: 6px 0; break-inside: avoid; }
+  .good { border-left: 3px solid #2f8a57; background: #f1f8f3; padding: 5px 9px; font-size: 8.8pt; margin: 6px 0; break-inside: avoid; }
+  .refs { font-size: 7.6pt; color: #4d5762; line-height: 1.28; }
+  .refs li { margin-bottom: 1px; }
+  code { font-family: Consolas, monospace; font-size: 8.3pt; background: #f1f4f6; padding: 0 3px; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 7.9pt; background: #f1f4f6; padding: 6px 8px; border-radius: 4px; white-space: pre-wrap; margin: 4px 0 6px; break-inside: avoid; }
+  .pb { break-before: page; }
+  .toc { columns: 2; font-size: 9pt; margin: 2px 0 6px; }
+  .toc div { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<h1>Selective Scene-Graph Memory for Object Retrieval in Dynamic Workspaces</h1>
+<div class="sub">Minor Project Report · 1 December 2026 &nbsp;|&nbsp; Team: ______________________ &nbsp;|&nbsp; Mentor: ______________________</div>
+<div class="rule"></div>
+
+<div class="box">
+<b>Summary.</b> We built a browser-based system that watches a workspace through a fixed RGB camera, maintains a persistent scene graph of objects and their relations over time, and answers natural-language questions such as “where did I leave my mug?”. Its core is a <b>change-aware selective scene-graph memory</b>. A cheap pixel-level change test decides, for each new photo, whether to skip the scene-graph model, update only the changed part of the graph, or rebuild it. To make selective updates computationally cheap, the REACT++ scene-graph model runs as a detector plus a <b>pair-selectable relation head</b>, verified to give outputs identical to the published model. Model choice and design rest on a 16-run SGG benchmark and a study of six temporal and memory papers. Every relation keeps a validity history, objects the detector misses in unchanged areas are held, and objects that leave are remembered as missing. We report every result against two baselines: <b>full regeneration</b> (C0, the published model on every photo) and the stronger <b>confident-pairs</b> baseline (C1, which any pipeline could adopt without memory). On <b>real video</b> from a fixed overhead desk camera, model time falls <b>96% vs C0 and 76% vs C1</b>. On a close-up with near-constant hand motion it falls 62% and 34%. On a 7-state desk sequence (35 photos, 28 of them unchanged <i>by design</i>), it falls 95% and 84%, relation pairs scored fall from 1,340 (C1) to 174, and graph flicker on unchanged photos falls from 69 edits to 0. Retrieval gains are small and honest: 67.9% → 71.4% on 140 hand-labelled queries, a gain that comes from one object (the book) held through detector misses. A composite <i>leave-and-return</i> test and a <i>small-object</i> test probe “last seen” answers and missed small moves. An ablation shows how much each mechanism contributes, and a threshold sweep shows where it is fragile. For comparison with learned temporal SGG, we ported <b>STTran (ICCV 2021)</b> from its 2019 code and ran the authors' checkpoint on our own GPU (inference only; its published Action Genome numbers were not reproduced).
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">96% / 76%</div><div class="l">less model time on real overhead desk video, vs full regeneration / vs confident-pairs baseline (CPU)</div></div>
+  <div class="kpi"><div class="v">604 → 104</div><div class="l">relation pairs scored on that clip vs confident-pairs (316,800 for full regeneration)</div></div>
+  <div class="kpi"><div class="v">69 → 0</div><div class="l">flicker edits on unchanged desk photos (114 → 25 edits in total)</div></div>
+  <div class="kpi"><div class="v">67.9 → 71.4%</div><div class="l">“where is X?” accuracy, 140 queries over 28 labelled object-states</div></div>
+</div>
+
+<div class="toc">
+  <div>1 · Objective, model selection and related work</div>
+  <div>2 · Problem: why per-frame regeneration fails</div>
+  <div>3 · Method: change detection and selective memory</div>
+  <div>4 · Pair-level selective inference (split REACT++)</div>
+  <div>5 · Implementation in the application</div>
+  <div>6 · Experiments: desk sequence, real video, browser</div>
+  <div>7 · Temporal baseline: STTran ported and run</div>
+  <div>8 · Discussion and limitations</div>
+  <div>9 · Next steps</div>
+  <div>Appendix · Reproduction commands, references</div>
+</div>
+
+<h2><span class="n">1</span>Objective, model selection and related work</h2>
+<p>The project builds a system that watches a workspace with an RGB camera, keeps a persistent scene graph of objects and their relations over time, and answers natural-language questions such as <i>“Where did I leave my mug?”</i>. The architecture combines four components: temporal scene-graph generation (SGG), persistent graph memory, selective SGG and natural-language querying (NLQ). The design follows three steps: choose the SGG model with a benchmark, place the components against existing work, then build and evaluate the system.</p>
+
+<h3>1.1 Choosing the scene-graph model: static SGG benchmark</h3>
+<p>Four SGG models were evaluated on four datasets using full test splits and a frozen canonical predicate mapping, for 16 runs in total (Table 1). REACT++ on PSG was the strongest overall, so REACT++ (YOLOv12n, PSG checkpoint) is the scene-graph model in our system.</p>
+<table>
+  <thead><tr><th>Model</th><th>PSG R@50 / mR@50</th><th>VG150 R@50 / mR@50</th><th>IndoorVG R@50 / mR@50</th><th>Open Images V6 R@50 / mR@50</th></tr></thead>
+  <tbody>
+    <tr><td>REACT v1</td><td>31.72 / 21.71</td><td>29.60 / 14.04</td><td>31.13 / 21.79</td><td>7.86 / 9.29</td></tr>
+    <tr><td>REACT++</td><td class="win">36.29 / 25.09</td><td class="win">30.56 / 16.36</td><td>31.11 / 22.89</td><td class="muted">0.47 / 1.32 †</td></tr>
+    <tr><td>FCSGG</td><td class="muted">2.21 / 1.58 †</td><td>13.22 / 2.48</td><td>4.49 / 2.21</td><td>1.50 / 1.96</td></tr>
+    <tr><td>Fast Contextual SGG</td><td>30.10 / 21.92</td><td>26.05 / 14.36</td><td>11.66 / 9.32</td><td class="win">12.75 / 13.01</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 1.</b> Full-test results of our benchmark (R@50 / mR@50, %). † These cells are implausibly low for the model and most likely reflect a cross-dataset vocabulary or adapter mismatch in our evaluation pipeline, not model quality. They are reported for completeness and were <b>not</b> used to choose the model. The REACT v1 and REACT++ IndoorVG runs also produced identical detection scores, which points to a shared detector stage in our pipeline, so only their relation metrics are compared here. REACT++ was chosen on its PSG and VG150 results, which are unaffected.</div>
+
+<h3>1.2 Related work: temporal SGG and scene memory</h3>
+<table class="left">
+  <thead><tr><th style="width:21%">Paper</th><th>What it contributes</th><th style="width:14%">Code / weights</th><th style="width:27%">Relevance to our four components</th></tr></thead>
+  <tbody>
+    <tr><td>STTran, ICCV 2021</td><td>Spatial encoder + temporal decoder over a 2-frame window</td><td>yes / yes</td><td>Temporal SGG (person–object only); ported and run in §7</td></tr>
+    <tr><td>TCDSG, 2024/25</td><td>Temporally consistent relation tracklets (TCQ + sequence matching)</td><td>not found</td><td>Strongest temporal consistency; not reproducible</td></tr>
+    <tr><td>TEMPURA, CVPR 2023</td><td>Temporal SGG with uncertainty (GMM) and predicate-prototype memory</td><td>yes / yes (bugs)</td><td>Uncertainty; its “memory” is training-time only</td></tr>
+    <tr><td>Scene Graph Memory, ICML 2023</td><td>Accumulated graph with observation-history features</td><td>yes / no</td><td>Best reference for explicit graph memory (symbolic)</td></tr>
+    <tr><td>VL-KnG, 2025</td><td>VLM-built spatiotemporal knowledge graph + GraphRAG queries</td><td>not found</td><td>Best reference for NLQ over a graph</td></tr>
+    <tr><td>GraphPad, 2025</td><td>Query-driven edits of a 3D scene memory</td><td>not found</td><td>NLQ and memory editing; needs depth</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 2.</b> To our knowledge, among the papers we reviewed, none updates a scene graph <i>selectively</i> in response to a detected scene change, and none combines learned SGG with persistent, queryable graph memory. That is the gap our system addresses.</div>
+<p><b>Online video SGG.</b> The closest direction we did not audit in depth is online (streaming) video SGG, for example DiffVsgg [9], which treats scene-graph generation as an iterative update from frame to frame. Its aim is prediction quality on streaming video rather than skipping computation on unchanged parts of the scene, and it does not keep a queryable long-term memory. It is a natural comparison for future work.</p>
+
+<h3>1.3 System overview</h3>
+<p>A local-first browser application (React + TypeScript), so camera images never leave the device:</p>
+<ul>
+  <li><b>Perception:</b> REACT++ runs in a Web Worker through ONNX Runtime Web (WebGPU, with WASM fallback), split into a detector and a pair-selectable relation head (§4).</li>
+  <li><b>Identity:</b> detections are matched to persistent object IDs across photos using IoU, displacement and appearance descriptors.</li>
+  <li><b>Selective memory:</b> a change detector and update policy decide what to recompute, and the graph is stored with relation validity intervals in IndexedDB (§3).</li>
+  <li><b>Querying:</b> a deterministic NLQ engine answers questions such as “where is…” and “where was … last seen” with frame provenance, with SmolVLM-500M as a fallback for visual questions.</li>
+</ul>
+
+<h2><span class="n">2</span>Problem: why per-frame regeneration fails</h2>
+<p>The straightforward way to keep a scene graph over time is to regenerate the <b>whole</b> graph for every new photo and store it as a fresh snapshot. We use this as our reference pipeline (“full regeneration”) and measured three problems with it:</p>
+<ol>
+  <li><b>Repeated work:</b> a full REACT++ pass on every photo, even when nothing on the desk moved.</li>
+  <li><b>Relation work hidden inside the model:</b> after NMS, REACT++ keeps about 70–100 candidate boxes and scores <b>every ordered pair</b>: 4,500–6,500 pairs per desk photo and about 9,900 per frame on the overhead-desk video. Only 6–13 of those boxes pass the confidence threshold the app uses. On CPU the relation head took <b>72–86% of model time</b> on the desk photos and the overhead clip (42% on the coffee close-up, which has fewer candidate boxes).</li>
+  <li><b>Unstable memory:</b> on re-captures of an unchanged desk, the regenerated graph changed by <b>69 relation edits and 13 object appearances or disappearances</b> over 28 photos, all of them flicker. A memory built from flickering snapshots cannot reliably answer “where did I leave it?”.</li>
+</ol>
+
+
+<h2><span class="n">3</span>Method: change detection and selective memory</h2>
+<div class="fig">
+  <svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6570"/></marker></defs>
+    <rect width="760" height="160" fill="#fff"/>
+    <rect x="8" y="52" width="78" height="44" rx="5" fill="#f1f4f6" stroke="#b9c1c9"/>
+    <text x="47" y="71" font-size="10.5" text-anchor="middle" font-weight="600" fill="#1d2329">New photo</text>
+    <text x="47" y="85" font-size="8.5" text-anchor="middle" fill="#5b6570">fixed RGB camera</text>
+    <rect x="104" y="44" width="124" height="60" rx="5" fill="#fff" stroke="#1d2329"/>
+    <text x="166" y="63" font-size="10.5" text-anchor="middle" font-weight="600" fill="#1d2329">Change detector</text>
+    <text x="166" y="77" font-size="8.3" text-anchor="middle" fill="#5b6570">160 px signature vs reference</text>
+    <text x="166" y="89" font-size="8.3" text-anchor="middle" fill="#5b6570">32×24 cells · 1–10 ms</text>
+    <line x1="86" y1="74" x2="102" y2="74" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <line x1="228" y1="74" x2="262" y2="74" stroke="#5b6570" stroke-width="1.3"/>
+    <line x1="262" y1="24" x2="262" y2="126" stroke="#5b6570" stroke-width="1.3"/>
+    <line x1="262" y1="24" x2="284" y2="24" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <line x1="262" y1="74" x2="284" y2="74" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <line x1="262" y1="126" x2="284" y2="126" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <text x="236" y="68" font-size="8.5" fill="#5b6570" font-style="italic">ρ</text>
+    <rect x="286" y="8" width="208" height="32" rx="5" fill="#eaf5ee" stroke="#4f9a68"/>
+    <text x="296" y="22" font-size="9.5" font-weight="700" fill="#2f7a4c">REUSE  ρ &lt; 1%</text>
+    <text x="296" y="34" font-size="8.3" fill="#3d4a45">model skipped · remembered graph carried forward</text>
+    <rect x="286" y="52" width="208" height="44" rx="5" fill="#fbf4e3" stroke="#c99a2e"/>
+    <text x="296" y="66" font-size="9.5" font-weight="700" fill="#8a6614">SELECTIVE  1% ≤ ρ ≤ 50%</text>
+    <text x="296" y="78" font-size="8.3" fill="#4a4536">detector runs; relation head scores only</text>
+    <text x="296" y="89" font-size="8.3" fill="#4a4536">pairs touching changed objects</text>
+    <rect x="286" y="108" width="208" height="34" rx="5" fill="#ecf2f9" stroke="#4f7fb8"/>
+    <text x="296" y="122" font-size="9.5" font-weight="700" fill="#2f5a8a">FULL  ρ &gt; 50% or first photo</text>
+    <text x="296" y="134" font-size="8.3" fill="#38434f">rebuild · relation head on confident pairs</text>
+    <line x1="494" y1="24" x2="540" y2="66" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <line x1="494" y1="74" x2="538" y2="74" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <line x1="494" y1="126" x2="540" y2="84" stroke="#5b6570" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="542" y="40" width="210" height="70" rx="6" fill="#fff" stroke="#1d2329" stroke-width="1.4"/>
+    <text x="647" y="58" font-size="10.5" text-anchor="middle" font-weight="700" fill="#1d2329">Persistent graph memory</text>
+    <text x="647" y="72" font-size="8.3" text-anchor="middle" fill="#5b6570">objects: stable / updated / new / held / missing</text>
+    <text x="647" y="84" font-size="8.3" text-anchor="middle" fill="#5b6570">relations with validity intervals [t₀, t₁]</text>
+    <text x="647" y="96" font-size="8.3" text-anchor="middle" fill="#5b6570">IndexedDB · queried in natural language</text>
+    <path d="M647 110 L647 155 L166 155 L166 106" fill="none" stroke="#9aa3ad" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+    <text x="400" y="151" font-size="8" text-anchor="middle" fill="#6b7580">frames where the model ran become the new reference</text>
+  </svg>
+  <div class="cap"><b>Figure 1.</b> The pipeline per photo. ρ is the fraction of image cells that changed relative to the <i>reference</i>, which is the last frame the model actually ran on.</div>
+</div>
+
+<h3>3.1 Change detector</h3>
+<p>Each photo is reduced to a 160-pixel-wide colour signature. After compensating global exposure drift per colour channel, a 32×24 grid marks a cell as changed when more than 20% of its pixels moved by more than 28 grey levels; the mask is then dilated by one cell. Sensor noise is spatially random and rarely fills a cell, while real object motion does. The test needs no model and no training, and runs in 1–10 ms.</p>
+<div class="fig">
+  <img src="figures/fig_change_maps.png" alt="Change maps for the desk sequence">
+  <div class="cap"><b>Figure 2.</b> Changed cells (orange) for every transition of the 7-state desk sequence. A noisy re-capture of an unchanged desk changes 0.0% of cells, so the model is skipped. Moving the mug, swapping the book or closing the planner changes 5–13%, so the memory updates selectively and the changed cells sit exactly on the objects that moved. S3→S4 changes 86.5% (the laptop closed and the generated image shifted), so the policy correctly falls back to a full rebuild.</div>
+</div>
+
+<h3>3.2 Update policy and the drift-safe reference</h3>
+<p><span class="tag t-reuse">REUSE</span> when ρ &lt; 1%, <span class="tag t-sel">SELECTIVE</span> when 1% ≤ ρ ≤ 50%, and <span class="tag t-full">FULL</span> when ρ &gt; 50% or on the first photo. The comparison is made against a <b>reference frame</b>, the last frame the model ran on, not the previous frame. With a previous-frame comparison, a slow change, such as picking up a phone over several frames, could stay below 1% at every step and never trigger an update. With the reference frame, small changes accumulate until they do. A regression test moves an object 3 px per frame (each step under 1%); the update triggers after 4 frames.</p>
+
+<h3>3.3 Selective commit rules</h3>
+<table class="left">
+  <thead><tr><th style="width:40%">Situation in a selective update</th><th>What memory does</th></tr></thead>
+  <tbody>
+    <tr><td>Relation between two objects whose regions did not change</td><td><b>Kept from memory</b>; a relation the model adds or drops here is flicker and is ignored.</td></tr>
+    <tr><td>Relation touching a changed object (≥ 25% of its box changed)</td><td><b>Taken from the fresh prediction</b> (re-confirmed or added).</td></tr>
+    <tr><td>Remembered relation of a changed object that is no longer predicted</td><td><b>Invalidated</b>: its validity interval is closed and the history is kept.</td></tr>
+    <tr><td>Object not detected, but its region is unchanged</td><td><b>Held</b> (the detector missed it). Confidence decays ×0.85 per photo and the object expires below 0.15, so a false positive cannot persist forever.</td></tr>
+    <tr><td>Object not detected and its region changed</td><td><b>Missing</b>: it left. Its last-seen location and time stay in memory for retrieval.</td></tr>
+    <tr><td>Object first seen in an unchanged region (late detection)</td><td>Accepted as new, together with its relations.</td></tr>
+  </tbody>
+</table>
+
+<h3>3.4 Temporal memory</h3>
+<p>Each relation (subject, predicate, object) is stored as an <b>edge track</b> with validity intervals [start frame, end frame], so memory records <i>when</i> a relation held, not just a stack of snapshots. Each frame also writes a ledger entry with the decision (mode, ρ, the change map, model time, pairs scored) and the committed snapshot. Both are stored in IndexedDB (<code>memoryLedger</code> and <code>edgeTracks</code>).</p>
+
+
+<h2><span class="n">4</span>Pair-level selective inference: splitting REACT++</h2>
+<p>The published REACT++ export is a single ONNX graph (image in, boxes and relations out), so run as-is, even a selective update would score every pair. We inspected the 1,492-node graph. The pair list is built in one place, where an <code>EyeLike → NonZero</code> construction enumerates all ordered pairs i ≠ j of the post-NMS boxes, and the whole relation head runs downstream of that tensor. We cut the graph there.</p>
+<div class="fig">
+  <svg viewBox="0 0 760 118" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6570"/></marker></defs>
+    <rect width="760" height="118" fill="#fff"/>
+    <rect x="8" y="34" width="70" height="40" rx="5" fill="#f1f4f6" stroke="#b9c1c9"/><text x="43" y="58" font-size="10" text-anchor="middle" fill="#1d2329">image</text>
+    <line x1="78" y1="54" x2="98" y2="54" stroke="#5b6570" stroke-width="1.3" marker-end="url(#b)"/>
+    <rect x="100" y="20" width="200" height="68" rx="6" fill="#ecf2f9" stroke="#4f7fb8"/>
+    <text x="200" y="40" font-size="10.5" text-anchor="middle" font-weight="700" fill="#2f5a8a">Detector graph</text>
+    <text x="200" y="55" font-size="8.5" text-anchor="middle" fill="#38434f">1,389 nodes · YOLOv12n + NMS</text>
+    <text x="200" y="68" font-size="8.5" text-anchor="middle" fill="#38434f">→ boxes, object features, scene tokens</text>
+    <text x="200" y="81" font-size="8.5" text-anchor="middle" fill="#38434f">(and the all-pairs list, for the baseline)</text>
+    <line x1="300" y1="54" x2="330" y2="54" stroke="#5b6570" stroke-width="1.3" marker-end="url(#b)"/>
+    <rect x="332" y="10" width="170" height="88" rx="6" fill="#fff" stroke="#1d2329"/>
+    <text x="417" y="28" font-size="10" text-anchor="middle" font-weight="700" fill="#1d2329">App (main thread)</text>
+    <text x="417" y="44" font-size="8.4" text-anchor="middle" fill="#5b6570">identity association</text>
+    <text x="417" y="57" font-size="8.4" text-anchor="middle" fill="#5b6570">change map → changed objects</text>
+    <text x="417" y="70" font-size="8.4" text-anchor="middle" fill="#5b6570">pairs = confident (FULL) or</text>
+    <text x="417" y="83" font-size="8.4" text-anchor="middle" fill="#5b6570">touching changed objects (SELECTIVE)</text>
+    <line x1="502" y1="54" x2="532" y2="54" stroke="#5b6570" stroke-width="1.3" marker-end="url(#b)"/>
+    <text x="517" y="47" font-size="8" text-anchor="middle" fill="#8a6614">pairs</text>
+    <rect x="534" y="20" width="160" height="68" rx="6" fill="#fbf4e3" stroke="#c99a2e"/>
+    <text x="614" y="40" font-size="10.5" text-anchor="middle" font-weight="700" fill="#8a6614">Relation-head graph</text>
+    <text x="614" y="55" font-size="8.5" text-anchor="middle" fill="#4a4536">103 nodes · pair list is an input</text>
+    <text x="614" y="68" font-size="8.5" text-anchor="middle" fill="#4a4536">+ 7 feature tensors kept in</text>
+    <text x="614" y="81" font-size="8.5" text-anchor="middle" fill="#4a4536">the worker (never copied)</text>
+    <line x1="694" y1="54" x2="712" y2="54" stroke="#5b6570" stroke-width="1.3" marker-end="url(#b)"/>
+    <text x="736" y="58" font-size="10" text-anchor="middle" fill="#1d2329">rels</text>
+    <text x="380" y="113" font-size="8" text-anchor="middle" fill="#6b7580">8 tensors cross the cut: pairs, keep mask/remap, scene keys/values, two object-feature tensors, one score tensor</text>
+  </svg>
+  <div class="cap"><b>Figure 3.</b> The split model. The Web Worker runs <code>DETECT</code>, the app picks pairs, and the worker runs <code>RELATE</code> on those pairs only. Built with <code>scripts/onnx/split_reactpp.cjs</code>, using the ONNX protobuf schema that ships with ONNX Runtime Web (no Python needed).</div>
+</div>
+
+<h3>4.1 Verification against the published REACT++ model</h3>
+<table class="small">
+  <thead><tr><th>Desk photo</th><th>Proposals</th><th>Kept boxes</th><th>All pairs</th><th>Kept pairs</th><th>Full model (ms)</th><th>Detector (ms)</th><th>Head, all (ms)</th><th>Head, kept (ms)</th><th>Head, 1 changed obj (ms)</th><th>Identical</th></tr></thead>
+  <tbody>
+    <tr><td>S1</td><td>72</td><td>13</td><td>5,112</td><td>156</td><td>3,045 <span class="muted">(3,023–3,156)</span></td><td>895 <span class="muted">(895–900)</span></td><td>2,159 <span class="muted">(2,157–2,160)</span></td><td>65</td><td>11</td><td>✓ ✓ ✓</td></tr>
+    <tr><td>S2</td><td>75</td><td>13</td><td>5,550</td><td>156</td><td>3,239 <span class="muted">(3,233–3,240)</span></td><td>903 <span class="muted">(903–903)</span></td><td>2,339 <span class="muted">(2,337–2,340)</span></td><td>66</td><td>11</td><td>✓ ✓ ✓</td></tr>
+    <tr><td>S3</td><td>74</td><td>13</td><td>5,402</td><td>156</td><td>3,177 <span class="muted">(3,174–3,178)</span></td><td>898 <span class="muted">(896–899)</span></td><td>2,275 <span class="muted">(2,269–2,299)</span></td><td>65</td><td>11</td><td>✓ ✓ ✓</td></tr>
+    <tr><td>S4</td><td>77</td><td>13</td><td>5,852</td><td>156</td><td>3,320 <span class="muted">(3,315–3,331)</span></td><td>871 <span class="muted">(870–872)</span></td><td>4,293 <span class="muted">(4,289–4,297)</span></td><td>112</td><td>18</td><td>✓ ✓ ✓</td></tr>
+    <tr><td>S5</td><td>69</td><td>12</td><td>4,692</td><td>132</td><td>4,287 <span class="muted">(1,920–4,290)</span></td><td>309 <span class="muted">(308–313)</span></td><td>714 <span class="muted">(703–718)</span></td><td>20</td><td>3</td><td>✓ ✓ ✓</td></tr>
+    <tr><td>S6</td><td>73</td><td>10</td><td>5,256</td><td>90</td><td>1,066 <span class="muted">(1,046–1,100)</span></td><td>266 <span class="muted">(266–266)</span></td><td>737 <span class="muted">(737–737)</span></td><td>12</td><td>3</td><td>✓ ✓ ✓</td></tr>
+    <tr><td>S7</td><td>74</td><td>12</td><td>5,402</td><td>132</td><td>1,032 <span class="muted">(1,032–1,039)</span></td><td>282 <span class="muted">(273–317)</span></td><td>822 <span class="muted">(819–823)</span></td><td>19</td><td>3</td><td>✓ ✓ ✓</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 3.</b> <code>scripts/onnx/verify_split.ts</code> (CPU WASM, 1 thread; median of 5 timed repeats after a warm-up, inner range in brackets). <b>Timing caveat:</b> the laptop ran on battery with the Balanced power plan, and the CPU clock dropped mid-run. S1–S4 ran about 3× slower than S5–S7, and S5's full-model median (4,287 ms) sits at the top of its 1.9–4.3 s range. That row is a throttling artefact, not a property of the photo. Within a photo the repeats are tight, so compare columns within a row. Across rows, and across separately run tables, absolute times are not comparable; the stable quantity is the ratio (head on kept pairs ≈ 3% of head on all pairs). Three checks per photo: (1) detector + head on <b>all</b> pairs is <b>bit-identical</b> to the published REACT++ graph (boxes and relations); (2) scoring only the <b>kept</b> boxes' pairs gives identical relations above the app's 0.05 threshold; (3) scoring only pairs touching <b>one changed object</b> returns exactly that object's relations from the full model. Each pair is scored independently, so the scores of shared pairs differ by exactly 0. The head's fixed-size top-K can only add sub-threshold extras. <b>Real video:</b> the same three checks (<code>scripts/onnx/verify_split_frames.ts</code>) pass on all <b>72 frames</b> of the two real clips (32 overhead + 40 coffee), with 0 failures (<code>docs/results/split_verification_video.json</code>).</div>
+
+<h2><span class="n">5</span>Implementation in the application</h2>
+<p><b>Engineering.</b> Main modules:</p>
+<ul>
+  <li><code>changeDetector.ts</code>: pure TypeScript, so it runs identically in the browser and in the Node benchmarks.</li>
+  <li><code>selectiveMemory.ts</code>: the update policy, commit rules, pair selection and edge tracks.</li>
+  <li>A two-stage Web Worker (<code>DETECT</code> / <code>RELATE</code>), plus identity association, the NLQ engine and an IndexedDB memory with 13 stores.</li>
+</ul>
+<p>The interface has a frame timeline, an image viewer with a change overlay, Objects / Relations / Memory tabs and a chat assistant. A one-click <b>Play desk demo</b> replays 21 photos, and a <b>Selective memory / Baseline</b> switch (Baseline = full regeneration) allows live comparison. Testing: 9 automated suites pass, covering the vocabulary mapping, post-processing, identity association, the NLQ parser, multi-frame reasoning, logging, and the change detector (noise, exposure, drift), update policy, commit rules, held/missing objects, edge tracks and pair selection.</p>
+<div class="fig" style="width:76%;margin-left:auto;margin-right:auto">
+  <img src="figures/ui_selective_frame13_2x.png" alt="Application with Memory tab">
+  <div class="cap"><b>Figure 4.</b> The system in the browser (WebGPU) on photo 13 of the desk demo: the phone was removed and the mug moved onto the laptop. The change heatmap and mode badge are drawn on the photo. The Memory tab shows the session totals, the decision for every photo, the decision card for this photo (“relation head scored 10 / 4,556 pairs · 21 ms”, detector 130 ms on a warm GPU), and the validity timeline of each relation.</div>
+</div>
+<div class="grid3">
+  <div class="fig"><img src="figures/ui_relations_tab.png" alt="Relations tab"><div class="cap"><b>Figure 5a.</b> Relations list: <b>MEM</b> marks a relation kept from memory (neither object changed); <b>NEW</b> marks a relation that appeared in a changed area.</div></div>
+  <div class="fig"><img src="figures/ui_objects_tab.png" alt="Objects tab"><div class="cap"><b>Figure 5b.</b> Objects list: <b>book_001 HELD</b>. The detector missed it on this photo, but its area did not change, so memory keeps it (seen in frames 4–18).</div></div>
+  <div class="fig"><img src="figures/ui_relation_timeline.png" alt="Relation validity timeline"><div class="cap"><b>Figure 5c.</b> Relation validity timeline: each bar is a stretch of frames during which a relation held. Gaps are changes, such as the mug leaving the book.</div></div>
+</div>
+
+
+<h2><span class="n">6</span>Experiments</h2>
+<p><b>Common setup.</b> Both pipelines use the same REACT++ weights, post-processing, vocabulary mapping and identity association. <b>Baseline</b> = full regeneration: the complete model with all pairs on every photo (bit-identical to the published REACT++ graph). <b>Memory</b> = change detector + selective memory + split model. <b>All CPU numbers in Tables 4, 5, 7, 8 and 9 and Figures 6–8 come from one session</b> (<code>scripts/evaluate_all.ts</code>, Intel Core Ultra 7 255H, ONNX Runtime Web WASM in Node, one thread, on battery). The detector runs once per frame, and every configuration is evaluated on that same frame at the same moment, so comparisons between configurations stay fair even when the CPU clock changes. Absolute times varied up to about 3× between sessions on this laptop, which is why earlier drafts showed different totals; the per-frame detector median and inner quartiles are given with each table. <b>Churn</b> is the number of relations or objects that appear or disappear relative to the previous committed graph. On frames where nothing physically changed, all churn is flicker.</p>
+
+<h3>6.1 Desk sequence (7 states; run A with simulated re-captures, run B with every photo a real change)</h3>
+<table>
+  <thead><tr><th>Metric</th><th>A: Baseline</th><th>A: Memory</th><th>B: Baseline</th><th>B: Memory</th></tr></thead>
+  <tbody>
+    <tr><td>Photos</td><td>35</td><td>35</td><td>7</td><td>7</td></tr>
+    <tr><td>Detector runs</td><td>35</td><td class="win">7</td><td>7</td><td>7</td></tr>
+    <tr><td>Model time, total (s)</td><td>52.71</td><td class="win">2.39</td><td>27.41</td><td class="win">6.86</td></tr>
+    <tr><td>&nbsp;&nbsp;of which detector (s)</td><td>14.64</td><td class="win">2.33</td><td>6.75</td><td>6.75</td></tr>
+    <tr><td>&nbsp;&nbsp;of which relation head (s)</td><td>38.07</td><td class="win">0.064</td><td>20.66</td><td class="win">0.112</td></tr>
+    <tr><td>Model time with confident pairs only, C1 (s)</td><td colspan="2">14.95</td><td colspan="2">6.93</td></tr>
+    <tr><td>Relation pairs scored (per run: 56, 30, 24, 42, 10, 12, 0)</td><td>183,102</td><td class="win">174</td><td>37,266</td><td class="win">174</td></tr>
+    <tr><td>Change-detector overhead (s, total)</td><td>-</td><td>&lt; 0.1</td><td>-</td><td>&lt; 0.03</td></tr>
+    <tr><td>Relation flicker on unchanged photos</td><td>69</td><td class="win">0</td><td>n/a</td><td>n/a</td></tr>
+    <tr><td>Object flicker on unchanged photos</td><td>13</td><td class="win">0</td><td>n/a</td><td>n/a</td></tr>
+    <tr><td>Relation edits on photos with a real change</td><td>45</td><td>25</td><td>39</td><td>25</td></tr>
+    <tr><td>Detector misses held by memory</td><td>0</td><td>3</td><td>0</td><td>3</td></tr>
+    <tr><td>Modes (full / selective / reuse)</td><td>35/0/0</td><td>2/5/28</td><td>7/0/0</td><td>2/5/0</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 4.</b> In run A each desk state is observed 5 times: the original photo, then 4 re-captures with Gaussian sensor noise (σ = 3) and ±3% exposure drift. In run B every photo contains a real change, the worst case for memory. Total model time still falls 75% vs C0, but almost all of that comes from scoring only confident pairs, which needs no memory: against C1 the saving is 1% (6.93 → 6.86 s). <b>Test-design caveat:</b> 28 of run A's 35 photos are unchanged by construction, so skipping them (7 runs instead of 35) is partly set by how the test was built. The real clips in §6.2 give a fairer picture of how often a camera feed is static. Detector median 273 ms/frame (inner quartiles 269–282) in run A. Run B was heavily throttled: 822 ms (808–1,179), which is why its totals are larger; compare its columns only with each other.</div>
+<div class="fig" style="width:82%;margin-left:auto;margin-right:auto">
+  <img src="figures/churn_chart.svg" alt="Per-photo relation churn">
+  <div class="cap"><b>Figure 6.</b> Relation edits per photo in run A. The baseline (grey) keeps changing the graph on photos where nothing moved. Memory (green) changes only when the desk changes. The top strip shows the update mode chosen for each photo. Same session as Table 4.</div>
+</div>
+
+<h3>6.2 Real video from a fixed camera</h3>
+<p>Run A's re-captures are simulated, so we also used two real clips (free Mixkit stock footage, Mixkit Stock Video Free License), sampled at 2 fps. <b>Overhead desk:</b> a fixed overhead camera over a desk with a man, a laptop, a phone, two cups and papers (32 frames); he types, then picks up his phone. <b>Coffee close-up:</b> a close-up of a laptop where a hand types, lifts the mug out of view and brings it back (40 frames). Constant hand motion makes it a hard case.</p>
+<table>
+  <thead><tr><th>Metric</th><th>Desk: Baseline</th><th>Desk: Memory</th><th>Coffee: Baseline</th><th>Coffee: Memory</th></tr></thead>
+  <tbody>
+    <tr><td>Frames</td><td>32</td><td>32</td><td>40</td><td>40</td></tr>
+    <tr><td>Detector runs</td><td>32</td><td class="win">10</td><td>40</td><td class="win">26</td></tr>
+    <tr><td>Model time, total (s)</td><td>113.13</td><td class="win">4.04</td><td>19.54</td><td class="win">7.50</td></tr>
+    <tr><td>&nbsp;&nbsp;of which detector (s)</td><td>16.29</td><td class="win">3.99</td><td>11.26</td><td class="win">7.46</td></tr>
+    <tr><td>&nbsp;&nbsp;of which relation head (s)</td><td>96.84</td><td class="win">0.046</td><td>8.28</td><td class="win">0.043</td></tr>
+    <tr><td>Model time with confident pairs only, C1 (s)</td><td colspan="2">16.53</td><td colspan="2">11.38</td></tr>
+    <tr><td>Relation pairs scored (C1 in brackets)</td><td>316,800 <span class="muted">(604)</span></td><td class="win">104</td><td>56,226 <span class="muted">(590)</span></td><td class="win">174</td></tr>
+    <tr><td>Relation edit churn (all frames after the first)</td><td>25</td><td class="win">5</td><td>57</td><td>45</td></tr>
+    <tr><td>Object edit churn</td><td>23</td><td class="win">9</td><td>18</td><td>16</td></tr>
+    <tr><td>Modes (full / selective / reuse)</td><td>32/0/0</td><td>1/9/22</td><td>40/0/0</td><td>1/25/14</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 5.</b> On the real fixed-camera desk, model time falls 96% vs full regeneration and 76% vs confident pairs (C1); the model is skipped on 22 of 32 frames (69%). On the coffee close-up, where the hand is almost always moving, the model still runs on 26/40 frames, and total time falls 62% vs C0 but only 34% vs C1. We call the graph changes here <b>edit churn</b>, not flicker. These clips have no ground truth, and the man really does pick up his phone, so part of the 25 → 5 reduction may be <i>real</i> changes that memory did not record, not only suppressed flicker. The desk sequence (Table 4), where we know which photos are unchanged, is the clean flicker measurement. The coffee clip's pair total equalling the desk runs' (174) is a coincidence; per run it is 20, 8, 0, 0, 0, 8, …, 10. Detector median 304 ms/frame (inner quartiles 293–810, showing the CPU throttling) on the overhead clip and 280 ms (271–288) on the coffee clip.</div>
+<div class="fig">
+  <img src="figures/fig_video_memory_phone.png" alt="Memory decisions on real video">
+  <div class="cap"><b>Figure 7.</b> Memory decisions on the real overhead-desk clip. Orange cells show change relative to the reference frame, and box colours show object status (new, stable, updated). Frame 1 builds the graph (FULL). On frame 17 only 0.52% of cells changed, so the model is skipped and every object stays <i>stable</i>. On frames 5 and 8 the typing hands change 1.4–2.0% of cells, so only objects in the changed area are touched: the person is updated and a chair or the keyboard is re-detected (marked new). Objects elsewhere stay stable, with 14–18 pairs scored instead of ~9,900. Figures 7 and 8 are drawn from the per-frame logs of the same session as Table 5.</div>
+</div>
+<div class="grid2">
+  <div class="fig"><img src="figures/fig_timing_phone.svg" alt="Per-frame time, overhead desk"><div class="cap"><b>Figure 8a.</b> Model time per frame on the overhead-desk clip. In the baseline (grey), the relation head on all pairs dominates. With memory (green), most frames cost nothing, and updates cost about one detector pass plus a few milliseconds for the head.</div></div>
+  <div class="fig"><img src="figures/fig_timing_coffee.svg" alt="Per-frame time, coffee close-up"><div class="cap"><b>Figure 8b.</b> Same chart for the coffee close-up. Frequent motion means frequent selective updates. The relation head is still almost free, but the detector cost remains (see §9).</div></div>
+</div>
+
+<h3>6.3 In the browser (WebGPU)</h3>
+<table>
+  <thead><tr><th>21-photo desk demo, warm GPU</th><th>Detector</th><th>Relation head</th><th>Total model time</th><th>Pairs scored</th></tr></thead>
+  <tbody>
+    <tr><td>Baseline (all pairs, every photo)</td><td>4.11 s</td><td>3.42 s</td><td>7.53 s</td><td>112,294</td></tr>
+    <tr><td>Selective memory + split model</td><td class="win">1.37 s</td><td class="win">0.25 s</td><td class="win">1.62 s</td><td class="win">174</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 6.</b> Measured from the app's own ledger. The GPU scores thousands of pairs in parallel, so the relation-head saving is smaller than on CPU (3.4 s → 0.25 s, against 38 s → 0.06 s in run A), but total model time still falls 79%. On CPU-only devices the gain is much larger. This is a single browser session, so it is not directly comparable with the CPU tables.</div>
+
+<h3>6.4 Ablation and retrieval accuracy</h3>
+<p>Our gains come from three separate mechanisms: <b>scoring only confident pairs</b>, <b>change gating</b> (skipping unchanged frames) and the <b>selective commit rules</b> (held/missing objects, flicker suppression, pair selection). To attribute each gain, we compare six configurations, including two simpler baselines that use no memory: confident pairs only (C1), and confident pairs plus a 2-of-3-frame hysteresis filter (C2).</p>
+<p><b>Retrieval test.</b> We hand-labelled the true location of four objects in each of the 7 desk states: the mug, the laptop, the book (or planner/notebook in its place), and the phone, which is present only in S4. At every one of the 35 photos of run A, we ask “where is the <i>X</i>?” for each object, 140 queries in total. An answer is correct when the system's current state has an instance with a matching label whose box centre lies inside the labelled box (grown by 10%), or, for an absent object, when the system reports none. <b>These 140 queries are not independent:</b> they cover 28 object-states (4 objects × 7 states), each asked over 5 observations, and 30 of them are “phone absent” queries that any system answers correctly by detecting no phone. Without the phone, accuracy is 61.9% → 66.7% (65 → 70 of 105).</p>
+<table class="small">
+  <thead><tr><th>Configuration</th><th>Runs</th><th>Model s</th><th>Pairs</th><th>Rel. flicker (unchanged)</th><th>Obj. flicker (unchanged)</th><th>Rel. edits, all photos</th><th>Retrieval (140 queries)</th><th>Overhead video: runs / s / edits</th></tr></thead>
+  <tbody>
+    <tr><td>C0 full regeneration</td><td>35</td><td>52.71</td><td>183,102</td><td>69</td><td>13</td><td>114</td><td>67.9%</td><td>32 / 113.1 / 25</td></tr>
+    <tr><td>C1 confident pairs only (no memory)</td><td>35</td><td>14.95</td><td>1,340</td><td>69</td><td>13</td><td>114</td><td>67.9%</td><td>32 / 16.53 / 25</td></tr>
+    <tr><td>C2 C1 + 2-of-3 smoothing filter</td><td>35</td><td>14.96</td><td>1,340</td><td>40</td><td>13</td><td>46</td><td>67.9%</td><td>32 / 16.52 / 8</td></tr>
+    <tr><td>C3 change gating only (full replace on change)</td><td>7</td><td>2.42</td><td>314</td><td class="win">0</td><td class="win">0</td><td>39</td><td>67.9%</td><td>10 / 4.04 / 5</td></tr>
+    <tr><td>C4 full method</td><td>7</td><td class="win">2.39</td><td class="win">174</td><td class="win">0</td><td class="win">0</td><td class="win">25</td><td class="win">71.4%</td><td>10 / 4.04 / 5</td></tr>
+    <tr><td>C5 full method + small-object trigger (≥ 3 cells)</td><td>7</td><td>2.39</td><td>174</td><td>0</td><td>0</td><td>25</td><td>71.4%</td><td>21 / 9.62 / 9</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 7.</b> Ablation on desk run A (35 photos) and on the real overhead clip, all from the single session in <code>evaluation.json</code>. Per-object retrieval for C0–C3 / C4: mug 35/35 / 35/35, laptop 15/35 / 15/35, book 15/35 / <b>20/35</b>, phone 30/35 / 30/35 (all 30 are the trivial “absent” answers; the phone in S4 is never detected). C2 is compared on <b>total</b> edits because its 1-frame delay moves real changes onto the following, unchanged photo, where they would otherwise be counted as flicker.</div>
+<p><b>What the ablation shows.</b></p>
+<ul>
+  <li><b>Most of the compute saving on a changing scene is not memory.</b> Scoring only confident pairs (C1) already removes ~72% of model time, and any pipeline could do it. Run B's 75% is almost entirely this effect. This is why every headline number is also given against C1.</li>
+  <li><b>Change gating gives the rest, in proportion to how static the scene is.</b> Against C1 it cuts model time 84% on run A (where 80% of photos are unchanged by design), 76% on the real overhead clip (69% of frames skipped) and 34% on the coffee close-up (35% skipped). It removes flicker on unchanged photos completely. A smoothing filter (C2) cuts total edits from 114 to 46, against 25 for C4, still costs the full model on every frame, and delays real changes by a frame (§6.5, Table 8).</li>
+  <li><b>The commit rules matter for correctness, not time.</b> C4 halves pair scoring relative to C3 (314 → 174), but the time saving is milliseconds. Their real effect is fewer edits (39 → 25) and retrieval rising from 67.9% to 71.4%. That gain is narrow: it is <b>one object in one state</b>, the book, held through the 5 observations of one desk state in which the detector missed it. In S7 the book is replaced by a notebook that the detector also misses; because that area changed, memory correctly does not hold the old book, and marks it <i>missing</i>. With 0 pairs scored on that photo, this shows that “fewer edits” is not automatically “better”: memory reports the old object as gone rather than inventing the new one.</li>
+  <li><b>Fewer edits is not the same as more accurate.</b> Edit counts measure stability, not correctness. On the desk sequence we know which photos are unchanged, so 69 → 0 is genuine flicker removed. On real video, a lower count can also mean a missed real change (see the 2% and 4% rows in Table 9).</li>
+  <li><b>Retrieval is limited by the detector, not memory.</b> No configuration ever detects the closed laptop (S4–S7) or the phone, so those 25 queries fail everywhere. Memory cannot recover an object that was never detected, which points to the detector (or a VLM fallback) as the next accuracy lever.</li>
+</ul>
+
+<h3>6.5 Objects that leave, and small moves (composite tests)</h3>
+<p>The desk retrieval test only asks “where is X?” while X is on the desk. Two composite sequences, built from the real desk photos and disclosed as composites, test two cases the desk sequence does not cover. <b>Leave and return</b> (13 photos): S4 with the mug (4 photos), the mug removed by pasting the empty table from S5 into its area (5 photos), then the mug back (4 photos); re-captures as in run A. We check whether the system says the mug is present when it is and absent when it is not, whether “where was the mug last seen?” points at the right spot while it is gone, and whether the returning mug gets the <b>same</b> object ID. <b>Small object</b> (16 photos): a synthetic key-sized object (40 × 15 px) on the S1 desk slides 60 px three times; each move changes well under 1% of the image. We check whether the model runs on the photo after each move and how often it runs on the 12 unchanged photos.</p>
+<table class="small">
+  <thead><tr><th>Configuration</th><th>Leave: runs / model s</th><th>Present / absent correct</th><th>“Last seen” correct</th><th>Same ID on return</th><th>Small: moves caught</th><th>Small: runs on unchanged photos</th></tr></thead>
+  <tbody>
+    <tr><td>C0 full regeneration</td><td>13 / 15.51</td><td>13/13</td><td>5/5</td><td>4/4</td><td>3/3</td><td>12/12</td></tr>
+    <tr><td>C1 confident pairs only</td><td>13 / 3.97</td><td>13/13</td><td>5/5</td><td>4/4</td><td>3/3</td><td>12/12</td></tr>
+    <tr><td>C2 C1 + smoothing filter</td><td>13 / 3.96</td><td>11/13</td><td>5/5</td><td>3/4</td><td>3/3</td><td>12/12</td></tr>
+    <tr><td>C3 change gating only</td><td>3 / 0.91</td><td>13/13</td><td>5/5</td><td>4/4</td><td>0/3</td><td class="win">0/12</td></tr>
+    <tr><td>C4 full method</td><td class="win">3 / 0.90</td><td>13/13</td><td>5/5</td><td>4/4</td><td>0/3</td><td class="win">0/12</td></tr>
+    <tr><td>C5 C4 + small-object trigger (≥ 3 cells)</td><td>3 / 0.90</td><td>13/13</td><td>5/5</td><td>4/4</td><td class="win">2/3</td><td class="win">0/12</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 8.</b> Composite tests, same session as Table 7. “Last seen” is answered from stored history, so every configuration gets it right; memory does not make this answer more accurate, it gives the same answers with 3 model runs instead of 13. The smoothing filter is the only configuration that errs: it gets presence wrong on 2 of the 13 photos, consistent with its 1-frame delay at the two transitions, and the returning mug gets a new ID once. On the small-object test, C0–C2 catch every move only because they run the model on every photo, including all 12 unchanged ones. Gating alone (C3, C4) misses all three moves. The small-object trigger catches 2 of 3 with no extra runs on unchanged photos; it misses the last move, whose change splits into two 1-cell patches below the 3-cell threshold. The key is a synthetic grey rectangle, so the test measures whether the model is <i>triggered</i>, not whether the key is recognised.</div>
+
+<h3>6.6 Threshold sensitivity</h3>
+<table>
+  <thead><tr><th>Setting (others at default)</th><th>Desk run A: runs / pairs / retrieval</th><th>Overhead video: runs / model s / pairs / edits</th></tr></thead>
+  <tbody>
+    <tr><td>reuse below 0.25%</td><td>7 / 174 / 71.4%</td><td>26 / 12.14 / 176 / 9</td></tr>
+    <tr><td>reuse below 0.5%</td><td>7 / 174 / 71.4%</td><td>20 / 10.64 / 144 / 9</td></tr>
+    <tr><td><b>reuse below 1% (default)</b></td><td><b>7 / 174 / 71.4%</b></td><td><b>10 / 4.04 / 104 / 5</b></td></tr>
+    <tr><td>reuse below 2%</td><td>7 / 174 / 71.4%</td><td>4 / 1.76 / 46 / 1</td></tr>
+    <tr><td>reuse below 4%</td><td>7 / 174 / 71.4%</td><td>1 / 0.87 / 20 / 0</td></tr>
+    <tr><td>small-object trigger ≥ 2 / 3 / 4 / 6 cells</td><td>7 / 174 / 71.4% (all)</td><td>26 / 21 / 17 / 11 runs</td></tr>
+    <tr><td>dirty coverage 10% / 25% (default) / 50%</td><td>7 / <b>226</b> / <b>67.9%</b> · 7 / 174 / 71.4% · 7 / 150 / 71.4%</td><td>10 runs; 120 / 104 / 72 pairs</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 9.</b> On the desk sequence, the <b>reuse threshold</b> and the <b>small-object trigger</b> do not change the results: real changes are 5–13% of cells and re-captures 0%, far from any setting. The <b>dirty-coverage</b> threshold does matter: at 10%, more objects count as touched by a change, so 226 pairs are scored and memory no longer holds the book through its detector misses, and retrieval falls back to 67.9%. On real video the update rate is very sensitive to the reuse threshold, because typing hands sit at 0.3–2% of cells. At 2% only one relation edit remains, and at 4% the model runs once and records no edits at all: the system no longer registers the man picking up his phone. That is the main risk of change gating: a real change filtered out as noise. The 1% default is a compromise, and the small-object trigger trades about 2× more model runs on video for catching small moves (Table 8). A per-scene, adaptive threshold is future work.</div>
+
+
+<h2><span class="n">7</span>Temporal baseline: STTran ported and run on our hardware</h2>
+<p>STTran is the reference temporal SGG model in our literature study. Its official code targets Python 3.6, PyTorch 1.1, CUDA 10 and Linux-only compiled extensions. None of these run on our laptop's RTX 5050 (compute capability 12.0, which needs CUDA 12.8+). We ported it to Python 3.12, PyTorch 2.11 and CUDA 12.8 and ran the authors' trained SGDet checkpoint (detector 362.7 MB + model 416.8 MB).</p>
+<table class="left">
+  <thead><tr><th style="width:30%">Original component</th><th>Replacement</th><th style="width:28%">Verification</th></tr></thead>
+  <tbody>
+    <tr><td>NMS (Linux CUDA extension)</td><td><code>torchvision.ops.nms</code>, with x2/y2 + 1 to keep the legacy “+1 pixel” box convention</td><td>identical keep-lists vs the original C++ logic, CPU and GPU, 4 thresholds</td></tr>
+    <tr><td>RoIAlign / RoIPool (CUDA)</td><td><code>torchvision.ops.roi_align(aligned=False)</code> / <code>roi_pool</code></td><td>legacy bin-centre value reproduced</td></tr>
+    <tr><td>Union-box masks, box IoU (Cython)</td><td>numpy rewrites</td><td>max abs difference 0.0</td></tr>
+    <tr><td>GloVe loader (822 MB download)</td><td>placeholder; trained embeddings come from the checkpoint</td><td>-</td></tr>
+    <tr><td>Old PyTorch / SciPy idioms</td><td><code>.reshape</code>, same-device indices, bool attention mask, OpenCV image reader</td><td>runs end-to-end</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 10.</b> Port summary (details in <code>docs/sttran/README.md</code>). We also found that the released checkpoint was saved from a slightly different code version, which the authors' <code>test.py</code> hides by loading with <code>strict=False</code>. We confirmed the mismatched layers are unused in SGDet inference.</div>
+<div class="fig">
+  <img src="figures/fig_sttran_frames.png" alt="STTran predictions on frames">
+  <div class="cap"><b>Figure 9.</b> STTran (ported, RTX 5050) on the same real clips; boxes are the objects in its top person→object relations. It predicts <i>touching / looking at laptop</i> while the person types, outputs nothing while the mug is out of view and no person is visible, predicts <b>holding cup</b> when the hand brings the mug back, and <i>sitting on chair, phone in front</i> on the overhead desk. About 150–170 ms per frame on the RTX 5050.</div>
+</div>
+<div class="fig"><img src="../sttran/sttran_timeline_coffee.png" alt="STTran timeline coffee"><div class="cap"><b>Figure 10a.</b> STTran's person→object relations over 40 frames of the coffee clip (cell opacity = score). The action changes over time: <i>touching laptop</i> while typing, then <i>holding cup</i> when the mug is reached and returned.</div></div>
+<div class="fig"><img src="../sttran/sttran_timeline_phone.png" alt="STTran timeline phone"><div class="cap"><b>Figure 10b.</b> The overhead desk clip: <i>touching laptop</i> and <i>holding phone</i> through most frames. There are also errors: objects that aren't there (sandwich, medicine, picture) and <i>sitting on floor</i> where it should be the chair. This is detector noise outside STTran's Action Genome training domain.</div></div>
+
+<table class="left">
+  <thead><tr><th style="width:24%"></th><th>STTran (temporal baseline)</th><th>Ours (split REACT++ + selective memory)</th></tr></thead>
+  <tbody>
+    <tr><td>Relations</td><td>person → object only (attention, spatial, contact)</td><td>any object → object (on, next to, in front of, …)</td></tr>
+    <tr><td>Temporal modelling</td><td>learned, 2-frame sliding window inside the model</td><td>memory layer: validity intervals, held/missing states, change-gated updates</td></tr>
+    <tr><td>Desk with nobody in view</td><td>no output</td><td>full graph</td></tr>
+    <tr><td>Object leaves view</td><td>forgotten</td><td>kept as <i>missing, last seen at…</i></td></tr>
+    <tr><td>Actions (holding, touching)</td><td class="win">yes</td><td>no (REACT++ predicts spatial relations)</td></tr>
+    <tr><td>When the model runs</td><td>every frame (~150–170 ms on a laptop RTX 5050, Python)</td><td>only on changed frames; relation head only on changed pairs (timings not comparable: different model, hardware and runtime)</td></tr>
+  </tbody>
+</table>
+<div class="cap"><b>Table 11.</b> The two approaches are complementary: STTran supplies <i>actions</i>, our memory supplies <i>persistence</i>. Feeding STTran's person–object actions into our memory as time-stamped edges is a natural integration.</div>
+
+<h2><span class="n">8</span>Discussion and limitations</h2>
+<ul>
+  <li><b>What is shown.</b> (1) Change-gated reuse removes repeated work and flicker without discarding real changes, because relations touching changed objects always come from a fresh prediction. (2) Selective recomputation saves compute <i>inside</i> the model: each scored pair gives exactly the full model's relations (verified on the 7 desk photos and on all 72 frames of the real clips). The memory graph itself intentionally differs from per-frame output, since it holds and suppresses. (3) The cost savings hold on real fixed-camera video, against both baselines (96% vs full regeneration, 76% vs confident pairs on the overhead clip). (4) The ablation attributes them: confident-pair scoring gives most of the saving on changing scenes, gating gives the rest in proportion to how static the scene is, and the commit rules improve retrieval slightly.</li>
+  <li><b>When it helps less.</b> Scenes with constant motion (the coffee close-up) trigger frequent updates. The relation-head saving remains, but the detector still runs on most frames, so the total saving drops to 62% vs full regeneration and 34% vs confident pairs.</li>
+  <li><b>Evaluation scope.</b> Retrieval is measured on 140 hand-labelled queries, which are 28 object-states over one 7-state desk sequence, with 30 trivial “absent” answers and only location questions. The +3.5 point gain is one object in one state. That shows the mechanism works but is small, and accuracy is capped by what the detector recognises. The leave-and-return and small-object tests are composites of the same photos. Relation accuracy (R@K) for the memory pipeline is not measured, because no ground-truth graphs exist for our sequences, and flicker on the real clips cannot be separated from suppressed real changes without labels. We also haven't tested behaviour over hours on a real camera.</li>
+  <li><b>Data caveats.</b> The 7 desk photos are AI-generated and run A's re-captures are simulated. The real clips are short (16–28 s) stock footage.</li>
+  <li><b>Assumptions.</b> The camera is mostly static; camera motion or a lighting change falls back to a full rebuild, which is correct but costs a full pass. The 1% / 50% / 25% thresholds were set by hand; §6.6 shows how the results move when they change. The S3→S4 full rebuild (87% of cells) was caused by the AI-generated image shifting, so it demonstrates the fallback rather than a judgement about a real scene.</li>
+  <li><b>Small objects.</b> With the default policy, a single one-off move of a small item (a pen or keys) can change fewer than 1% of cells and be missed, and because nothing triggers, the reference frame never updates. The drift-safe reference only fixes slow, <i>accumulating</i> change. The optional small-object trigger (one connected region of ≥ k changed cells) catches 2 of 3 such moves with no extra runs on unchanged photos (Table 8), but on real video it doubles the number of model runs (Table 9), so it is off by default.</li>
+  <li><b>Occlusion versus departure.</b> “Not detected and its region changed → missing” will mislabel an object that is hidden by a hand or a shadow as having left. Its last-seen location is still kept, so retrieval degrades gracefully, but the status is wrong until it is seen again.</li>
+  <li><b>Relation to prior work.</b> Change-gated inference exists for object <i>detection</i> (Temporal Early Exits, CBinfer). Our contribution is at the scene-graph level: pair-selective relation inference inside a real SGG model, relation validity intervals, held/missing object states, and flicker suppression. The timings cover the model components (detector and relation head). Image preprocessing, identity matching and IndexedDB writes are not included; they take milliseconds and are the same in both pipelines, but they are not part of the reported totals.</li>
+</ul>
+
+<h2><span class="n">9</span>Next steps</h2>
+<ol>
+  <li><b>Accuracy:</b> evaluate on Action Genome / OpenPVSG (R@K, mR@K, temporal R@K), comparing selective updates with full recomputation; record a real webcam sequence with hand-labelled relations and a larger query set; label which frames truly change on the real clips, so flicker and missed changes can be separated.</li>
+  <li><b>Detector-side savings:</b> the detector is now the dominant cost, so run it only on crops around changed regions, or reuse backbone features for unchanged cells.</li>
+  <li><b>Temporal fusion:</b> add STTran's person–object actions to memory as time-stamped edges, and use the edge intervals to answer “since when…” and “what changed after…?” queries.</li>
+  <li><b>Adaptive thresholds</b> from scene statistics instead of fixed 1% / 50% values (Table 9 shows why), and <b>occlusion-aware status</b>: mark an object <i>occluded</i>, not <i>missing</i>, when a detected person or hand now covers its last box.</li>
+</ol>
+
+<h2>Appendix: reproduction</h2>
+<pre>cd workspace-retrieval-web
+npm install &amp;&amp; npm run dev                         # app; click "Play desk demo"
+npx tsx tests/runAllTests.ts                         # 9 test suites
+node scripts/onnx/split_reactpp.cjs                  # build detector / relation-head models
+npx tsx scripts/onnx/verify_split.ts                 # Table 3
+npx tsx scripts/evaluate_all.ts                      # Tables 4, 5, 7, 8, 9 + per-frame logs (one session)
+npx tsx scripts/onnx/verify_split_frames.ts D:/sttran/frames/phone D:/sttran/frames/coffee   # split check, 72 real frames
+npx tsx scripts/make_report_chart.ts                 # Figure 6 from the evaluate_all logs
+D:\sttran\venv\Scripts\python.exe scripts\figures\make_report_figures.py   # Figures 2, 7, 8, 9
+cd D:\sttran\STTran &amp;&amp; D:\sttran\venv\Scripts\python.exe port_tests.py      # STTran port checks
+D:\sttran\venv\Scripts\python.exe run_frames.py --frames D:\sttran\frames\coffee --model_path D:\sttran\checkpoints\sttran_sgdet.tar</pre>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Y. Cong, W. Liao, H. Ackermann, B. Rosenhahn, M. Y. Yang, “Spatial-Temporal Transformer for Dynamic Scene Graph Generation,” ICCV 2021.</li>
+  <li>S. Nag, K. Min, S. Tripathi, A. K. Roy-Chowdhury, “Unbiased Scene Graph Generation in Videos (TEMPURA),” CVPR 2023.</li>
+  <li>R. Ruschel et al., “Temporally Consistent Dynamic Scene Graphs: An End-to-End Approach for Action Tracklet Generation (TCDSG),” arXiv:2412.02808.</li>
+  <li>A. Kurenkov et al., “Modeling Dynamic Environments with Scene Graph Memory,” ICML 2023.</li>
+  <li>M. Al Mdfaa et al., “VL-KnG: Visual Scene Understanding for Navigation Goal Identification using Spatiotemporal Knowledge Graphs,” arXiv:2510.01483.</li>
+  <li>M. Q. Ali et al., “GraphPad: Inference-Time 3D Scene Graph Updates for Embodied Question Answering,” arXiv:2506.01174.</li>
+  <li>A. Sabet et al., “Temporal Early Exits for Efficient Video Object Detection,” arXiv:2106.11208.</li>
+  <li>L. Cavigelli, L. Benini, “CBinfer: Exploiting Frame-to-Frame Locality for Faster Convolutional Network Inference on Video Streams,” arXiv:1808.05488.</li>
+  <li>“DiffVsgg: Diffusion-Driven Online Video Scene Graph Generation,” arXiv:2503.13957.</li>
+  <li>REACT++ YOLOv12n PSG checkpoint (maelic/REACTPlusPlus_PSG); ONNX Runtime Web; Action Genome (Ji et al., CVPR 2020).</li>
+  <li>Test footage: Mixkit, “Software developer working while drinks coffee” (#1730) and “Young man sitting scrolling on his cell phone” (#4801), Mixkit Stock Video Free License.</li>
+</ol>
+</body>
+</html>

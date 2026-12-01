@@ -1,0 +1,201 @@
+{
+  "allIdentical": true,
+  "rows": [
+    {
+      "state": "S1",
+      "proposals": 72,
+      "kept": 13,
+      "pairsAll": 5112,
+      "pairsKept": 156,
+      "pairsSub": 24,
+      "fullMs": 3045,
+      "fullRange": [
+        3023,
+        3156
+      ],
+      "detMs": 895,
+      "detRange": [
+        895,
+        900
+      ],
+      "relAllMs": 2159,
+      "relAllRange": [
+        2157,
+        2160
+      ],
+      "relKeptMs": 65,
+      "relSubMs": 11,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    },
+    {
+      "state": "S2",
+      "proposals": 75,
+      "kept": 13,
+      "pairsAll": 5550,
+      "pairsKept": 156,
+      "pairsSub": 24,
+      "fullMs": 3239,
+      "fullRange": [
+        3233,
+        3240
+      ],
+      "detMs": 903,
+      "detRange": [
+        903,
+        903
+      ],
+      "relAllMs": 2339,
+      "relAllRange": [
+        2337,
+        2340
+      ],
+      "relKeptMs": 66,
+      "relSubMs": 11,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    },
+    {
+      "state": "S3",
+      "proposals": 74,
+      "kept": 13,
+      "pairsAll": 5402,
+      "pairsKept": 156,
+      "pairsSub": 24,
+      "fullMs": 3177,
+      "fullRange": [
+        3174,
+        3178
+      ],
+      "detMs": 898,
+      "detRange": [
+        896,
+        899
+      ],
+      "relAllMs": 2275,
+      "relAllRange": [
+        2269,
+        2299
+      ],
+      "relKeptMs": 65,
+      "relSubMs": 11,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    },
+    {
+      "state": "S4",
+      "proposals": 77,
+      "kept": 13,
+      "pairsAll": 5852,
+      "pairsKept": 156,
+      "pairsSub": 24,
+      "fullMs": 3320,
+      "fullRange": [
+        3315,
+        3331
+      ],
+      "detMs": 871,
+      "detRange": [
+        870,
+        872
+      ],
+      "relAllMs": 4293,
+      "relAllRange": [
+        4289,
+        4297
+      ],
+      "relKeptMs": 112,
+      "relSubMs": 18,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    },
+    {
+      "state": "S5",
+      "proposals": 69,
+      "kept": 12,
+      "pairsAll": 4692,
+      "pairsKept": 132,
+      "pairsSub": 22,
+      "fullMs": 4287,
+      "fullRange": [
+        1920,
+        4290
+      ],
+      "detMs": 309,
+      "detRange": [
+        308,
+        313
+      ],
+      "relAllMs": 714,
+      "relAllRange": [
+        703,
+        718
+      ],
+      "relKeptMs": 20,
+      "relSubMs": 3,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    },
+    {
+      "state": "S6",
+      "proposals": 73,
+      "kept": 10,
+      "pairsAll": 5256,
+      "pairsKept": 90,
+      "pairsSub": 18,
+      "fullMs": 1066,
+      "fullRange": [
+        1046,
+        1100
+      ],
+      "detMs": 266,
+      "detRange": [
+        266,
+        266
+      ],
+      "relAllMs": 737,
+      "relAllRange": [
+        737,
+        737
+      ],
+      "relKeptMs": 12,
+      "relSubMs": 3,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    },
+    {
+      "state": "S7",
+      "proposals": 74,
+      "kept": 12,
+      "pairsAll": 5402,
+      "pairsKept": 132,
+      "pairsSub": 22,
+      "fullMs": 1032,
+      "fullRange": [
+        1032,
+        1039
+      ],
+      "detMs": 282,
+      "detRange": [
+        273,
+        317
+      ],
+      "relAllMs": 822,
+      "relAllRange": [
+        819,
+        823
+      ],
+      "relKeptMs": 19,
+      "relSubMs": 3,
+      "identicalAll": true,
+      "identicalKept": true,
+      "subsetConsistent": true
+    }
+  ]
+}
