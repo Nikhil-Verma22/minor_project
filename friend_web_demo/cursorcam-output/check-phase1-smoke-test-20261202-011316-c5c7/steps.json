@@ -1,0 +1,22 @@
+{
+  "name": "phase1-smoke-test",
+  "steps": [
+    {
+      "pause": 600
+    },
+    {
+      "hover": "role=button[name='Load sample photo']",
+      "pauseAfter": 400
+    },
+    {
+      "click": "role=button[name='Load sample photo']",
+      "pauseAfter": 1500
+    },
+    {
+      "pauseAfter": 1500,
+      "waitFor": "text=1 frame"
+    }
+  ],
+  "timeout": 30000,
+  "url": "http://localhost:5173"
+}

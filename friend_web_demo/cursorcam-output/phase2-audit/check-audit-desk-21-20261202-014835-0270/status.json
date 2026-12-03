@@ -1,0 +1,6 @@
+{
+  "state": "failed",
+  "message": "Step 4 (click role=listitem[name='F1']): Could not find role=listitem[name='F1'] within 60 s.",
+  "pid": 33672,
+  "updatedAt": "2026-12-01T20:20:07.712Z"
+}

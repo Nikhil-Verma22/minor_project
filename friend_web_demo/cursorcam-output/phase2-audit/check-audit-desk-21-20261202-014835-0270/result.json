@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "exitCode": 4,
+  "error": "Step 4 (click role=listitem[name='F1']): Could not find role=listitem[name='F1'] within 60 s.",
+  "hint": "Run cursorcam inspect on the page to list targets, or add a waitFor step first.",
+  "failedStep": 4,
+  "frame": "D:\\Minor\\friend_web_demo\\cursorcam-output\\phase2-audit\\check-audit-desk-21-20261202-014835-0270\\failure.jpg"
+}

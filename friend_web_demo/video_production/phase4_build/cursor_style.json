@@ -1,0 +1,13 @@
+{
+  "background": "none",
+  "cursor": {
+    "show": true,
+    "size": 0.7,
+    "ripple": true
+  },
+  "zoom": {
+    "enabled": true,
+    "max": 1.45,
+    "hold": 300
+  }
+}

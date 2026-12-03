@@ -1,0 +1,20 @@
+Run folder: D:\Minor\friend_web_demo\cursorcam-output\phase2-audit\check-verify-selectors-flow-20261202-020232-2b16
+✓ 1/13 waitFor text=Detector ready  → check\step-01.jpg
+✓ 2/13 click role=button[name='Play desk demo']  → check\step-02.jpg
+✓ 3/13 waitFor role=heading[name='Comparing 21 frames']  → check\step-03.jpg
+✓ 4/13 pause 1000 ms  → check\step-04.jpg
+✓ 5/13 click role=button[name='Clear'], nth 0  → check\step-05.jpg
+✓ 6/13 click role=button[name='Select frame 4']  → check\step-06.jpg
+✓ 7/13 click .mem-strip-cell, nth 3  → check\step-07.jpg
+✓ 8/13 click role=button[name='Use all frames']  → check\step-08.jpg
+✓ 9/13 click role=button[name='History']  → check\step-09.jpg
+✓ 10/13 type into role=textbox[name='Ask a question about the workspace']  → check\step-10.jpg
+✓ 11/13 click role=button[name='Ask']  → check\step-11.jpg
+✓ 12/13 waitFor role=button[name='Show in Frame 9']  → check\step-12.jpg
+✓ 13/13 click role=button[name='Show in Frame 9']  → check\step-13.jpg
+{
+  "ok": true,
+  "exitCode": 0,
+  "warnings": [],
+  "frames": "D:\\Minor\\friend_web_demo\\cursorcam-output\\phase2-audit\\check-verify-selectors-flow-20261202-020232-2b16\\check"
+}

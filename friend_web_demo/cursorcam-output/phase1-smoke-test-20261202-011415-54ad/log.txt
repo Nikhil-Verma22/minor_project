@@ -1,0 +1,16 @@
+Run folder: D:\Minor\friend_web_demo\cursorcam-output\phase1-smoke-test-20261202-011415-54ad
+✓ 1/5 pause 600 ms
+✓ 2/5 waitFor text=Detector ready
+✓ 3/5 hover role=button[name='Load sample photo']
+✓ 4/5 click role=button[name='Load sample photo']
+✓ 5/5 waitFor text=1 frame
+{
+  "ok": true,
+  "exitCode": 0,
+  "video": "D:\\Minor\\friend_web_demo\\cursorcam-output\\phase1-smoke-test-20261202-011415-54ad\\video.mp4",
+  "poster": "D:\\Minor\\friend_web_demo\\cursorcam-output\\phase1-smoke-test-20261202-011415-54ad\\poster.jpg",
+  "sizeBytes": 2463992,
+  "durationSeconds": 10.283333333333333,
+  "warnings": [],
+  "run": "D:\\Minor\\friend_web_demo\\cursorcam-output\\phase1-smoke-test-20261202-011415-54ad"
+}

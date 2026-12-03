@@ -1,0 +1,37 @@
+{
+  "name": "audit-desk-21",
+  "steps": [
+    {
+      "waitFor": "text=Detector ready"
+    },
+    {
+      "click": "role=button[name='Play desk demo']"
+    },
+    {
+      "waitFor": "text=21 frames"
+    },
+    {
+      "click": "role=listitem[name='F1']"
+    },
+    {
+      "click": "role=listitem[name='F2']"
+    },
+    {
+      "click": "role=listitem[name='F4']"
+    },
+    {
+      "click": "role=listitem[name='F10']"
+    },
+    {
+      "click": "role=listitem[name='F13']"
+    },
+    {
+      "click": "role=listitem[name='F19']"
+    },
+    {
+      "click": "role=listitem[name='F21']"
+    }
+  ],
+  "timeout": 60000,
+  "url": "http://localhost:5173"
+}

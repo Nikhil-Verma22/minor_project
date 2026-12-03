@@ -1,0 +1,53 @@
+{
+  "name": "verify-selectors-flow",
+  "steps": [
+    {
+      "waitFor": "text=Detector ready"
+    },
+    {
+      "click": "role=button[name='Play desk demo']"
+    },
+    {
+      "waitFor": "role=heading[name='Comparing 21 frames']"
+    },
+    {
+      "pause": 1000
+    },
+    {
+      "click": {
+        "find": "role=button[name='Clear']",
+        "nth": 0
+      }
+    },
+    {
+      "click": "role=button[name='Select frame 4']"
+    },
+    {
+      "click": {
+        "find": ".mem-strip-cell",
+        "nth": 3
+      }
+    },
+    {
+      "click": "role=button[name='Use all frames']"
+    },
+    {
+      "click": "role=button[name='History']"
+    },
+    {
+      "into": "role=textbox[name='Ask a question about the workspace']",
+      "type": "Where was the laptop last seen?"
+    },
+    {
+      "click": "role=button[name='Ask']"
+    },
+    {
+      "waitFor": "role=button[name='Show in Frame 9']"
+    },
+    {
+      "click": "role=button[name='Show in Frame 9']"
+    }
+  ],
+  "timeout": 60000,
+  "url": "http://localhost:5173"
+}

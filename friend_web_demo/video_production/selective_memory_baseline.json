@@ -1,0 +1,26 @@
+{
+  "name": "selective_memory_baseline",
+  "url": "http://localhost:5173",
+  "viewport": "desktop",
+  "colorScheme": "dark",
+  "timeout": 120000,
+  "steps": [
+    { "pause": 600 },
+    { "waitFor": "text=Detector ready", "pauseAfter": 400 },
+    { "click": "role=button[name='Hide Chat panel']", "zoom": false, "pauseAfter": 300 },
+    { "click": "#inspector-tab-memory", "zoom": false, "pauseAfter": 500 },
+    { "hover": "role=button[name='Baseline']", "zoom": 1.35, "speed": 0.8, "pauseAfter": 500 },
+    { "click": "role=button[name='Baseline']", "zoom": 1.35, "pauseAfter": 600 },
+    { "click": "role=button[name='Replay demo']", "dialog": "accept", "zoom": 1.3, "pauseAfter": 400 },
+    { "waitFor": "role=heading[name='Comparing 21 frames']", "pauseAfter": 400 },
+    { "waitFor": "role=button[name='Replay demo']", "pauseAfter": 900 },
+    { "hover": { "find": ".mem-kpis", "nth": 0 }, "zoom": 1.4, "speed": 0.8, "pauseAfter": 1400 },
+
+    { "click": { "find": "role=button[name='Clear']", "nth": 0 }, "zoom": false, "pauseAfter": 300 },
+    { "click": { "find": "role=button[name='Select frame 2']", "exact": true }, "zoom": false, "pauseAfter": 300 },
+    { "click": { "find": ".mem-strip-cell", "nth": 1 }, "zoom": false, "pauseAfter": 1000 },
+    { "hover": ".mem-card-meta", "zoom": 1.4, "speed": 0.8, "pauseAfter": 1000 },
+    { "hover": { "find": ".mem-pairs", "nth": 0 }, "zoom": 1.4, "speed": 0.8, "pauseAfter": 1100 },
+    { "hover": { "find": ".mem-list", "within": "#inspector-memory-panel" }, "zoom": 1.4, "speed": 0.8, "pauseAfter": 1500 }
+  ]
+}

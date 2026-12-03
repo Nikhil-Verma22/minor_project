@@ -1,0 +1,140 @@
+{
+  "timeline": [
+    [
+      "00_title",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\cards_v3\\00_title.mp4",
+      4.5
+    ],
+    [
+      "00_inject",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\00_inject.mp4",
+      14.0
+    ],
+    [
+      "01_initial",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\01_initial.mp4",
+      12.1
+    ],
+    [
+      "02_reuse",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\02_reuse.mp4",
+      15.2
+    ],
+    [
+      "03_selective",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\03_selective.mp4",
+      14.2
+    ],
+    [
+      "04_full_rebuild",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\04_full_rebuild.mp4",
+      13.6
+    ],
+    [
+      "05a_held",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\05a_held.mp4",
+      9.5
+    ],
+    [
+      "05b_missing",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\05b_missing.mp4",
+      13.2
+    ],
+    [
+      "06_retrieval",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\06_retrieval.mp4",
+      18.0
+    ],
+    [
+      "07a_base_kpi",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\07a_base_kpi.mp4",
+      2.8
+    ],
+    [
+      "07b_base_f2",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\07b_base_f2.mp4",
+      4.5
+    ],
+    [
+      "07c_sel_kpi",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\clips_v3\\07c_sel_kpi.mp4",
+      4.2
+    ],
+    [
+      "07_comparison",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\cards_v3\\07_comparison.mp4",
+      5.6
+    ],
+    [
+      "08_closing",
+      "D:\\Minor\\friend_web_demo\\video_production\\phase4_build\\cards_v3\\08_closing.mp4",
+      15.0
+    ]
+  ],
+  "starts": {
+    "00_title": 0.0,
+    "00_inject": 4.5,
+    "01_initial": 18.5,
+    "02_reuse": 30.6,
+    "03_selective": 45.8,
+    "04_full_rebuild": 60.0,
+    "05a_held": 73.6,
+    "05b_missing": 83.1,
+    "06_retrieval": 96.3,
+    "07a_base_kpi": 114.3,
+    "07b_base_f2": 117.1,
+    "07c_sel_kpi": 121.6,
+    "07_comparison": 125.8,
+    "08_closing": 131.4
+  },
+  "voice_schedule": [
+    [
+      "v00_opening",
+      0.6
+    ],
+    [
+      "v01_initial",
+      19.05
+    ],
+    [
+      "v02_reuse",
+      31.200000000000003
+    ],
+    [
+      "v03_selective",
+      46.349999999999994
+    ],
+    [
+      "v04_full_rebuild",
+      60.55
+    ],
+    [
+      "v05_temporal",
+      74.69999999999999
+    ],
+    [
+      "v06_retrieval",
+      97.8
+    ],
+    [
+      "v07_baseline",
+      114.64999999999999
+    ],
+    [
+      "v08_closing",
+      131.95000000000002
+    ]
+  ],
+  "stingers": [
+    0.0,
+    18.2,
+    30.3,
+    45.5,
+    59.7,
+    73.3,
+    96.0,
+    114.0,
+    131.1
+  ],
+  "total_dur": 146.4
+}

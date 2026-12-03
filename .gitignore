@@ -37,3 +37,13 @@ dist/
 # Intermediate video production working assets (keep final Object_Retrieval_Product_Demo.mp4)
 production_documentary/
 
+# CursorCam / Phase 4 intermediate working caches (keep phase4_final/, cursorcam-output/, and scripts)
+friend_web_demo/video_production/raw/
+friend_web_demo/video_production/runs/
+friend_web_demo/video_production/review/
+friend_web_demo/video_production/phase4_build/*
+!friend_web_demo/video_production/phase4_build/build_phase4_v3.py
+!friend_web_demo/video_production/phase4_build/gen_voiceover_ryan.py
+!friend_web_demo/video_production/phase4_build/cursor_style.json
+!friend_web_demo/video_production/phase4_build/timeline_meta_v3.json
+

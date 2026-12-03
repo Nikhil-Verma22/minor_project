@@ -1,0 +1,11 @@
+Run folder: D:\Minor\friend_web_demo\cursorcam-output\check-phase1-smoke-test-20261202-011316-c5c7
+✓ 1/4 pause 600 ms  → check\step-01.jpg
+✓ 2/4 hover role=button[name='Load sample photo']  → check\step-02.jpg
+✓ 3/4 click role=button[name='Load sample photo']  → check\step-03.jpg
+✓ 4/4 waitFor text=1 frame  → check\step-04.jpg
+{
+  "ok": true,
+  "exitCode": 0,
+  "warnings": [],
+  "frames": "D:\\Minor\\friend_web_demo\\cursorcam-output\\check-phase1-smoke-test-20261202-011316-c5c7\\check"
+}

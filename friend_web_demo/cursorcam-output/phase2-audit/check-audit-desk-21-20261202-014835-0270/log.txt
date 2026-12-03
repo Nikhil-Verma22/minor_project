@@ -1,0 +1,8 @@
+Run folder: D:\Minor\friend_web_demo\cursorcam-output\phase2-audit\check-audit-desk-21-20261202-014835-0270
+✓ 1/10 waitFor text=Detector ready  → check\step-01.jpg
+✓ 2/10 click role=button[name='Play desk demo']  → check\step-02.jpg
+✓ 3/10 waitFor text=21 frames  → check\step-03.jpg
+✗ 4/10 click role=listitem[name='F1']
+Frame: D:\Minor\friend_web_demo\cursorcam-output\phase2-audit\check-audit-desk-21-20261202-014835-0270\failure.jpg
+Error: Step 4 (click role=listitem[name='F1']): Could not find role=listitem[name='F1'] within 60 s.
+Fix: Run cursorcam inspect on the page to list targets, or add a waitFor step first.
