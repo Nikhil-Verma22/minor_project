@@ -13,6 +13,7 @@ import { PersistentObjectInstance, FrameRecord } from '../memory/memoryTypes';
 import { CANONICAL_PREDICATES } from '../config/predicates';
 import { getCategoryColor, isObjectUnmapped } from '../utils/colors';
 import { FrameObservationData } from './WorkspaceObservation';
+import { MemoryPanel } from './MemoryPanel';
 
 interface InspectorPanelProps {
   activeFrameData: FrameObservationData | null;
@@ -27,9 +28,13 @@ interface InspectorPanelProps {
   colorMap?: Map<string, string>;
   isEntityMatch?: (id1: string | null | undefined, id2: string | null | undefined) => boolean;
   onClosePane?: () => void;
+  /** Selective Scene-Graph Memory view (Memory tab) */
+  memory?: Omit<React.ComponentProps<typeof MemoryPanel>, 'frames' | 'activeFrameId'>;
+  /** Open the Memory tab when the parent asks (e.g. after the first selective update) */
+  initialTab?: InspectorTab;
 }
 
-type InspectorTab = 'objects' | 'relations';
+export type InspectorTab = 'objects' | 'relations' | 'memory';
 type RelationViewMode = 'list' | 'graph';
 type ScopeMode = 'this_frame' | 'all_selected' | 'subset';
 
@@ -50,8 +55,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   colorMap,
   isEntityMatch,
   onClosePane,
+  memory,
+  initialTab,
 }) => {
-  const [activeTab, setActiveTab] = useState<InspectorTab>('objects');
+  const [activeTab, setActiveTab] = useState<InspectorTab>(initialTab || 'objects');
+  useEffect(() => {
+    if (initialTab) setActiveTab(initialTab);
+  }, [initialTab]);
   const [scopeMode, setScopeMode] = useState<ScopeMode>('this_frame');
   const [excludedFrameIds, setExcludedFrameIds] = useState<Set<string>>(new Set());
   const [predicateFilter, setPredicateFilter] = useState<string>('all');
@@ -175,6 +185,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         predicate: (r.canonicalPredicate || r.predicateModelLabel) as string,
         confidence: r.confidence,
         frameId: r.frameId,
+        memoryStatus: r.memoryStatus,
       };
     });
   }, [includedFrames, scopeMode, selectedGraph]);
@@ -316,9 +327,24 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             <span>Relations</span>
             <span className="tab-count">{filteredRelations.length}</span>
           </button>
+
+          {memory && (
+            <button
+              type="button"
+              role="tab"
+              id="inspector-tab-memory"
+              aria-selected={activeTab === 'memory'}
+              aria-controls="inspector-memory-panel"
+              className="tab-btn"
+              onClick={() => setActiveTab('memory')}
+            >
+              <span>Memory</span>
+              <span className="tab-count">{memory.ledger.filter((l) => l.sggSkipped).length}↷</span>
+            </button>
+          )}
         </div>
 
-        <div className="inspector-tools">
+        <div className="inspector-tools" style={activeTab === 'memory' ? { display: 'none' } : undefined}>
           {activeTab === 'relations' && (
             <div className="seg seg--compact" role="group" aria-label="Relation view">
               <button
@@ -554,7 +580,18 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   >
                     <span className="swatch swatch--bar" style={{ backgroundColor: color }} aria-hidden="true" />
                     <span className="obj-main">
-                      <span className="obj-id">{instanceId}</span>
+                      <span className="obj-id">
+                        {instanceId}
+                        {obj.memoryStatus === 'held' && (
+                          <span className="mem-tag mem-c-reuse" title="Detector missed it, but its area did not change: memory keeps it">held</span>
+                        )}
+                        {obj.memoryStatus === 'updated' && (
+                          <span className="mem-tag mem-c-selective" title="Its area changed: re-detected and updated">updated</span>
+                        )}
+                        {obj.memoryStatus === 'new' && (
+                          <span className="mem-tag mem-c-full" title="First seen in this frame">new</span>
+                        )}
+                      </span>
                       <span className="obj-sub">
                         {rawClassName}
                         {noteText ? (
@@ -588,6 +625,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
             </>
           )}
+        </div>
+      )}
+
+      {/* Memory Panel */}
+      {activeTab === 'memory' && memory && (
+        <div id="inspector-memory-panel" role="tabpanel" aria-labelledby="inspector-tab-memory" className="inspector-body">
+          <MemoryPanel {...memory} frames={allFrames} activeFrameId={activeFrameData?.frameId || null} />
         </div>
       )}
 
@@ -639,7 +683,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         <span className="swatch" style={{ backgroundColor: subjColor }} aria-hidden="true" />
                         <span className="rel-entity-id">{rel.sourceId}</span>
                       </span>
-                      <span className="rel-predicate">{predicateLabel}</span>
+                      <span className="rel-predicate">
+                        {predicateLabel}
+                        {'memoryStatus' in rel && rel.memoryStatus === 'preserved' && (
+                          <span className="mem-tag mem-c-reuse" title="Kept from memory: neither object changed">mem</span>
+                        )}
+                        {'memoryStatus' in rel && rel.memoryStatus === 'added' && (
+                          <span className="mem-tag mem-c-full" title="New relation in a changed area">new</span>
+                        )}
+                      </span>
                       <span className="rel-entity">
                         <span className="swatch" style={{ backgroundColor: objColor }} aria-hidden="true" />
                         <span className="rel-entity-id">{rel.targetId}</span>

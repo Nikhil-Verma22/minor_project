@@ -1,20 +1,18 @@
 /**
  * ModelStatus Component (Bottom Status Bar, 30px).
- * Displays detector readiness (including model download progress on GitHub Pages),
- * workspace memory summary, SmolVLM status, and triggers the Diagnostics popover.
+ * Displays detector readiness, workspace memory summary, SmolVLM status,
+ * and triggers the Diagnostics popover.
  */
 
 import React from 'react';
 import { ModelStatus as SggStatus } from '../models/sgg/SGGEngine';
 import { VLMStatus } from '../models/vlm/VLMEngine';
 import { PipelineStage } from '../pipeline/pipelineTypes';
-import { VLM_CONFIG } from '../config/modelConfig';
 
 interface ModelStatusProps {
   sggStatus: SggStatus;
   vlmStatus: VLMStatus;
   pipelineStage: PipelineStage;
-  stageMessage?: string;
   instanceCount: number;
   frameCount: number;
   isDiagnosticsOpen: boolean;
@@ -25,7 +23,6 @@ export const ModelStatus: React.FC<ModelStatusProps> = ({
   sggStatus,
   vlmStatus,
   pipelineStage,
-  stageMessage,
   instanceCount,
   frameCount,
   isDiagnosticsOpen,
@@ -51,19 +48,14 @@ export const ModelStatus: React.FC<ModelStatusProps> = ({
     ? 'status-dot--ready'
     : '';
 
-  const pctMatch = !sggStatus.loaded && stageMessage ? stageMessage.match(/\d+%/)?.[0] : null;
   const sggStateLabel = sggHasError
     ? 'Detector failed to load'
     : sggStatus.loaded
     ? 'Detector ready'
-    : pctMatch
-    ? `Detector loading (${pctMatch})`
     : 'Detector loading';
 
   const isVlmLoading = pipelineStage === 'vlm_loading' || pipelineStage === 'vlm_reasoning';
-  const vlmDotClass = !VLM_CONFIG.enabled
-    ? ''
-    : vlmStatus.error
+  const vlmDotClass = vlmStatus.error
     ? 'status-dot--error'
     : vlmStatus.loaded
     ? 'status-dot--ready'
@@ -71,9 +63,7 @@ export const ModelStatus: React.FC<ModelStatusProps> = ({
     ? 'status-dot--loading'
     : '';
 
-  const vlmStateText = !VLM_CONFIG.enabled
-    ? 'SmolVLM unavailable in live demo'
-    : vlmStatus.error
+  const vlmStateText = vlmStatus.error
     ? 'SmolVLM failed'
     : vlmStatus.loaded
     ? 'SmolVLM ready'
@@ -83,7 +73,7 @@ export const ModelStatus: React.FC<ModelStatusProps> = ({
 
   return (
     <footer className="status-bar" aria-label="System status">
-      <div className="status-item" title={stageMessage || 'REACT++ YOLO12n scene graph engine'}>
+      <div className="status-item" title="REACT++ YOLO12n scene graph engine">
         <span className={`status-dot ${sggDotClass}`} aria-hidden="true" />
         <span>{sggStateLabel}</span>
         {!sggHasError && sggStatus.loaded && (
@@ -98,10 +88,7 @@ export const ModelStatus: React.FC<ModelStatusProps> = ({
         </span>
       </div>
 
-      <div
-        className="status-item status-item--vlm"
-        title={VLM_CONFIG.enabled ? 'SmolVLM-500M visual language model' : VLM_CONFIG.unavailableReason}
-      >
+      <div className="status-item status-item--vlm" title="SmolVLM-500M visual language model">
         <span className={`status-dot ${vlmDotClass}`} aria-hidden="true" />
         <span>Visual model</span>
         <span className="status-value">{vlmStateText}</span>

@@ -13,6 +13,8 @@ import {
   RelationshipFact,
   GraphEvent,
   VLMCandidate,
+  MemoryLedgerRecord,
+  EdgeTrackRecord,
 } from './memoryTypes';
 import { logMessage } from '../utils/logging';
 
@@ -29,6 +31,8 @@ export class MemoryRepository {
     observations: ObjectObservation[];
     relationships: RelationshipFact[];
     events: GraphEvent[];
+    ledger?: MemoryLedgerRecord;
+    edgeTracks?: EdgeTrackRecord[];
   }): Promise<void> {
     const db = await getDatabase();
     const tx = db.transaction(
@@ -40,6 +44,8 @@ export class MemoryRepository {
         STORES.OBJECT_OBSERVATIONS,
         STORES.RELATIONSHIPS,
         STORES.GRAPH_EVENTS,
+        STORES.MEMORY_LEDGER,
+        STORES.EDGE_TRACKS,
       ],
       'readwrite'
     );
@@ -70,6 +76,16 @@ export class MemoryRepository {
       const evStore = tx.objectStore(STORES.GRAPH_EVENTS);
       for (const ev of payload.events) {
         await evStore.put(ev);
+      }
+
+      if (payload.ledger) {
+        await tx.objectStore(STORES.MEMORY_LEDGER).put(payload.ledger);
+      }
+      if (payload.edgeTracks) {
+        const etStore = tx.objectStore(STORES.EDGE_TRACKS);
+        for (const t of payload.edgeTracks) {
+          await etStore.put(t);
+        }
       }
 
       await tx.done;
@@ -127,12 +143,14 @@ export class MemoryRepository {
         STORES.GRAPH_EVENTS,
         STORES.VLM_CANDIDATES,
         STORES.OBJECT_INSTANCES,
+        STORES.MEMORY_LEDGER,
       ],
       'readwrite'
     );
 
     // Delete frame
     await tx.objectStore(STORES.FRAMES).delete(frameId);
+    await tx.objectStore(STORES.MEMORY_LEDGER).delete(frameId);
 
     // Delete observations for this frame and track affected instance IDs
     const affectedInstanceIds = new Set<string>();
@@ -266,6 +284,25 @@ export class MemoryRepository {
     return events.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
   }
 
+  /** Selective-memory ledger for a workspace, ordered by frame index. */
+  static async getLedger(workspaceId: string): Promise<MemoryLedgerRecord[]> {
+    const db = await getDatabase();
+    const index = db.transaction(STORES.MEMORY_LEDGER).store.index('workspaceId');
+    const rows: MemoryLedgerRecord[] = await index.getAll(workspaceId);
+    return rows.sort((a, b) => a.frameIndex - b.frameIndex);
+  }
+
+  static async getLatestLedger(workspaceId: string): Promise<MemoryLedgerRecord | undefined> {
+    const rows = await this.getLedger(workspaceId);
+    return rows[rows.length - 1];
+  }
+
+  static async getEdgeTracks(workspaceId: string): Promise<EdgeTrackRecord[]> {
+    const db = await getDatabase();
+    const index = db.transaction(STORES.EDGE_TRACKS).store.index('workspaceId');
+    return index.getAll(workspaceId);
+  }
+
   static async saveVlmCandidate(candidate: VLMCandidate): Promise<void> {
     const db = await getDatabase();
     await db.put(STORES.VLM_CANDIDATES, candidate);
@@ -289,6 +326,10 @@ export class MemoryRepository {
         STORES.RELATIONSHIPS,
         STORES.GRAPH_EVENTS,
         STORES.VLM_CANDIDATES,
+        STORES.MEMORY_LEDGER,
+        STORES.EDGE_TRACKS,
+        STORES.RELATIONSHIPS,
+        STORES.OBJECT_OBSERVATIONS,
       ],
       'readwrite'
     );
@@ -312,6 +353,9 @@ export class MemoryRepository {
     await clearByWorkspace(STORES.OBJECT_INSTANCES, 'workspaceId');
     await clearByWorkspace(STORES.GRAPH_EVENTS, 'workspaceId');
     await clearByWorkspace(STORES.VLM_CANDIDATES, 'workspaceId');
+    await clearByWorkspace(STORES.MEMORY_LEDGER, 'workspaceId');
+    await clearByWorkspace(STORES.EDGE_TRACKS, 'workspaceId');
+    await clearByWorkspace(STORES.RELATIONSHIPS, 'workspaceId');
 
     await tx.done;
     logMessage('info', 'MemoryRepository', `Cleared workspace ${workspaceId}`);

@@ -13,6 +13,8 @@ export type PipelineStage =
   | 'sgg_running'
   | 'sgg_completed'
   | 'identity_association'
+  | 'change_detection'
+  | 'memory_reuse'
   | 'graph_building'
   | 'memory_update'
   | 'ready_for_query'
@@ -30,4 +32,8 @@ export interface PipelineCallbacks {
   onQueryResult?: (result: NLQResult) => void;
   onVlmProgress?: (progress: VLMProgress) => void;
   onError?: (error: string) => void;
+  /** Fired after each frame is committed by the Selective Scene-Graph Memory */
+  onMemoryUpdate?: (ledger: MemoryLedgerRecord) => void;
 }
+
+import type { MemoryLedgerRecord } from '../memory/memoryTypes';

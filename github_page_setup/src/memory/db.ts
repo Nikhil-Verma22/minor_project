@@ -103,6 +103,18 @@ export async function getDatabase(): Promise<IDBPDatabase> {
           sl.createIndex('frameId', 'frameId', { unique: false });
           sl.createIndex('queryId', 'queryId', { unique: false });
         }
+
+        // 12. Memory Ledger (v3): per-frame update decision, change map, commit stats, snapshot
+        if (!db.objectStoreNames.contains(STORES.MEMORY_LEDGER)) {
+          const ml = db.createObjectStore(STORES.MEMORY_LEDGER, { keyPath: 'frameId' });
+          ml.createIndex('workspaceId', 'workspaceId', { unique: false });
+        }
+
+        // 13. Edge Tracks (v3): validity intervals of each relationship
+        if (!db.objectStoreNames.contains(STORES.EDGE_TRACKS)) {
+          const et = db.createObjectStore(STORES.EDGE_TRACKS, { keyPath: 'trackId' });
+          et.createIndex('workspaceId', 'workspaceId', { unique: false });
+        }
       },
     });
   }

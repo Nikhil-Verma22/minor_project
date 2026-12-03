@@ -68,6 +68,7 @@ export function postprocessReactppOutput(
         Math.round(y2 * 10) / 10,
       ],
       confidence: Math.round(score * 1000) / 1000,
+      boxIndex: i,
       attributes: {
         color: null,
         type: null,

@@ -3,8 +3,8 @@
  * Orchestrates REACT++ inference in the browser via Web Worker with automatic Direct-Thread Fallback.
  */
 
-import * as ort from 'onnxruntime-web/wasm';
-import { SGGEngine, SGGInferenceResult, ModelInfo, ModelStatus } from './SGGEngine';
+import * as ort from 'onnxruntime-web';
+import { SGGEngine, SGGInferenceResult, ModelInfo, ModelStatus, SGGDetectionStage, SGGRelationStage } from './SGGEngine';
 import { preprocessReactppImage } from './reactppPreprocess';
 import { postprocessReactppOutput } from './reactppPostprocess';
 import { SGG_VARIANTS, DEFAULT_THRESHOLDS } from '../../config/modelConfig';
@@ -17,27 +17,15 @@ export class ReactPlusPlusOnnxWebEngine implements SGGEngine {
   private directSession: ort.InferenceSession | null = null;
   private pendingRequests = new Map<string, { resolve: (val: any) => void; reject: (err: any) => void; timeout: any }>();
   private status: ModelStatus = { loaded: false, provider: 'unavailable', variant: 'yolo12n' };
-  private initPromise: Promise<ModelStatus> | null = null;
-  private onProgressCallback?: (progress: { stage: string; percent: number; message: string }) => void;
   private objClasses: string[] = OPENPSG_OBJ_CLASSES;
   private relClasses: string[] = OPENPSG_REL_CLASSES;
+  /** true when the worker loaded the split detector + relation-head models */
+  private split = false;
+  private detections = new Map<string, { boxesData: Float32Array; letterbox: any; preprocessMs: number }>();
 
   constructor(private variant: 'yolo12n' = 'yolo12n') {}
 
-  async initialize(
-    onProgress?: (progress: { stage: string; percent: number; message: string }) => void
-  ): Promise<ModelStatus> {
-    if (onProgress) this.onProgressCallback = onProgress;
-    if (this.status.loaded) return this.status;
-    if (this.initPromise) return this.initPromise;
-
-    this.initPromise = this.runInitialize().finally(() => {
-      this.initPromise = null;
-    });
-    return this.initPromise;
-  }
-
-  private async runInitialize(): Promise<ModelStatus> {
+  async initialize(): Promise<ModelStatus> {
     const startTime = performance.now();
     const config = SGG_VARIANTS[this.variant];
 
@@ -49,10 +37,6 @@ export class ReactPlusPlusOnnxWebEngine implements SGGEngine {
 
       this.worker.onmessage = (e: MessageEvent) => {
         const { id, type, payload, error } = e.data;
-        if (type === 'INIT_PROGRESS') {
-          this.onProgressCallback?.(payload);
-          return;
-        }
         const pending = this.pendingRequests.get(id);
         if (!pending) return;
 
@@ -77,19 +61,20 @@ export class ReactPlusPlusOnnxWebEngine implements SGGEngine {
 
       const origin = typeof window !== 'undefined' ? window.location.origin : '';
       const baseUrl = (typeof import.meta !== 'undefined' && (import.meta as any).env?.BASE_URL) || '/';
-      const resolvedModelPath = origin ? new URL(config.path, origin).href : config.path;
-      const resolvedWasmPaths = origin
-        ? new URL(`${baseUrl}ort-dist/`, origin).href
-        : `${baseUrl}ort-dist/`;
+      const resolveUrl = (p?: string) => (!p ? p : origin ? new URL(p, origin).href : p);
+      const resolvedWasmPaths = origin ? new URL(`${baseUrl}ort-dist/`, origin).href : `${baseUrl}ort-dist/`;
 
       const res = await this.sendWorkerRequest('INIT', {
-        modelPath: resolvedModelPath,
+        modelPath: resolveUrl(config.path),
+        detModelPath: resolveUrl(config.detPath),
+        relModelPath: resolveUrl(config.relPath),
         wasmPaths: resolvedWasmPaths,
-        preferredProvider: 'wasm',
-      }, 240000);
+        preferredProvider: 'webgpu',
+      }, 20000);
 
       this.objClasses = res.objClasses;
       this.relClasses = res.relClasses;
+      this.split = Boolean(res.split);
       this.status = {
         loaded: true,
         provider: res.provider,
@@ -97,7 +82,7 @@ export class ReactPlusPlusOnnxWebEngine implements SGGEngine {
         initTimeMs: performance.now() - startTime,
       };
 
-      logMessage('info', 'ReactPlusPlusOnnxWebEngine', `Initialized via Web Worker on ${res.provider} in ${Math.round(this.status.initTimeMs!)}ms`);
+      logMessage('info', 'ReactPlusPlusOnnxWebEngine', `Initialized via Web Worker on ${res.provider} in ${Math.round(this.status.initTimeMs!)}ms (${this.split ? 'split detector + relation head' : 'single graph'})`);
       return this.status;
     } catch (workerErr) {
       logMessage('warn', 'ReactPlusPlusOnnxWebEngine', 'Web Worker initialization failed or timed out, falling back to direct in-thread session:', workerErr);
@@ -177,10 +162,7 @@ export class ReactPlusPlusOnnxWebEngine implements SGGEngine {
     options?: { boxConf?: number; relConf?: number }
   ): Promise<SGGInferenceResult> {
     if (!this.status.loaded) {
-      const initStatus = await this.initialize();
-      if (!initStatus.loaded) {
-        throw new Error(initStatus.error || 'SGG Engine failed to initialize.');
-      }
+      throw new Error('SGG Engine is not initialized yet. Please wait for model loading.');
     }
 
     const totalStart = performance.now();
@@ -249,6 +231,47 @@ export class ReactPlusPlusOnnxWebEngine implements SGGEngine {
         totalMs: Math.round(totalMs),
       },
     };
+  }
+
+  supportsPairSelection(): boolean {
+    return this.split && this.worker !== null;
+  }
+
+  /** Split stage 1: detector only. Relation-head inputs stay in the worker. */
+  async detect(image: ImageBitmap | HTMLImageElement | HTMLCanvasElement | Blob): Promise<SGGDetectionStage> {
+    if (!this.supportsPairSelection()) throw new Error('Pair selection requires the split REACT++ models');
+    const source = image instanceof Blob ? await createImageBitmap(image) : image;
+    const preprocess = preprocessReactppImage(source);
+    const res = await this.sendWorkerRequest('DETECT', { tensorData: preprocess.tensorData, dims: [1, 3, 640, 640] });
+    const boxesData = new Float32Array(res.boxesData);
+    const post = postprocessReactppOutput(boxesData, new Float32Array(0), preprocess.letterbox, this.objClasses, this.relClasses, {
+      boxConf: DEFAULT_THRESHOLDS.boxConfidence,
+      relConf: DEFAULT_THRESHOLDS.relationConfidence,
+    });
+    this.detections.clear();
+    this.detections.set(res.detectionId, { boxesData, letterbox: preprocess.letterbox, preprocessMs: preprocess.preprocessTimeMs });
+    return {
+      detectionHandle: res.detectionId,
+      imageWidth: preprocess.letterbox.origW,
+      imageHeight: preprocess.letterbox.origH,
+      objects: post.objects,
+      detMs: Math.round(res.detMs),
+      preprocessMs: Math.round(preprocess.preprocessTimeMs),
+      proposals: res.proposals,
+      allPairs: res.allPairs,
+    };
+  }
+
+  /** Split stage 2: relation head on the chosen pairs only. */
+  async relate(detectionHandle: string, pairs: number[] | 'all'): Promise<SGGRelationStage> {
+    const d = this.detections.get(detectionHandle);
+    if (!d) throw new Error('Unknown detection handle');
+    const res = await this.sendWorkerRequest('RELATE', { detectionId: detectionHandle, pairs });
+    const post = postprocessReactppOutput(d.boxesData, new Float32Array(res.relsData), d.letterbox, this.objClasses, this.relClasses, {
+      boxConf: DEFAULT_THRESHOLDS.boxConfidence,
+      relConf: DEFAULT_THRESHOLDS.relationConfidence,
+    });
+    return { relationships: post.relationships, relMs: Math.round(res.relMs), pairsEvaluated: res.pairsEvaluated };
   }
 
   async getModelInfo(): Promise<ModelInfo> {

@@ -15,8 +15,20 @@ export default defineConfig({
           src: [
             'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm',
             'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs',
+            'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm',
+            'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.mjs',
           ],
           dest: 'ort-dist',
+          rename: { stripBase: true },
+        },
+        {
+          src: [
+            'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm',
+            'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs',
+            'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm',
+            'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.mjs',
+          ],
+          dest: 'ort',
           rename: { stripBase: true },
         },
       ],

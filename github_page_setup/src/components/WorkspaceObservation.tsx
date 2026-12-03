@@ -10,6 +10,7 @@ import { BoundingBoxOverlay, OverlayMode } from './BoundingBoxOverlay';
 import { SGGObjectDetection, SGGRelation } from '../models/sgg/SGGEngine';
 import { formatHumanTime } from '../utils/time';
 import { getCategoryColor, isObjectUnmapped } from '../utils/colors';
+import { MemoryLedgerRecord } from '../memory/memoryTypes';
 
 export interface FrameObservationData {
   frameId: string;
@@ -49,7 +50,45 @@ interface WorkspaceObservationProps {
   onImageSelected: (file: File | Blob, filename: string) => void;
   onSelectAllFrames?: () => void;
   onClosePane?: () => void;
+
+  // Selective Scene-Graph Memory
+  memoryByFrame?: Map<string, MemoryLedgerRecord>;
+  showChangeOverlay?: boolean;
+  onRunDemo?: () => void;
 }
+
+const MODE_BADGE: Record<MemoryLedgerRecord['mode'], string> = {
+  full: 'Full rebuild',
+  selective: 'Selective update',
+  reuse: 'Reused from memory',
+};
+
+/** Grid of the cells the change detector flagged, drawn over the photo. */
+const ChangeOverlay: React.FC<{ ledger: MemoryLedgerRecord | undefined; show: boolean; compact?: boolean }> = ({ ledger, show, compact }) => {
+  if (!ledger) return null;
+  const pct = ledger.change ? `${(ledger.change.rawChangedRatio * 100).toFixed(1)}% changed` : 'first photo';
+  return (
+    <>
+      <span className={`change-overlay-badge mem-bg-${ledger.mode}`}>
+        {compact ? MODE_BADGE[ledger.mode].split(' ')[0] : `${MODE_BADGE[ledger.mode]} · ${pct}`}
+      </span>
+      {show && ledger.change && (
+        <div
+          className="change-overlay"
+          aria-hidden="true"
+          style={{
+            gridTemplateColumns: `repeat(${ledger.change.cols}, 1fr)`,
+            gridTemplateRows: `repeat(${ledger.change.rows}, 1fr)`,
+          }}
+        >
+          {ledger.change.cells.map((c, i) => (
+            <span key={i} className={c ? undefined : 'is-off'} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
 
 function formatFrameNumberList(frames: FrameObservationData[]): string {
   const nums = frames.map((f) => f.frameIndex);
@@ -80,6 +119,9 @@ export const WorkspaceObservation: React.FC<WorkspaceObservationProps> = ({
   onImageSelected,
   onSelectAllFrames,
   onClosePane,
+  memoryByFrame,
+  showChangeOverlay = false,
+  onRunDemo,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<OverlayMode>('focus');
@@ -99,10 +141,7 @@ export const WorkspaceObservation: React.FC<WorkspaceObservationProps> = ({
 
   const loadSampleImage = async () => {
     try {
-      const baseUrl =
-        (typeof import.meta !== 'undefined' &&
-          (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) ||
-        '/';
+      const baseUrl = (typeof import.meta !== 'undefined' && (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) || '/';
       const res = await fetch(`${baseUrl}samples/sample_workspace_1.jpg`);
       const blob = await res.blob();
       onImageSelected(blob, 'sample_workspace_1.jpg');
@@ -314,6 +353,11 @@ export const WorkspaceObservation: React.FC<WorkspaceObservationProps> = ({
               >
                 Upload images
               </button>
+              {onRunDemo && (
+                <button type="button" className="btn-primary" onClick={onRunDemo}>
+                  Play desk demo
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-quiet"
@@ -358,6 +402,7 @@ export const WorkspaceObservation: React.FC<WorkspaceObservationProps> = ({
                         alt={`Frame ${fData.frameIndex}`}
                         className="viewer-img"
                       />
+                      <ChangeOverlay ledger={memoryByFrame?.get(fData.frameId)} show={showChangeOverlay} compact />
                       <BoundingBoxOverlay
                         objects={fData.objects}
                         relationships={fData.relationships}
@@ -400,6 +445,7 @@ export const WorkspaceObservation: React.FC<WorkspaceObservationProps> = ({
                 alt={`Frame ${viewFrame.frameIndex}`}
                 className="viewer-img"
               />
+              <ChangeOverlay ledger={memoryByFrame?.get(viewFrame.frameId)} show={showChangeOverlay} />
               <BoundingBoxOverlay
                 objects={viewFrame.objects}
                 relationships={viewFrame.relationships}

@@ -3,7 +3,7 @@
  */
 
 export const DB_NAME = 'workspace_retrieval_db';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 
 export const STORES = {
   WORKSPACES: 'workspaces',
@@ -17,4 +17,7 @@ export const STORES = {
   QUERY_HISTORY: 'queryHistory',
   APP_SETTINGS: 'appSettings',
   SESSION_LOGS: 'sessionLogs',
+  // v3: Selective Scene-Graph Memory
+  MEMORY_LEDGER: 'memoryLedger',
+  EDGE_TRACKS: 'edgeTracks',
 } as const;

@@ -9,7 +9,6 @@ import { SceneGraph } from '../../graph/graphTypes';
 import { PersistentObjectInstance } from '../../memory/memoryTypes';
 import { generateId } from '../../utils/ids';
 import { logMessage } from '../../utils/logging';
-import { VLM_CONFIG } from '../../config/modelConfig';
 
 export class SmolVLMExecuTorchEngine implements VLMEngine {
   private worker: Worker | null = null;
@@ -18,16 +17,6 @@ export class SmolVLMExecuTorchEngine implements VLMEngine {
   private onProgressCallback?: (progress: VLMProgress) => void;
 
   async initialize(onProgress?: (progress: VLMProgress) => void): Promise<VLMStatus> {
-    if (!VLM_CONFIG.enabled) {
-      this.status = {
-        loaded: false,
-        provider: 'unavailable',
-        error: VLM_CONFIG.unavailableReason,
-      };
-      logMessage('info', 'SmolVLMEngine', VLM_CONFIG.unavailableReason);
-      return this.status;
-    }
-
     this.onProgressCallback = onProgress;
     const startTime = performance.now();
 

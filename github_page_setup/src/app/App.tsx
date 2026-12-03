@@ -28,6 +28,9 @@ import { VocabularyAdapter } from '../models/sgg/vocabularyAdapter';
 import { getSelectedFrameData } from '../utils/frameSelection';
 import { sessionLogger } from '../logging/sessionLogger';
 import { WORKSPACE_DOMAINS } from '../config/workspaceDomains';
+import { MemoryLedgerRecord, EdgeTrackRecord } from '../memory/memoryTypes';
+import { InspectorTab } from '../components/InspectorPanel';
+import { buildDemoFiles } from '../utils/demoSequence';
 
 const DOMAIN_DISPLAY_LABELS: Record<string, string> = {
   student_workspace: 'Student workspace',
@@ -64,7 +67,6 @@ export const App: React.FC = () => {
     provider: 'unavailable',
   });
   const [pipelineStage, setPipelineStage] = useState<PipelineStage>('idle');
-  const [stageMessage, setStageMessage] = useState<string>('');
 
   // Workspace & Domain State
   const [selectedDomain, setSelectedDomain] = useState<string>('student_workspace');
@@ -95,6 +97,21 @@ export const App: React.FC = () => {
   const [selectedFrameIds, setSelectedFrameIds] = useState<string[]>([]);
   const [frameCache, setFrameCache] = useState<Map<string, FrameObservationData>>(new Map());
 
+  // Selective Scene-Graph Memory state
+  const [memoryLedger, setMemoryLedger] = useState<MemoryLedgerRecord[]>([]);
+  const [edgeTracks, setEdgeTracks] = useState<EdgeTrackRecord[]>([]);
+  const [memoryEnabled, setMemoryEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('selective_memory_enabled') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const [showChangeOverlay, setShowChangeOverlay] = useState<boolean>(true);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab | undefined>(undefined);
+  const [demoRunning, setDemoRunning] = useState<boolean>(false);
+  const memoryByFrame = useMemo(() => new Map(memoryLedger.map((l) => [l.frameId, l])), [memoryLedger]);
+
   // Initialize pipeline orchestrator on mount
   useEffect(() => {
     sessionLogger.info('application', 'APP_INITIALIZED', 'Workspace Retrieval Application mounted', {
@@ -104,9 +121,8 @@ export const App: React.FC = () => {
     });
 
     const orchestrator = new PipelineOrchestrator({
-      onStageChange: (stage, msg) => {
+      onStageChange: (stage) => {
         setPipelineStage(stage);
-        if (msg) setStageMessage(msg);
       },
       onSggResult: (res) => {
         setSggResult(res);
@@ -126,6 +142,15 @@ export const App: React.FC = () => {
       },
       onGraphUpdate: () => {
         refreshMemoryState();
+      },
+      onMemoryUpdate: (ledger) => {
+        sessionLogger.info('memory', 'MEMORY_COMMITTED', `${ledger.mode.toUpperCase()} update for frame ${ledger.frameIndex}: ${ledger.reason}`, {
+          frameId: ledger.frameId,
+          mode: ledger.mode,
+          sggSkipped: ledger.sggSkipped,
+          changedRatio: ledger.change?.rawChangedRatio ?? null,
+          stats: ledger.stats,
+        });
       },
       onQueryResult: (res) => {
         setQueryResult(res);
@@ -158,6 +183,7 @@ export const App: React.FC = () => {
     });
 
     orchestratorRef.current = orchestrator;
+    orchestrator.setMemoryPolicy({ enabled: memoryEnabled });
 
     orchestrator.initialize(workspaceId, selectedDomain).then((status) => {
       setSggStatus(status);
@@ -187,8 +213,14 @@ export const App: React.FC = () => {
     try {
       const fList = await MemoryRepository.getFrames(workspaceId);
       const iList = await MemoryRepository.getInstances(workspaceId);
+      const [ledgerRows, trackRows] = await Promise.all([
+        MemoryRepository.getLedger(workspaceId),
+        MemoryRepository.getEdgeTracks(workspaceId),
+      ]);
       setFrames(fList);
       setInstances(iList);
+      setMemoryLedger(ledgerRows);
+      setEdgeTracks(trackRows);
 
       // Hydrate frame cache for any newly discovered frames
       const missingFrames = fList.filter((f) => !frameCache.has(f.frameId));
@@ -209,6 +241,8 @@ export const App: React.FC = () => {
                 bbox: o.bbox || [0, 0, 0, 0],
                 confidence: o.confidence || 0.9,
                 attributes: o.attributes,
+                associationReason: o.associationReason,
+                memoryStatus: o.associationReason === 'memory_hold' ? 'held' : undefined,
               };
             });
             const sggRels: SGGRelation[] = rels.map((r) => ({
@@ -221,6 +255,7 @@ export const App: React.FC = () => {
               source: r.source as SGGRelation['source'],
               provisional: r.provisional,
               frameId: f.frameId,
+              memoryStatus: r.memoryStatus,
             }));
 
             return [
@@ -302,9 +337,6 @@ export const App: React.FC = () => {
 
     const res = await orchestratorRef.current.processImage(img, fileOrBlob, filename);
     const frameId = res.graph.frameId;
-    setSggStatus((prev) =>
-      prev.loaded ? prev : { loaded: true, provider: res.sggResult.executionProvider, variant: 'yolo12n' }
-    );
 
     const frameData: FrameObservationData = {
       frameId,
@@ -541,6 +573,9 @@ export const App: React.FC = () => {
   const handleClearMemory = async () => {
     sessionLogger.info('memory', 'MEMORY_CLEARED', 'Cleared all workspace memory');
     await MemoryRepository.clearWorkspace(workspaceId);
+    orchestratorRef.current?.setWorkspace(workspaceId, selectedDomain);
+    setMemoryLedger([]);
+    setEdgeTracks([]);
     setFrameCache(new Map());
     setSelectedFrameIds([]);
     setActiveFrameId(null);
@@ -548,6 +583,32 @@ export const App: React.FC = () => {
     setSelectedId(null);
     setHoveredId(null);
     await refreshMemoryState();
+  };
+
+  const handleToggleMemory = (enabled: boolean) => {
+    setMemoryEnabled(enabled);
+    try {
+      localStorage.setItem('selective_memory_enabled', String(enabled));
+    } catch {
+      /* storage unavailable */
+    }
+    orchestratorRef.current?.setMemoryPolicy({ enabled });
+    sessionLogger.info('memory', 'MEMORY_POLICY_CHANGED', `Selective memory ${enabled ? 'enabled' : 'disabled (baseline)'}`, { enabled });
+  };
+
+  /** Clears memory and plays the fixed-camera desk sequence through the pipeline. */
+  const handleRunDemo = async () => {
+    if (demoRunning) return;
+    if (frames.length > 0 && !window.confirm('Play the desk demo? This clears the current frames and memory.')) return;
+    setDemoRunning(true);
+    try {
+      if (frames.length > 0) await handleClearMemory();
+      setInspectorTab('memory');
+      const files = await buildDemoFiles(2);
+      await addImagesToObservationSequence(files);
+    } finally {
+      setDemoRunning(false);
+    }
   };
 
   // Sequence items for left rail
@@ -915,6 +976,9 @@ export const App: React.FC = () => {
             onImageSelected={handleImageSelected}
             onSelectAllFrames={handleSelectAllFrames}
             onClosePane={() => setShowViewer(false)}
+            memoryByFrame={memoryByFrame}
+            showChangeOverlay={showChangeOverlay}
+            onRunDemo={handleRunDemo}
           />
         )}
 
@@ -950,6 +1014,21 @@ export const App: React.FC = () => {
                 colorMap={entityColors.colorMap}
                 isEntityMatch={entityColors.isEntityMatch}
                 onClosePane={() => setShowInspector(false)}
+                initialTab={inspectorTab}
+                memory={{
+                  ledger: memoryLedger,
+                  edgeTracks,
+                  memoryEnabled,
+                  onToggleMemory: handleToggleMemory,
+                  showChangeOverlay,
+                  onToggleChangeOverlay: setShowChangeOverlay,
+                  onActivateFrame: (id: string) => {
+                    setSelectedFrameIds([id]);
+                    handleActivateFrame(id);
+                  },
+                  onRunDemo: handleRunDemo,
+                  demoRunning,
+                }}
               />
             )}
 
@@ -994,7 +1073,6 @@ export const App: React.FC = () => {
         sggStatus={sggStatus}
         vlmStatus={vlmStatus}
         pipelineStage={pipelineStage}
-        stageMessage={stageMessage}
         instanceCount={instances.length}
         frameCount={frames.length}
         isDiagnosticsOpen={isDiagnosticsOpen}

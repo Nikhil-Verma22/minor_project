@@ -26,7 +26,7 @@ export interface SceneGraphEdge {
   targetId: string; // object instanceId
   predicate: CanonicalPredicate;
   confidence: number;
-  source: 'reactpp' | 'vlm' | 'manual';
+  source: 'reactpp' | 'vlm' | 'manual' | 'memory';
   provisional: boolean;
   frameId?: string;
   observedFrames?: string[];

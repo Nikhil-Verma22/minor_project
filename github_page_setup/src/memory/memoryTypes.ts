@@ -64,7 +64,8 @@ export interface ObjectObservation {
     type: string | null;
   };
   confidence?: number;
-  source: 'reactpp' | 'manual' | 'vlm';
+  /** 'memory' = carried forward by the selective memory (reused or held), not re-detected */
+  source: 'reactpp' | 'manual' | 'vlm' | 'memory';
   timestamp: string;
   visualDescriptor?: VisualCropDescriptor;
   associationConfidence?: number;
@@ -79,9 +80,69 @@ export interface RelationshipFact {
   predicate: CanonicalPredicate;
   objectId: string; // persistent instanceId (e.g. "workspace_surface_001")
   confidence: number;
-  source: 'reactpp' | 'vlm' | 'manual';
+  /** 'memory' = preserved from the remembered graph instead of being re-predicted */
+  source: 'reactpp' | 'vlm' | 'manual' | 'memory';
   timestamp: string;
   provisional: boolean;
+  /** Selective-memory status of this edge in this frame */
+  memoryStatus?: 'preserved' | 'reconfirmed' | 'added';
+  /** Frame index since which this relationship has been continuously valid */
+  sinceFrameIndex?: number;
+}
+
+/**
+ * Per-frame record written by the Selective Scene-Graph Memory: what the update
+ * policy decided, where the scene changed, how much model work was skipped, and
+ * the committed memory snapshot (used as "previous memory" for the next frame).
+ */
+export interface MemoryLedgerRecord {
+  frameId: string;
+  workspaceId: string;
+  frameIndex: number;
+  timestamp: string;
+  mode: 'full' | 'selective' | 'reuse';
+  reason: string;
+  change: {
+    cols: number;
+    rows: number;
+    cells: number[];
+    changedRatio: number;
+    rawChangedRatio: number;
+    regions: [number, number, number, number][];
+    timeMs: number;
+  } | null;
+  signature: { width: number; height: number; rgb: number[] };
+  sggSkipped: boolean;
+  sggMs: number;
+  /** Median of the session's real forward passes, used to estimate time saved on reuse frames */
+  estimatedSavedMs: number;
+  /**
+   * Split-model accounting (null when the single-graph model ran or the model was skipped):
+   * allPairs = pairs the original model scores per photo; pairsEvaluated = pairs actually scored.
+   */
+  pairStats: {
+    allPairs: number;
+    pairsEvaluated: number;
+    detMs: number;
+    relMs: number;
+    split: boolean;
+    policy?: string;
+  } | null;
+  stats: import('./selectiveMemory').UpdateStats;
+  snapshot: import('./selectiveMemory').MemorySnapshot;
+  invalidated: { key: string; subjectId: string; predicate: string; objectId: string }[];
+  suppressed: { key: string; subjectId: string; predicate: string; objectId: string }[];
+  departed: { instanceId: string; label: string; status: string }[];
+}
+
+export interface EdgeTrackRecord {
+  trackId: string; // `${workspaceId}::${key}`
+  workspaceId: string;
+  key: string;
+  subjectId: string;
+  predicate: string;
+  objectId: string;
+  intervals: { startFrameIndex: number; endFrameIndex: number | null }[];
 }
 
 export type GraphEventType =
